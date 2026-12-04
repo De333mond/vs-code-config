@@ -32,4 +32,17 @@
     "python.testing.pytestEnabled": true,
     "python.testing.unittestEnabled": false,
     
+    "terminal.integrated.defaultProfile.linux": "fish",
+    "terminal.integrated.scrollback": 10000,
+    "terminal.integrated.cursorBlinking": false,
+    "terminal.integrated.enablePersistentSessions": false,    
+    
+    "git.blame.statusBarItem.enabled": true,
+    
+    "scm.diffDecorations": "all",
+    "scm.diffDecorationsGutterWidth": 3,
+    "scm.diffDecorationsGutterVisibility": "always",
+    
+    "diffEditor.renderSideBySide": true,
+    "diffEditor.ignoreTrimWhitespace": true,
 }

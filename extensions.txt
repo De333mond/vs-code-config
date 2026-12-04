@@ -1,6 +1,7 @@
 asvetliakov.vscode-neovim
 charliermarsh.ruff
 earshinov.vscode-toggle-exclude-gitignore
+github.vscode-pull-request-github
 ms-python.debugpy
 ms-python.python
 ms-python.vscode-pylance
