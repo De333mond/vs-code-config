@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: export-vscode-extensions
+        name: Export VS Code extensions
+        entry: sh -c 'code --user-data-dir "$PWD/.data" --extensions-dir "$PWD/.extensions" --list-extensions | sort > extensions.txt'
+        language: system
+        pass_filenames: false
+        always_run: true
