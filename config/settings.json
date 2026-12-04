@@ -1,0 +1,7 @@
+{
+    "security.workspace.trust.enabled": false,
+    "files.autoSave": "onFocusChange",
+    "chat.disableAIFeatures": true,
+    "editor.minimap.enabled": false,
+    "explorer.excludeGitIgnore": true
+}

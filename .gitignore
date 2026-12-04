@@ -1,27 +1,10 @@
-# VS Code runtime data
-.data/*
-!.data/User/
+/.data/
+/.extensions/
 
-# VS Code user configuration
-.data/User/*
-!.data/User/settings.json
-!.data/User/keybindings.json
-!.data/User/snippets/
-!.data/User/tasks.json
-
-# Installed extensions
-.extensions/
-
-# Neovim runtime data
-nvim/.cache/
-nvim/.local/
-
-# Temporary files
 *.log
 *.swp
 *.bak
 
-# Local environment
 .env
 .env.*
 !.env.example
