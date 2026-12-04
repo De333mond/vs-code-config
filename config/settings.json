@@ -3,5 +3,11 @@
     "files.autoSave": "onFocusChange",
     "chat.disableAIFeatures": true,
     "editor.minimap.enabled": false,
-    "explorer.excludeGitIgnore": true
+    "explorer.excludeGitIgnore": false,
+    "vscode-neovim.neovimInitVimPaths.linux": "/home/dezzzmond/projects/vscode-config/nvim/init.lua",
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "explorer.autoReveal": true
 }
