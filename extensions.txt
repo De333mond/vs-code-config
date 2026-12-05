@@ -1,9 +1,13 @@
 asvetliakov.vscode-neovim
+be5invis.vscode-custom-css
 charliermarsh.ruff
 earshinov.vscode-toggle-exclude-gitignore
 github.vscode-pull-request-github
+migliorelli.astronvimtheme
 ms-python.debugpy
 ms-python.python
 ms-python.vscode-pylance
 ms-python.vscode-python-envs
+pkief.material-icon-theme
 sumneko.lua
+usernamehw.errorlens

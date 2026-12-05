@@ -2,7 +2,6 @@
     "security.workspace.trust.enabled": false,
     "files.autoSave": "onFocusChange",
     "chat.disableAIFeatures": true,
-    "editor.minimap.enabled": false,
     "explorer.excludeGitIgnore": true,
     "vscode-neovim.neovimExecutablePaths.linux": "/home/dezzzmond/projects/vscode-config/.bin/nvim-linux-x86_64/bin/nvim",
     "vscode-neovim.neovimInitVimPaths.linux": "/home/dezzzmond/projects/vscode-config/nvim/init.lua",
@@ -45,4 +44,118 @@
     
     "diffEditor.renderSideBySide": true,
     "diffEditor.ignoreTrimWhitespace": true,
+    
+    "workbench.reduceMotion": "off",
+    "editor.smoothScrolling": true,
+    "editor.cursorSmoothCaretAnimation": "off",
+    "workbench.list.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true, 
+    
+    
+    "editor.lineNumbers": "relative",
+    "editor.cursorBlinking": "solid",
+    "editor.scrollBeyondLastLine": true,
+    "editor.renderWhitespace": "selection",
+    "editor.renderLineHighlight": "all",
+    "editor.stickyScroll.enabled": true,
+    "editor.guides.indentation": true,
+    "editor.guides.bracketPairs": true,
+    
+    
+    "window.zoomLevel": 1,
+
+    // Editor font
+    "editor.fontFamily": "'Noto Sans Mono', monospace",
+    "editor.fontSize": 16,
+    "editor.fontLigatures": false,
+    "editor.fontWeight": "normal",
+    "editor.lineHeight": 0,
+
+    // Terminal font
+    "terminal.integrated.fontFamily": "'Noto Sans Mono', monospace",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.lineHeight": 1,
+    
+
+   "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "off"
+    },
+    "editor.quickSuggestionsDelay": 50,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.acceptSuggestionOnEnter": "off",
+    "editor.acceptSuggestionOnCommitCharacter": false,
+    "editor.suggestSelection": "first",
+    "editor.suggest.preview": false,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.tabCompletion": "off",
+    "editor.parameterHints.enabled": true, 
+    
+    "editor.wordBasedSuggestions": "off",
+    "editor.snippetSuggestions": "bottom",
+    "editor.suggest.localityBonus": true,
+    "editor.suggest.showIcons": true,
+    "editor.suggest.showStatusBar": false,
+    
+    "editor.autoClosingBrackets": "languageDefined",
+    "editor.autoClosingQuotes": "languageDefined",
+    "editor.autoClosingDelete": "auto",
+    "editor.autoClosingOvertype": "auto",
+    "editor.autoSurround": "languageDefined",
+    
+
+    // Minimal workbench
+    "window.menuBarVisibility": "hidden",
+    "window.commandCenter": false,
+    "window.layoutControl.enabled": false,
+    "window.customTitleBarVisibility": "never",
+
+    "workbench.activityBar.location": "hidden",
+    "workbench.statusBar.visible": true,
+    "workbench.editor.showTabs": "single",
+    "workbench.editor.editorActionsLocation": "hidden",
+    "workbench.editor.showIcons": false,
+    "workbench.editor.showTabIndex": false,
+    
+
+    // Minimal editor
+    "editor.minimap.enabled": false,
+    "editor.scrollbar.horizontal": "hidden",
+    "editor.overviewRulerBorder": false,
+    "editor.hideCursorInOverviewRuler": true,
+    "editor.showFoldingControls": "never",
+    "editor.lightbulb.enabled": "off",
+    "editor.matchBrackets": "near",
+    "editor.inlayHints.enabled": "off",
+    "editor.padding.top": 8,
+    "editor.padding.bottom": 8,
+    
+    "workbench.colorCustomizations": {
+        "errorLens.errorBackground": "#00000000",
+        "errorLens.warningBackground": "#00000000",
+        "errorLens.infoBackground": "#00000000",
+        "errorLens.hintBackground": "#00000000"
+    },
+    "errorLens.messageMaxChars": 120,
+    "errorLens.removeLinebreaks": true,
+    "errorLens.replaceLinebreaksSymbol": " · ",
+
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "AstroDark",
+    
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": "string.quoted.docstring.multi.python",
+                "settings": {
+                    "foreground": "#87C05F",
+                    "fontStyle": ""
+                }
+            }
+        ]
+    },
+    
+    "outline.collapseItems": "alwaysCollapse",
+    "terminal.integrated.initialHint": false
 }
