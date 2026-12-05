@@ -1,577 +1,5 @@
 [
     {
-        "key": "ctrl+end",
-        "command": "-cursorBottom",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+end",
-        "command": "-interactive.scrollToBottom",
-        "when": "activeEditor == 'workbench.editor.interactive'"
-    },
-    {
-        "key": "ctrl+end",
-        "command": "-notebook.focusBottom",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+end",
-        "command": "-markdown.editor.cursorDocumentEnd",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+shift+end",
-        "command": "-cursorBottomSelect",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+shift+end",
-        "command": "-markdown.editor.cursorDocumentEndSelect",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "end",
-        "command": "-cursorEnd",
-        "when": "textInputFocus",
-        "args": {
-            "sticky": false
-        }
-    },
-    {
-        "key": "end",
-        "command": "-editor.action.goToBottomHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "end",
-        "command": "-notifications.focusLastToast",
-        "when": "notificationFocus && notificationToastsVisible"
-    },
-    {
-        "key": "end",
-        "command": "-workbench.statusBar.focusLast",
-        "when": "statusBarFocused"
-    },
-    {
-        "key": "end",
-        "command": "-lastCompressedFolder",
-        "when": "explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedLastFocus && !inputFocus"
-    },
-    {
-        "key": "end",
-        "command": "-markdown.editor.cursorVisualLineEnd",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "end",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<end>"
-    },
-    {
-        "key": "shift+end",
-        "command": "-cursorEndSelect",
-        "when": "textInputFocus",
-        "args": {
-            "sticky": false
-        }
-    },
-    {
-        "key": "shift+end",
-        "command": "-workbench.action.terminal.scrollToBottom",
-        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
-    },
-    {
-        "key": "shift+end",
-        "command": "-workbench.action.terminal.scrollToBottomAccessibleView",
-        "when": "accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
-        "key": "shift+end",
-        "command": "-markdown.editor.cursorVisualLineEndSelect",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "home",
-        "command": "-cursorHome",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "home",
-        "command": "-editor.action.goToTopHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "home",
-        "command": "-notifications.focusFirstToast",
-        "when": "notificationFocus && notificationToastsVisible"
-    },
-    {
-        "key": "home",
-        "command": "-workbench.statusBar.focusFirst",
-        "when": "statusBarFocused"
-    },
-    {
-        "key": "home",
-        "command": "-firstCompressedFolder",
-        "when": "explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedFirstFocus && !inputFocus"
-    },
-    {
-        "key": "home",
-        "command": "-markdown.editor.cursorVisualLineStart",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "home",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<home>"
-    },
-    {
-        "key": "shift+home",
-        "command": "-cursorHomeSelect",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "shift+home",
-        "command": "-workbench.action.terminal.scrollToTop",
-        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
-    },
-    {
-        "key": "shift+home",
-        "command": "-workbench.action.terminal.scrollToTopAccessibleView",
-        "when": "accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
-        "key": "shift+home",
-        "command": "-markdown.editor.cursorVisualLineStartSelect",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "pagedown",
-        "command": "-cursorPageDown",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "pagedown",
-        "command": "-editor.action.pageDownHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "pagedown",
-        "command": "-notebook.cell.cursorPageDown",
-        "when": "editorTextFocus && inputFocus && notebookEditorFocused"
-    },
-    {
-        "key": "pagedown",
-        "command": "-selectNextPageSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "pagedown",
-        "command": "-notifications.focusLastToast",
-        "when": "notificationFocus && notificationToastsVisible"
-    },
-    {
-        "key": "pagedown",
-        "command": "-workbench.action.interactivePlayground.pageDown",
-        "when": "interactivePlaygroundFocus && !editorTextFocus"
-    },
-    {
-        "key": "pagedown",
-        "command": "-workbench.action.terminal.selectNextPageSuggestion",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "shift+pagedown",
-        "command": "-cursorPageDownSelect",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "shift+pagedown",
-        "command": "-cursorColumnSelectPageDown",
-        "when": "editorColumnSelection && textInputFocus"
-    },
-    {
-        "key": "shift+pagedown",
-        "command": "-notebook.cell.cursorPageDownSelect",
-        "when": "editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused"
-    },
-    {
-        "key": "shift+pagedown",
-        "command": "-workbench.action.terminal.scrollDownPage",
-        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
-    },
-    {
-        "key": "pageup",
-        "command": "-cursorPageUp",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "pageup",
-        "command": "-editor.action.pageUpHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "pageup",
-        "command": "-notebook.cell.cursorPageUp",
-        "when": "editorTextFocus && inputFocus && notebookEditorFocused"
-    },
-    {
-        "key": "pageup",
-        "command": "-selectPrevPageSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "pageup",
-        "command": "-notifications.focusFirstToast",
-        "when": "notificationFocus && notificationToastsVisible"
-    },
-    {
-        "key": "pageup",
-        "command": "-workbench.action.interactivePlayground.pageUp",
-        "when": "interactivePlaygroundFocus && !editorTextFocus"
-    },
-    {
-        "key": "pageup",
-        "command": "-workbench.action.terminal.selectPrevPageSuggestion",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "shift+pageup",
-        "command": "-cursorPageUpSelect",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "shift+pageup",
-        "command": "-cursorColumnSelectPageUp",
-        "when": "editorColumnSelection && textInputFocus"
-    },
-    {
-        "key": "shift+pageup",
-        "command": "-notebook.cell.cursorPageUpSelect",
-        "when": "editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused"
-    },
-    {
-        "key": "shift+pageup",
-        "command": "-workbench.action.terminal.scrollUpPage",
-        "when": "terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive"
-    },
-    {
-        "key": "ctrl+home",
-        "command": "-cursorTop",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+home",
-        "command": "-interactive.scrollToTop",
-        "when": "activeEditor == 'workbench.editor.interactive'"
-    },
-    {
-        "key": "ctrl+home",
-        "command": "-notebook.focusTop",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+home",
-        "command": "-markdown.editor.cursorDocumentStart",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+shift+home",
-        "command": "-cursorTopSelect",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+shift+home",
-        "command": "-markdown.editor.cursorDocumentStartSelect",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "shift+backspace",
-        "command": "-deleteLeft",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "shift+backspace",
-        "command": "-markdown.editor.deleteLeft",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "shift+backspace",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<S-BS>"
-    },
-    {
-        "key": "backspace",
-        "command": "-deleteLeft",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "backspace",
-        "command": "-noteMultiCursor.deleteLeft",
-        "when": "config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'"
-    },
-    {
-        "key": "backspace",
-        "command": "-markdown.editor.deleteLeft",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "backspace",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<BS>"
-    },
-    {
-        "key": "backspace",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "<BS>"
-    },
-    {
-        "key": "delete",
-        "command": "-deleteRight",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-debug.removeBreakpoint",
-        "when": "breakpointsFocused && !breakpointInputFocused"
-    },
-    {
-        "key": "delete",
-        "command": "-debug.removeWatchExpression",
-        "when": "watchExpressionsFocused && !expressionSelected"
-    },
-    {
-        "key": "delete",
-        "command": "-keybindings.editor.removeKeybinding",
-        "when": "inKeybindings && keybindingFocus && !inputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-noteMultiCursor.deleteRight",
-        "when": "config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'"
-    },
-    {
-        "key": "delete",
-        "command": "-notebook.cell.delete",
-        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
-    },
-    {
-        "key": "delete",
-        "command": "-notification.clear",
-        "when": "notificationFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-search.action.remove",
-        "when": "fileMatchOrMatchFocus && searchViewletVisible"
-    },
-    {
-        "key": "delete",
-        "command": "-workbench.action.chat.restoreCheckpoint",
-        "when": "inChat && !chatIsReadonly && !inChatQuestionCarousel && !inputFocus && !textInputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-workbench.action.chat.undoEdits",
-        "when": "inChat && !chatIsReadonly && !inChatQuestionCarousel && !inputFocus && !textInputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-workbench.action.terminal.killActiveTab",
-        "when": "terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-agentSession.archive",
-        "when": "agentSessionChildCanArchive && agentSessionsViewerFocused && !agentSessionIsArchived || agentSessionsViewerFocused && !agentSessionIsArchived && !agentSessionIsChild"
-    },
-    {
-        "key": "delete",
-        "command": "-deleteFile",
-        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceMoveableToTrash && !inputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-moveFileToTrash",
-        "when": "explorerResourceMoveableToTrash && filesExplorerFocus && foldersViewVisible && !inputFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-remote.tunnel.closeInline",
-        "when": "tunnelCloseable && tunnelViewFocus"
-    },
-    {
-        "key": "delete",
-        "command": "-markdown.editor.deleteRight",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "delete",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<Del>"
-    },
-    {
-        "key": "delete",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "<Del>"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-editor.action.selectAll"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-list.selectAll",
-        "when": "listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-notebook.cell.output.selectAll",
-        "when": "notebookEditorFocused && notebookOutputFocused"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-markdown.editor.cursorLogicalLineStart",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-markdown.editor.selectAll",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.a && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-a>"
-    },
-    {
-        "key": "ctrl+a",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.a && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-a>"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-expandLineSelection",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-notebook.centerActiveCell",
-        "when": "notebookEditorFocused"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-workbench.action.browser.focusUrlInput",
-        "when": "activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-workbench.action.chat.newChat",
-        "when": "chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.l && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-l>"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.l && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-l>"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-l>"
-    },
-    {
-        "key": "ctrl+shift+z",
-        "command": "-redo"
-    },
-    {
-        "key": "ctrl+shift+z",
-        "command": "-markdown.editor.redo",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+y",
-        "command": "-redo"
-    },
-    {
-        "key": "ctrl+y",
-        "command": "-chatEditor.action.acceptHunk",
-        "when": "chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified"
-    },
-    {
-        "key": "ctrl+y",
-        "command": "-markdown.editor.redo",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+y",
-        "command": "-vscode-neovim.ctrl-y",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.y && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+y",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.y && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-y>"
-    },
-    {
-        "key": "alt+pagedown",
-        "command": "-scrollPageDown",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "alt+pagedown",
-        "command": "-quickInput.pageNext",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "alt+pageup",
-        "command": "-scrollPageUp",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "alt+pageup",
-        "command": "-quickInput.pagePrevious",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+z",
-        "command": "-undo"
-    },
-    {
-        "key": "ctrl+z",
-        "command": "-markdown.editor.undo",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+z",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.z && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-z>"
-    },
-    {
-        "key": "ctrl+z",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.z && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-z>"
-    },
-    {
         "key": "ctrl+k ctrl+i",
         "command": "-workbench.action.showHover"
     },
@@ -581,39 +9,9 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "ctrl+k ctrl+i",
-        "command": "-editor.debug.action.showDebugHover",
-        "when": "editorTextFocus && inDebugMode"
-    },
-    {
-        "key": "ctrl+k ctrl+i",
-        "command": "-editor.action.showHover",
-        "when": "inChatInput && textInputFocus"
-    },
-    {
-        "key": "ctrl+k ctrl+i",
-        "command": "-list.showHover",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "ctrl+k ctrl+i",
-        "command": "-workbench.action.terminal.focusHover",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalIsOpen || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus"
-    },
-    {
-        "key": "f12",
-        "command": "-goToNextReference",
-        "when": "inReferenceSearchEditor || referenceSearchVisible"
-    },
-    {
         "key": "f12",
         "command": "-editor.action.revealDefinition",
         "when": "editorHasDefinitionProvider && editorTextFocus"
-    },
-    {
-        "key": "f12",
-        "command": "-editor.gotoNextSymbolFromResult",
-        "when": "hasSymbols"
     },
     {
         "key": "f12",
@@ -622,38 +20,13 @@
     },
     {
         "key": "f4",
-        "command": "-goToNextReference",
-        "when": "inReferenceSearchEditor || referenceSearchVisible"
-    },
-    {
-        "key": "f4",
-        "command": "-search.action.focusNextSearchResult",
-        "when": "hasSearchResult || inSearchEditor"
-    },
-    {
-        "key": "f4",
         "command": "-references-view.next",
         "when": "reference-list.hasResult && references-view.canNavigate"
     },
     {
         "key": "shift+f12",
-        "command": "-goToPreviousReference",
-        "when": "inReferenceSearchEditor || referenceSearchVisible"
-    },
-    {
-        "key": "shift+f12",
         "command": "-editor.action.goToReferences",
         "when": "editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor"
-    },
-    {
-        "key": "shift+f4",
-        "command": "-goToPreviousReference",
-        "when": "inReferenceSearchEditor || referenceSearchVisible"
-    },
-    {
-        "key": "shift+f4",
-        "command": "-search.action.focusPreviousSearchResult",
-        "when": "hasSearchResult || inSearchEditor"
     },
     {
         "key": "shift+f4",
@@ -721,131 +94,9 @@
         "when": "hasSearchResult && searchViewletFocus"
     },
     {
-        "key": "ctrl+u",
-        "command": "-cursorUndo",
-        "when": "textInputFocus"
-    },
-    {
-        "key": "ctrl+u",
-        "command": "-vscode-neovim.ctrl-u",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.u && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+u",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.u && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-u>"
-    },
-    {
-        "key": "ctrl+u",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-u>"
-    },
-    {
-        "key": "ctrl+u",
-        "command": "-list.focusPageUp",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "ctrl+u",
-        "command": "-editor.action.pageUpHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-deleteWordLeft",
-        "when": "textInputFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-chatEditing.discardAllFiles",
-        "when": "hasUndecidedChatEditingResource && inChatInput && !chatInputHasText"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u0017"
-        }
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-markdown.editor.deleteLeft",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-markdown.editor.deleteWordLeft",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.backspace && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-BS>"
-    },
-    {
-        "key": "ctrl+backspace",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.backspace && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-BS>"
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-deleteWordRight",
-        "when": "textInputFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001bd"
-        }
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-markdown.editor.deleteRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-markdown.editor.deleteWordRight",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.delete && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-Del>"
-    },
-    {
-        "key": "ctrl+delete",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.delete && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-Del>"
-    },
-    {
-        "key": "f7",
-        "command": "-editor.action.accessibleDiffViewer.next",
-        "when": "isInDiffEditor"
-    },
-    {
         "key": "f7",
         "command": "-editor.action.wordHighlight.next",
         "when": "editorTextFocus && hasWordHighlights"
-    },
-    {
-        "key": "f7",
-        "command": "-chatEditor.action.showAccessibleDiffView",
-        "when": "accessibilityModeEnabled && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified"
-    },
-    {
-        "key": "shift+f7",
-        "command": "-editor.action.accessibleDiffViewer.prev",
-        "when": "isInDiffEditor"
     },
     {
         "key": "shift+f7",
@@ -858,55 +109,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+k ctrl+c",
-        "command": "-notebook.cell.collapseCellInput",
-        "when": "notebookCellListFocused && !inputFocus && !notebookCellInputIsCollapsed"
-    },
-    {
-        "key": "ctrl+k ctrl+c",
-        "command": "-notebook.cell.expandCellInput",
-        "when": "notebookCellInputIsCollapsed && notebookCellListFocused"
-    },
-    {
         "key": "ctrl+d",
         "command": "-editor.action.addSelectionToNextFindMatch",
         "when": "editorFocus"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-notebook.addFindMatchToSelection",
-        "when": "config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-workbench.action.browser.toggleFavorite",
-        "when": "browserHasUrl && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-markdown.editor.deleteRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-vscode-neovim.ctrl-d",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.d && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.d && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-d>"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-list.focusPageDown",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "ctrl+d",
-        "command": "-editor.action.pageDownHover",
-        "when": "editorHoverFocused"
     },
     {
         "key": "shift+alt+[IntlBackslash]",
@@ -924,138 +129,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+shift+a",
-        "command": "-workbench.action.browser.quickOpen",
-        "when": "activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+shift+a",
-        "command": "-workbench.action.chat.focusConfirmation",
-        "when": "accessibilityModeEnabled && chatIsEnabled && !chatHasQuestionCarousel"
-    },
-    {
-        "key": "ctrl+shift+a",
-        "command": "-workbench.action.chat.focusQuestionCarousel",
-        "when": "chatHasQuestionCarousel && inChat"
-    },
-    {
-        "key": "ctrl+shift+a",
-        "command": "-workbench.action.openAgentsWindow",
-        "when": "chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && editorReadonly && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow || chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !editorAreaFocus && !isAuxiliaryWindow && !isSessionsWindow",
-        "args": {
-            "source": "keyboardShortcut"
-        }
-    },
-    {
-        "key": "ctrl+shift+a",
-        "command": "-notification.acceptPrimaryAction",
-        "when": "accessibilityModeEnabled && notificationFocus || accessibilityModeEnabled && notificationToastsVisible"
-    },
-    {
-        "key": "ctrl+shift+a",
-        "command": "-markdown.editor.cursorLogicalLineStartSelect",
-        "when": "false"
-    },
-    {
         "key": "ctrl+f2",
         "command": "-editor.action.changeAll",
         "when": "editorTextFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-editor.action.clipboardCopyAction"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-chat.inlineResourceAnchor.copyResource",
-        "when": "chatAttachmentResource"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-keybindings.editor.copyKeybindingEntry",
-        "when": "inKeybindings && keybindingFocus && !whenFocus"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-problems.action.copy",
-        "when": "problemsVisibility && !relatedInformationFocus && focusedView == 'workbench.panel.markers.view'"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-search.action.copyMatch",
-        "when": "fileMatchOrMatchFocus"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-suggestWidgetCopy",
-        "when": "suggestWidgetDetailsFocused"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-workbench.debug.viewlet.action.copyValue",
-        "when": "!expressionSelected && focusedView == 'workbench.debug.variablesView' || !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-remote.tunnel.copyAddressInline",
-        "when": "tunnelViewFocus && tunnelType == 'Detected' && tunnelViewMultiSelection == 'undefined' || tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-vscode-neovim.escape",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.c && neovim.init && !dirtyDiffVisible && !findWidgetVisible && !inReferenceSearchEditor && !markersNavigationVisible && !notebookCellFocused && !notificationCenterVisible && !parameterHintsVisible && !referenceSearchVisible && neovim.mode == 'normal' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+c",
-        "command": "-vscode-neovim.escape",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.c && neovim.init && neovim.mode != 'normal' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+x",
-        "command": "-editor.action.clipboardCutAction"
-    },
-    {
-        "key": "ctrl+x",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.x && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-x>"
-    },
-    {
-        "key": "ctrl+x",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.x && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-x>"
-    },
-    {
-        "key": "shift+insert",
-        "command": "-editor.action.clipboardPasteAction"
-    },
-    {
-        "key": "shift+insert",
-        "command": "-workbench.action.terminal.pasteSelection",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
-    },
-    {
-        "key": "ctrl+v",
-        "command": "-editor.action.clipboardPasteAction"
-    },
-    {
-        "key": "ctrl+v",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.v && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-v>"
-    },
-    {
-        "key": "ctrl+v",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.v && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-v>"
-    },
-    {
-        "key": "ctrl+v",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "<C-v>"
     },
     {
         "key": "ctrl+/",
@@ -1063,51 +139,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+/",
-        "command": "-toggleExplainMode",
-        "when": "suggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-workbench.action.chat.attachContext",
-        "when": "inChatInput && !chatTranscriptProgressActive && chatLocation == 'panel'"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-editor.action.accessibleViewAcceptInlineCompletion",
-        "when": "accessibleViewIsShown && accessibleViewCurrentProviderId == 'inlineCompletions'"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-notebook.commentSelectedCells",
-        "when": "notebookEditable && notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-terminalSuggestToggleExplainMode",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal./ && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-/>"
-    },
-    {
-        "key": "ctrl+/",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert./ && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-/>"
-    },
-    {
         "key": "ctrl+shift+alt+down",
         "command": "-editor.action.copyLinesDownAction",
         "when": "editorTextFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+shift+alt+down",
-        "command": "-markdown.editor.copyLinesDown",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
     },
     {
         "key": "ctrl+shift+alt+up",
@@ -1115,19 +149,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+shift+alt+up",
-        "command": "-markdown.editor.copyLinesUp",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
         "key": "ctrl+shift+k",
         "command": "-editor.action.deleteLines",
         "when": "textInputFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+shift+k",
-        "command": "-markdown.editor.deleteLines",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
     },
     {
         "key": "alt+f3",
@@ -1135,173 +159,9 @@
         "when": "editorTextFocus && !textCompareEditorActive"
     },
     {
-        "key": "alt+f3",
-        "command": "-notebook.diff.action.next",
-        "when": "activeEditor == 'workbench.editor.notebookTextDiffEditor'"
-    },
-    {
         "key": "shift+alt+f3",
         "command": "-editor.action.dirtydiff.previous",
         "when": "editorTextFocus && !textCompareEditorActive"
-    },
-    {
-        "key": "shift+alt+f3",
-        "command": "-notebook.diff.action.previous",
-        "when": "activeEditor == 'workbench.editor.notebookTextDiffEditor'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-editor.action.extensioneditor.findPrevious",
-        "when": "webviewFindWidgetFocused && !editorFocus && activeEditor == 'workbench.editor.extension'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-editor.action.webvieweditor.findPrevious",
-        "when": "webviewFindWidgetFocused && !editorFocus && activeEditor == 'WebviewEditor'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-interactive.execute",
-        "when": "config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && activeEditor == 'workbench.editor.interactive'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-notebook.cell.executeAndSelectBelow",
-        "when": "notebookCellListFocused && !inlineChatFocused && notebookCellType == 'markup' || notebookCellListFocused && notebookMissingKernelExtension && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-repl.execute",
-        "when": "config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && !notebookCellListFocused && activeEditor == 'workbench.editor.repl'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-workbench.action.browser.findPrevious",
-        "when": "browserFindWidgetFocused && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-acceptAlternativeSelectedSuggestion",
-        "when": "suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-editor.refocusCallHierarchy",
-        "when": "callHierarchyVisible"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-editor.refocusTypeHierarchy",
-        "when": "typeHierarchyVisible"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-quickInput.accept",
-        "when": "inQuickInput && quickInputType != 'quickWidget'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-workbench.action.chat.findPrevious",
-        "when": "chatFindInputFocused"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'",
-        "args": {
-            "text": "\u001b[24~c"
-        }
-    },
-    {
-        "key": "shift+enter",
-        "command": "-markdown.editor.insertHardLineBreak",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-python.execSelectionInTerminal",
-        "when": "editorTextFocus && !findInputFocussed && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && !replaceInputFocussed && editorLangId == 'python'"
-    },
-    {
-        "key": "shift+enter",
-        "command": "-python.execInREPL",
-        "when": "config.python.REPL.sendToNativeREPL && editorTextFocus && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && editorLangId == 'python'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-editor.action.extensioneditor.showfind",
-        "when": "!editorFocus && activeEditor == 'workbench.editor.extension'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-editor.action.webvieweditor.showFind",
-        "when": "webviewFindWidgetEnabled && !editorFocus && activeEditor == 'WebviewEditor'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-repl.action.filter",
-        "when": "inDebugRepl && textInputFocus"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-settings.action.search",
-        "when": "inSettingsEditor"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-workbench.action.browser.showFind",
-        "when": "browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-commentsFocusFilter",
-        "when": "focusedView == 'workbench.panel.comments'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-keybindings.editor.searchKeybindings",
-        "when": "inKeybindings"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-notebook.find",
-        "when": "notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.interactive' || notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-problems.action.focusFilter",
-        "when": "focusedView == 'workbench.panel.markers.view'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-workbench.action.chat.find",
-        "when": "chatFindSupported && chatIsEnabled && inChat && !editorFocus"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-pdfPreview.find",
-        "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-markdown.editor.cursorRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-vscode-neovim.ctrl-f",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.f && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.f && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-f>"
-    },
-    {
-        "key": "ctrl+f",
-        "command": "-editor.action.pageDownHover",
-        "when": "editorHoverFocused"
     },
     {
         "key": "ctrl+shift+i",
@@ -1312,16 +172,6 @@
         "key": "ctrl+shift+i",
         "command": "-editor.action.formatDocument.none",
         "when": "editorTextFocus && !editorHasDocumentFormattingProvider && !editorReadonly"
-    },
-    {
-        "key": "ctrl+shift+i",
-        "command": "-notebook.formatCell",
-        "when": "editorHasDocumentFormattingProvider && editorTextFocus && inCompositeEditor && notebookEditable && !editorReadonly && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+shift+i",
-        "command": "-notebook.format",
-        "when": "notebookEditable && !editorTextFocus && activeEditor == 'workbench.editor.notebook'"
     },
     {
         "key": "ctrl+shift+i",
@@ -1349,39 +199,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+shift+[IntlBackslash]",
-        "command": "-breadcrumbs.focusAndSelect",
-        "when": "breadcrumbsPossible && breadcrumbsVisible"
-    },
-    {
-        "key": "ctrl+shift+[IntlBackslash]",
-        "command": "-breadcrumbs.toggleToOn",
-        "when": "!config.breadcrumbs.enabled"
-    },
-    {
-        "key": "ctrl+shift+[IntlBackslash]",
-        "command": "-editor.action.accessibleViewGoToSymbol",
-        "when": "accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"
-    },
-    {
         "key": "ctrl+shift+.",
         "command": "-editor.action.inPlaceReplace.down",
         "when": "editorTextFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+shift+.",
-        "command": "-breadcrumbs.focusAndSelect",
-        "when": "breadcrumbsPossible && breadcrumbsVisible"
-    },
-    {
-        "key": "ctrl+shift+.",
-        "command": "-breadcrumbs.toggleToOn",
-        "when": "!config.breadcrumbs.enabled"
-    },
-    {
-        "key": "ctrl+shift+.",
-        "command": "-editor.action.accessibleViewGoToSymbol",
-        "when": "accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"
     },
     {
         "key": "ctrl+[IntlBackslash]",
@@ -1399,48 +219,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+]",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.] && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-]>"
-    },
-    {
-        "key": "ctrl+]",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.[BracketRight] && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-]>"
-    },
-    {
-        "key": "ctrl+]",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.] && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-]>"
-    },
-    {
-        "key": "ctrl+]",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.[BracketRight] && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-]>"
-    },
-    {
-        "key": "alt+]",
-        "command": "-editor.action.inlineSuggest.showNext",
-        "when": "inlineSuggestionVisible && !editorReadonly"
-    },
-    {
-        "key": "alt+]",
-        "command": "-editor.action.accessibleViewNext",
-        "when": "accessibleViewIsShown && accessibleViewSupportsNavigation"
-    },
-    {
-        "key": "alt+[",
-        "command": "-editor.action.inlineSuggest.showPrevious",
-        "when": "inlineSuggestionVisible && !editorReadonly"
-    },
-    {
-        "key": "alt+[",
-        "command": "-editor.action.accessibleViewPrevious",
-        "when": "accessibleViewIsShown && accessibleViewSupportsNavigation"
+        "key": "ctrl+shift+up",
+        "command": "-editor.action.insertCursorAbove",
+        "when": "editorTextFocus"
     },
     {
         "key": "shift+alt+up",
@@ -1448,23 +229,13 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "shift+alt+up",
-        "command": "-notebook.cell.copyUp",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "shift+alt+up",
-        "command": "-markdown.editor.copyLinesUp",
-        "when": "false"
-    },
-    {
-        "key": "shift+alt+up",
-        "command": "-markdown.editor.copyLinesUp",
-        "when": "false"
-    },
-    {
         "key": "shift+alt+i",
         "command": "-editor.action.insertCursorAtEndOfEachLineSelected",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+shift+down",
+        "command": "-editor.action.insertCursorBelow",
         "when": "editorTextFocus"
     },
     {
@@ -1473,64 +244,14 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "shift+alt+down",
-        "command": "-notebook.cell.copyDown",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "shift+alt+down",
-        "command": "-markdown.editor.copyLinesDown",
-        "when": "false"
-    },
-    {
-        "key": "shift+alt+down",
-        "command": "-markdown.editor.copyLinesDown",
-        "when": "false"
-    },
-    {
         "key": "ctrl+shift+enter",
         "command": "-editor.action.insertLineBefore",
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+shift+enter",
-        "command": "-list.toggleSelection",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "-notebook.cell.insertCodeCellAbove",
-        "when": "notebookCellListFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "-quickInput.accept",
-        "when": "inQuickInput && quickInputType != 'quickWidget'"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "-search.action.replaceAllInFile",
-        "when": "fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "-search.action.replaceAllInFolder",
-        "when": "folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "-workbench.action.chat.sendToNewChat",
-        "when": "chatInputHasText && inChatInput"
-    },
-    {
         "key": "ctrl+shift+\\",
         "command": "-editor.action.jumpToBracket",
         "when": "editorTextFocus"
-    },
-    {
-        "key": "ctrl+shift+\\",
-        "command": "-workbench.action.terminal.focusTabs",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus"
     },
     {
         "key": "ctrl+shift+f2",
@@ -1573,135 +294,9 @@
         "when": "editorTextFocus && !editorReadonly"
     },
     {
-        "key": "alt+down",
-        "command": "-editor.action.pageDownHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "alt+down",
-        "command": "-showNextParameterHint",
-        "when": "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible"
-    },
-    {
-        "key": "alt+down",
-        "command": "-history.showNext",
-        "when": "historyNavigationForwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible"
-    },
-    {
-        "key": "alt+down",
-        "command": "-list.focusAnyDown",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "alt+down",
-        "command": "-notebook.cell.moveDown",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "alt+down",
-        "command": "-quickInput.nextSeparatorWithQuickAccessFallback",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "alt+down",
-        "command": "-scm.forceViewNextCommit",
-        "when": "scmRepository"
-    },
-    {
-        "key": "alt+down",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001b[1;5B"
-        }
-    },
-    {
-        "key": "alt+down",
-        "command": "-workbench.action.terminal.focusNextPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
-    },
-    {
-        "key": "alt+down",
-        "command": "-workbench.action.terminal.accessibleBufferGoToNextCommand",
-        "when": "accessibleViewIsShown && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
-        "key": "alt+down",
-        "command": "-workbench.action.navigateModalEditorNext",
-        "when": "editorPartModal && editorPartModalNavigation"
-    },
-    {
-        "key": "alt+down",
-        "command": "-markdown.editor.moveLinesDown",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
         "key": "alt+up",
         "command": "-editor.action.moveLinesUpAction",
         "when": "editorTextFocus && !editorReadonly"
-    },
-    {
-        "key": "alt+up",
-        "command": "-editor.action.pageUpHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "alt+up",
-        "command": "-showPrevParameterHint",
-        "when": "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible"
-    },
-    {
-        "key": "alt+up",
-        "command": "-history.showPrevious",
-        "when": "historyNavigationBackwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible"
-    },
-    {
-        "key": "alt+up",
-        "command": "-list.focusAnyUp",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "alt+up",
-        "command": "-notebook.cell.moveUp",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "alt+up",
-        "command": "-quickInput.previousSeparatorWithQuickAccessFallback",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "alt+up",
-        "command": "-scm.forceViewPreviousCommit",
-        "when": "scmRepository"
-    },
-    {
-        "key": "alt+up",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001b[1;5A"
-        }
-    },
-    {
-        "key": "alt+up",
-        "command": "-workbench.action.terminal.focusPreviousPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
-    },
-    {
-        "key": "alt+up",
-        "command": "-workbench.action.terminal.accessibleBufferGoToPreviousCommand",
-        "when": "accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
-        "key": "alt+up",
-        "command": "-workbench.action.navigateModalEditorPrevious",
-        "when": "editorPartModal && editorPartModalNavigation"
-    },
-    {
-        "key": "alt+up",
-        "command": "-markdown.editor.moveLinesUp",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
     },
     {
         "key": "ctrl+k ctrl+d",
@@ -1710,27 +305,8 @@
     },
     {
         "key": "alt+f9",
-        "command": "-editor.action.nextCommentThreadAction"
-    },
-    {
-        "key": "alt+f9",
         "command": "-testing.coverage.goToNextMissedLine",
         "when": "activeEditor && testing.hasCoverageInFile"
-    },
-    {
-        "key": "alt+f10",
-        "command": "-editor.action.nextCommentedRangeAction",
-        "when": "activeEditorHasCommentingRange"
-    },
-    {
-        "key": "ctrl+k ctrl+alt+down",
-        "command": "-editor.action.nextCommentingRange",
-        "when": "accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'"
-    },
-    {
-        "key": "ctrl+f3",
-        "command": "-editor.action.nextSelectionMatchFindAction",
-        "when": "editorFocus"
     },
     {
         "key": "shift+alt+o",
@@ -1754,27 +330,8 @@
     },
     {
         "key": "shift+alt+f9",
-        "command": "-editor.action.previousCommentThreadAction"
-    },
-    {
-        "key": "shift+alt+f9",
         "command": "-testing.coverage.goToPreviousMissedLine",
         "when": "activeEditor && testing.hasCoverageInFile"
-    },
-    {
-        "key": "shift+alt+f10",
-        "command": "-editor.action.previousCommentedRangeAction",
-        "when": "activeEditorHasCommentingRange"
-    },
-    {
-        "key": "ctrl+k ctrl+alt+up",
-        "command": "-editor.action.previousCommentingRange",
-        "when": "accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'"
-    },
-    {
-        "key": "ctrl+shift+f3",
-        "command": "-editor.action.previousSelectionMatchFindAction",
-        "when": "editorFocus"
     },
     {
         "key": "ctrl+.",
@@ -1782,69 +339,9 @@
         "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
     },
     {
-        "key": "ctrl+.",
-        "command": "-editor.changeDropType",
-        "when": "dropWidgetVisible"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-editor.changePasteType",
-        "when": "pasteWidgetVisible"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-workbench.action.chat.openModePicker",
-        "when": "chatIsEnabled && inChatInput && !dropWidgetVisible && !pasteWidgetVisible && chatLocation == 'panel'"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-notebook.cell.openFailureActions",
-        "when": "notebookCellFocused && notebookCellHasErrorDiagnostics && !notebookCellEditorFocused"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-problems.action.showQuickFixes",
-        "when": "problemFocus"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-workbench.action.terminal.showQuickFixes",
-        "when": "terminalFocus"
-    },
-    {
-        "key": "ctrl+.",
-        "command": "-acceptSelectedCodeAction",
-        "when": "codeActionMenuVisible"
-    },
-    {
         "key": "ctrl+shift+r",
         "command": "-editor.action.refactor",
         "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly"
-    },
-    {
-        "key": "ctrl+shift+r",
-        "command": "-rerunSearchEditorSearch",
-        "when": "inSearchEditor"
-    },
-    {
-        "key": "ctrl+shift+r",
-        "command": "-workbench.action.issueReporter.toggleRecording",
-        "when": "issueReporterOpen"
-    },
-    {
-        "key": "ctrl+shift+r",
-        "command": "-workbench.action.tasks.rerunForActiveTerminal",
-        "when": "taskTerminalActive && terminalFocus"
-    },
-    {
-        "key": "ctrl+shift+r",
-        "command": "-workbench.action.quickOpenNavigatePreviousInRecentFilesPicker",
-        "when": "inQuickOpen && inRecentFilesPicker"
-    },
-    {
-        "key": "ctrl+shift+r",
-        "command": "-workbench.action.browser.hardReload",
-        "when": "browserFocused && activeEditor == 'workbench.editor.browser'"
     },
     {
         "key": "ctrl+alt+backspace",
@@ -1862,41 +359,6 @@
         "when": "editorHasRenameProvider && editorTextFocus && !editorReadonly"
     },
     {
-        "key": "f2",
-        "command": "-workbench.action.terminal.renameActiveTab",
-        "when": "terminalHasBeenCreated && terminalTabsFocus && terminalTabsSingularSelection || terminalProcessSupported && terminalTabsFocus && terminalTabsSingularSelection"
-    },
-    {
-        "key": "f2",
-        "command": "-agentSession.rename",
-        "when": "agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType == 'local' || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType =~ /^agent-host-/ || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType =~ /^remote-/"
-    },
-    {
-        "key": "f2",
-        "command": "-agentSession.rename",
-        "when": "chatSessionSupportsRename && inChat && !isSessionsWindow && !quickChatHasFocus"
-    },
-    {
-        "key": "f2",
-        "command": "-debug.renameWatchExpression",
-        "when": "watchExpressionsFocused"
-    },
-    {
-        "key": "f2",
-        "command": "-debug.setVariable",
-        "when": "variablesFocused"
-    },
-    {
-        "key": "f2",
-        "command": "-remote.tunnel.label",
-        "when": "tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'"
-    },
-    {
-        "key": "f2",
-        "command": "-markdown.editor.rename",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
         "key": "ctrl+k f12",
         "command": "-editor.action.revealDefinitionAside",
         "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
@@ -1912,29 +374,9 @@
         "when": "editorTextFocus && selectionAnchorSet"
     },
     {
-        "key": "ctrl+k ctrl+k",
-        "command": "-editor.action.defineKeybinding",
-        "when": "resource == 'vscode-userdata:/home/dezzzmond/projects/vscode-config/.data/User/keybindings.json'"
-    },
-    {
         "key": "ctrl+shift+l",
         "command": "-editor.action.selectHighlights",
         "when": "editorFocus"
-    },
-    {
-        "key": "ctrl+shift+l",
-        "command": "-addCursorsAtSearchResults",
-        "when": "fileMatchOrMatchFocus && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+shift+l",
-        "command": "-notebook.selectAllFindMatches",
-        "when": "config.notebook.multiCursor.enabled && notebookFindWidgetFocused || config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+shift+l",
-        "command": "-selectAllSearchEditorMatches",
-        "when": "inSearchEditor"
     },
     {
         "key": "ctrl+k ctrl+b",
@@ -1942,19 +384,9 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "shift+f10",
-        "command": "-editor.action.showContextMenu",
-        "when": "textInputFocus"
-    },
-    {
         "key": "shift+alt+right",
         "command": "-editor.action.smartSelect.expand",
         "when": "editorTextFocus"
-    },
-    {
-        "key": "shift+alt+right",
-        "command": "-markdown.editor.cursorWordRightSelect",
-        "when": "false"
     },
     {
         "key": "shift+alt+left",
@@ -1962,175 +394,13 @@
         "when": "editorTextFocus"
     },
     {
-        "key": "shift+alt+left",
-        "command": "-markdown.editor.cursorWordLeftSelect",
-        "when": "false"
-    },
-    {
         "key": "ctrl+h",
         "command": "-editor.action.startFindReplaceAction",
         "when": "editorFocus || editorIsOpen"
     },
     {
-        "key": "ctrl+h",
-        "command": "-workbench.action.browser.showHistory",
-        "when": "activeEditor == 'workbench.editor.browser' && browserStorageScope != 'agent' && browserStorageScope != 'ephemeral'"
-    },
-    {
-        "key": "ctrl+h",
-        "command": "-markdown.editor.deleteLeft",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+h",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.h && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-h>"
-    },
-    {
-        "key": "ctrl+h",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.h && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-h>"
-    },
-    {
-        "key": "ctrl+h",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-h>"
-    },
-    {
-        "key": "ctrl+m",
-        "command": "-editor.action.toggleTabFocusMode"
-    },
-    {
-        "key": "ctrl+m",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.m && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-m>"
-    },
-    {
-        "key": "ctrl+m",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.m && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-m>"
-    },
-    {
-        "key": "ctrl+m",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-m>"
-    },
-    {
         "key": "alt+z",
         "command": "-editor.action.toggleWordWrap"
-    },
-    {
-        "key": "alt+z",
-        "command": "-workbench.action.terminal.sizeToContentWidth",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalIsOpen || terminalFocus && terminalIsOpen && terminalProcessSupported"
-    },
-    {
-        "key": "ctrl+shift+space",
-        "command": "-editor.action.triggerParameterHints",
-        "when": "editorHasSignatureHelpProvider && editorTextFocus"
-    },
-    {
-        "key": "ctrl+shift+space",
-        "command": "-agentsVoice.startVoiceInChat",
-        "when": "agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/"
-    },
-    {
-        "key": "ctrl+shift+space",
-        "command": "-workbench.action.chat.voiceInputMode.holdToTalk",
-        "when": "agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput || chatIsEnabled && config.agents.voice.enabled && inChatInput && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && config.agents.voice.useBYOKVoiceModel =~ /\\S/"
-    },
-    {
-        "key": "ctrl+shift+space",
-        "command": "-issue.suggestRefresh",
-        "when": "suggestWidgetVisible && !isSessionsWindow"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-editor.action.triggerSuggest",
-        "when": "editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-settings.action.toggleAiSearch",
-        "when": "aiSettingResultsAvailable && inSettingsEditor"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-focusSuggestion",
-        "when": "suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-toggleSuggestionDetails",
-        "when": "suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-inlineChat.askInChat",
-        "when": "config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-inlineChat.start",
-        "when": "editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-notebook.cell.chat.start",
-        "when": "config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-search.action.searchWithAI",
-        "when": "hasAIResultProviderKey && searchViewletFocus"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.chat.holdToVoiceChatInChatView",
-        "when": "chatIsEnabled && hasSpeechProvider && !chatSessionRequestInProgress && !editorFocus && !inChatInput && !inSettingsEditor && !inlineChatFocused && !notebookEditorFocused && !searchViewletFocus"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.chat.startVoiceChat",
-        "when": "chatIsEnabled && hasSpeechProvider && inChatInput && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress || chatIsEnabled && hasSpeechProvider && inlineChatFocused && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.chat.stopListeningAndSubmit",
-        "when": "inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view'"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.chat.toggleSpeechToText",
-        "when": "chatIsEnabled && chatSpeechToTextConfigured && inChatInput && !chatTranscriptProgressActive && !editorFocus && !notebookEditorFocused"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.terminal.chat.start",
-        "when": "chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalHasBeenCreated || chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalProcessSupported"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-workbench.action.terminal.suggestToggleDetails",
-        "when": "simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.i && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-i>"
-    },
-    {
-        "key": "ctrl+i",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.i && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-i>"
     },
     {
         "key": "ctrl+k ctrl+x",
@@ -2151,11 +421,6 @@
         "key": "ctrl+shift+[",
         "command": "-editor.fold",
         "when": "editorTextFocus && foldingEnabled"
-    },
-    {
-        "key": "ctrl+shift+[",
-        "command": "-notebook.fold",
-        "when": "notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'"
     },
     {
         "key": "ctrl+k ctrl+0",
@@ -2238,11 +503,6 @@
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "ctrl+shift+]",
-        "command": "-notebook.unfold",
-        "when": "notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'"
-    },
-    {
         "key": "ctrl+k ctrl+j",
         "command": "-editor.unfoldAll",
         "when": "editorTextFocus && foldingEnabled"
@@ -2263,99 +523,9 @@
         "when": "editorTextFocus && foldingEnabled"
     },
     {
-        "key": "alt+f5",
-        "command": "-multiDiffEditor.goToNextChange",
-        "when": "activeEditor == 'multiDiffEditor'"
-    },
-    {
-        "key": "alt+f5",
-        "command": "-workbench.action.editor.nextChange",
-        "when": "editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'"
-    },
-    {
-        "key": "alt+f5",
-        "command": "-chatEditor.action.navigateNext",
-        "when": "chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && focusedCustomEditorIsEditable || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused"
-    },
-    {
-        "key": "alt+f5",
-        "command": "-workbench.action.compareEditor.nextChange",
-        "when": "textCompareEditorVisible"
-    },
-    {
-        "key": "shift+alt+f5",
-        "command": "-multiDiffEditor.goToPreviousChange",
-        "when": "activeEditor == 'multiDiffEditor'"
-    },
-    {
-        "key": "shift+alt+f5",
-        "command": "-workbench.action.editor.previousChange",
-        "when": "editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'"
-    },
-    {
-        "key": "shift+alt+f5",
-        "command": "-chatEditor.action.navigatePrevious",
-        "when": "chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && focusedCustomEditorIsEditable || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused"
-    },
-    {
-        "key": "shift+alt+f5",
-        "command": "-workbench.action.compareEditor.previousChange",
-        "when": "textCompareEditorVisible"
-    },
-    {
-        "key": "ctrl+shift+v",
-        "command": "-notebook.cell.pasteAbove",
-        "when": "notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+shift+v",
-        "command": "-editor.action.pasteAsText",
-        "when": "chatInputHasFocus"
-    },
-    {
         "key": "ctrl+shift+v",
         "command": "-markdown.togglePreview",
         "when": "!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "-repl.action.find",
-        "when": "inDebugRepl || inDebugRepl && focusedView == 'workbench.panel.repl.view'"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "-list.find",
-        "when": "listFocus && listSupportsFind"
-    },
-    {
-        "key": "ctrl+alt+f",
-        "command": "-list.find.replInputFocus",
-        "when": "view == 'workbench.panel.repl.view'"
-    },
-    {
-        "key": "alt+end alt+end",
-        "command": "-repl.focusLastItemExecuted",
-        "when": "isCompositeNotebook && mostRecentReplEditor || mostRecentReplEditor && !notebookCellListFocused"
-    },
-    {
-        "key": "ctrl+shift+backspace",
-        "command": "-search.searchEditor.action.deleteFileResults",
-        "when": "inSearchEditor"
-    },
-    {
-        "key": "ctrl+k f2",
-        "command": "-togglePeekWidgetFocus",
-        "when": "inReferenceSearchEditor || referenceSearchVisible"
-    },
-    {
-        "key": "ctrl+k f2",
-        "command": "-toggleQuickDiffWidgetFocus",
-        "when": "dirtyDiffVisible"
-    },
-    {
-        "key": "ctrl+k ctrl+alt+c",
-        "command": "-workbench.action.addComment",
-        "when": "activeCursorHasCommentingRange"
     },
     {
         "key": "ctrl+k ctrl+alt+c",
@@ -2363,311 +533,8 @@
         "when": "editorFocus"
     },
     {
-        "key": "f3",
-        "command": "-workbench.action.browser.findNext",
-        "when": "browserFindWidgetVisible && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "f3",
-        "command": "-list.find",
-        "when": "listFocus && listSupportsFind"
-    },
-    {
-        "key": "f3",
-        "command": "-workbench.action.chat.findNext",
-        "when": "chatFindSupported && inChat && !editorFocus"
-    },
-    {
-        "key": "f3",
-        "command": "-list.find.replInputFocus",
-        "when": "view == 'workbench.panel.repl.view'"
-    },
-    {
-        "key": "f3",
-        "command": "-notebook.findNext.fromWidget",
-        "when": "findWidgetVisible && notebookEditorFocused"
-    },
-    {
-        "key": "f3",
-        "command": "-pdfPreview.findNext",
-        "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
-    },
-    {
-        "key": "shift+f3",
-        "command": "-workbench.action.browser.findPrevious",
-        "when": "browserFindWidgetVisible && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "shift+f3",
-        "command": "-workbench.action.chat.findPrevious",
-        "when": "chatFindSupported && inChat && !editorFocus"
-    },
-    {
-        "key": "shift+f3",
-        "command": "-notebook.findPrevious.fromWidget",
-        "when": "findWidgetVisible && notebookEditorFocused"
-    },
-    {
-        "key": "shift+f3",
-        "command": "-pdfPreview.findPrevious",
-        "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-workbench.action.chat.runInTerminal",
-        "when": "accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-editor.action.replaceAll",
-        "when": "editorFocus && findWidgetVisible"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-quickInput.accept",
-        "when": "inQuickInput && quickInputType != 'quickWidget'"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-search.action.replaceAll",
-        "when": "replaceActive && searchViewletVisible && !findWidgetVisible"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-workbench.action.terminal.chat.insertCommand",
-        "when": "chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalHasBeenCreated && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks || chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalProcessSupported && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-workbench.action.terminal.chat.insertFirstCommand",
-        "when": "chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalProcessSupported && !terminalChatActiveRequest"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-workbench.action.chat.openSessionInNewEditorGroup",
-        "when": "agentSessionsViewerFocused && !isSessionsWindow"
-    },
-    {
-        "key": "ctrl+alt+enter",
-        "command": "-workbench.action.chat.skipTool",
-        "when": "chatHasToolConfirmation && inChat"
-    },
-    {
-        "key": "shift+alt+enter",
-        "command": "-workbench.action.chat.submitWithoutDispatching",
-        "when": "chatInputHasText && inChatInput && !chatSessionRequestInProgress && !chatTranscriptProgressActive && chatAgentKind == 'ask'"
-    },
-    {
-        "key": "shift+alt+enter",
-        "command": "-quickInput.accept",
-        "when": "inQuickInput && quickInputType != 'quickWidget'"
-    },
-    {
-        "key": "ctrl+escape",
-        "command": "-workbench.action.collapseVisibleComments",
-        "when": "commentWidgetVisible && editorFocus"
-    },
-    {
-        "key": "ctrl+escape",
-        "command": "-quickInput.hide",
-        "when": "inQuickInput"
-    },
-    {
-        "key": "ctrl+escape",
-        "command": "-workbench.action.chat.cancel",
-        "when": "chatSessionHasActiveRequest && !chatRemoteJobCreating || chatTranscriptProgressActive && !chatRemoteJobCreating"
-    },
-    {
-        "key": "ctrl+escape",
-        "command": "-workbench.action.focusActiveEditorGroup",
-        "when": "terminalFocus"
-    },
-    {
-        "key": "ctrl+shift+1",
-        "command": "-editor.action.replaceOne",
-        "when": "editorFocus && findWidgetVisible"
-    },
-    {
-        "key": "ctrl+shift+1",
-        "command": "-search.action.replace",
-        "when": "isEditableItem && matchFocus && replaceActive && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+shift+1",
-        "command": "-search.action.replaceAllInFile",
-        "when": "fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible"
-    },
-    {
-        "key": "ctrl+shift+1",
-        "command": "-search.action.replaceAllInFolder",
-        "when": "folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible"
-    },
-    {
-        "key": "alt+c",
-        "command": "-toggleFindCaseSensitive",
-        "when": "editorFocus"
-    },
-    {
-        "key": "alt+c",
-        "command": "-toggleSearchCaseSensitive",
-        "when": "searchViewletFocus"
-    },
-    {
-        "key": "alt+c",
-        "command": "-toggleSearchEditorCaseSensitive",
-        "when": "inSearchEditor && searchInputBoxFocus"
-    },
-    {
-        "key": "alt+c",
-        "command": "-workbench.action.chat.toggleFindCaseSensitive",
-        "when": "chatFindWidgetVisible"
-    },
-    {
-        "key": "alt+c",
-        "command": "-workbench.action.terminal.toggleFindCaseSensitive",
-        "when": "terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported"
-    },
-    {
-        "key": "alt+l",
-        "command": "-toggleFindInSelection",
-        "when": "editorFocus"
-    },
-    {
-        "key": "alt+l",
-        "command": "-toggleSearchEditorContextLines",
-        "when": "inSearchEditor"
-    },
-    {
-        "key": "alt+r",
-        "command": "-toggleFindRegex",
-        "when": "editorFocus"
-    },
-    {
-        "key": "alt+r",
-        "command": "-toggleSearchEditorRegex",
-        "when": "inSearchEditor && searchInputBoxFocus"
-    },
-    {
-        "key": "alt+r",
-        "command": "-toggleSearchRegex",
-        "when": "searchViewletFocus"
-    },
-    {
-        "key": "alt+r",
-        "command": "-workbench.action.chat.toggleFindRegex",
-        "when": "chatFindWidgetVisible"
-    },
-    {
-        "key": "alt+r",
-        "command": "-workbench.action.terminal.toggleFindRegex",
-        "when": "terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported"
-    },
-    {
-        "key": "alt+w",
-        "command": "-toggleFindWholeWord",
-        "when": "editorFocus"
-    },
-    {
-        "key": "alt+w",
-        "command": "-toggleSearchEditorWholeWord",
-        "when": "inSearchEditor && searchInputBoxFocus"
-    },
-    {
-        "key": "alt+w",
-        "command": "-toggleSearchWholeWord",
-        "when": "searchViewletFocus"
-    },
-    {
-        "key": "alt+w",
-        "command": "-workbench.action.chat.toggleFindWholeWord",
-        "when": "chatFindWidgetVisible"
-    },
-    {
-        "key": "alt+w",
-        "command": "-workbench.action.terminal.toggleFindWholeWord",
-        "when": "terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported"
-    },
-    {
-        "key": "alt+p",
-        "command": "-togglePreserveCase",
-        "when": "editorFocus"
-    },
-    {
-        "key": "alt+p",
-        "command": "-keybindings.editor.toggleSortByPrecedence",
-        "when": "inKeybindings"
-    },
-    {
-        "key": "alt+p",
-        "command": "-toggleSearchPreserveCase",
-        "when": "searchViewletFocus"
-    },
-    {
-        "key": "alt+p",
-        "command": "-workbench.action.chat.previousQuestion",
-        "when": "chatHasQuestionCarousel && inChat && inChatQuestionCarousel"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-focusSuggestion",
-        "when": "suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-toggleSuggestionDetails",
-        "when": "suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-quickInput.toggleHover",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'",
-        "args": {
-            "text": "\u001b[24~a"
-        }
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-workbench.action.terminal.triggerSuggest",
-        "when": "config.terminal.integrated.suggest.enabled && terminalFocus && terminalProcessSupported && !terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-markdown.editor.triggerSuggest",
-        "when": "markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'"
-    },
-    {
-        "key": "ctrl+space",
-        "command": "-workbench.action.terminal.suggestToggleDetails",
-        "when": "simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible"
-    },
-    {
-        "key": "ctrl+pagedown",
-        "command": "-selectNextPageSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "ctrl+pagedown",
-        "command": "-quickInput.pageNext",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
         "key": "ctrl+pagedown",
         "command": "-workbench.action.nextEditor"
-    },
-    {
-        "key": "ctrl+pagedown",
-        "command": "-workbench.action.terminal.focusNext",
-        "when": "terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus"
-    },
-    {
-        "key": "ctrl+pagedown",
-        "command": "-notebook.focusNextEditor",
-        "when": "accessibilityModeEnabled && notebookCellEditorFocused"
     },
     {
         "key": "ctrl+pagedown",
@@ -2676,27 +543,7 @@
     },
     {
         "key": "ctrl+pageup",
-        "command": "-selectPrevPageSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion"
-    },
-    {
-        "key": "ctrl+pageup",
-        "command": "-quickInput.pagePrevious",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+pageup",
         "command": "-workbench.action.previousEditor"
-    },
-    {
-        "key": "ctrl+pageup",
-        "command": "-workbench.action.terminal.focusPrevious",
-        "when": "terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus"
-    },
-    {
-        "key": "ctrl+pageup",
-        "command": "-notebook.focusPreviousEditor",
-        "when": "accessibilityModeEnabled && notebookCellEditorFocused"
     },
     {
         "key": "ctrl+pageup",
@@ -2704,94 +551,9 @@
         "when": "inDebugRepl"
     },
     {
-        "key": "ctrl+alt+space",
-        "command": "-toggleSuggestionFocus",
-        "when": "suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "ctrl+alt+space",
-        "command": "-workbench.action.terminal.suggestToggleDetailsFocus",
-        "when": "!textInputFocus"
-    },
-    {
-        "key": "ctrl+shift+;",
-        "command": "-breadcrumbs.focus",
-        "when": "breadcrumbsPossible && breadcrumbsVisible"
-    },
-    {
-        "key": "space",
-        "command": "-breadcrumbs.revealFocused",
-        "when": "breadcrumbsActive && breadcrumbsVisible"
-    },
-    {
-        "key": "space",
-        "command": "-list.toggleExpand",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "space",
-        "command": "-notification.toggle",
-        "when": "notificationFocus"
-    },
-    {
-        "key": "space",
-        "command": "-quickInput.toggleCheckbox",
-        "when": "inQuickInput && !inputFocus && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "space",
-        "command": "-refactorPreview.toggleCheckedState",
-        "when": "listFocus && refactorPreview.enabled && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "space",
-        "command": "-debug.toggleBreakpoint",
-        "when": "breakpointsFocused && !inputFocus"
-    },
-    {
-        "key": "space",
-        "command": "-filesExplorer.openFilePreserveFocus",
-        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsFolder && !inputFocus"
-    },
-    {
-        "key": "space",
-        "command": "-list.stickyScrolltoggleExpand",
-        "when": "treestickyScrollFocused"
-    },
-    {
-        "key": "space",
-        "command": "-toggleSectionCodeAction",
-        "when": "codeActionMenuVisible && !codeActionMenuFilterFocused"
-    },
-    {
-        "key": "shift+alt+f7",
-        "command": "-chatEditor.action.toggleDiff",
-        "when": "chatEdits.hasEditorModifications && editorFocus || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable"
-    },
-    {
         "key": "ctrl+alt+c",
         "command": "-copyFilePath",
         "when": "!editorFocus"
-    },
-    {
-        "key": "ctrl+alt+c",
-        "command": "-debug.copyWatchExpression",
-        "when": "watchExpressionsExist && !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'"
-    },
-    {
-        "key": "ctrl+alt+c",
-        "command": "-search.action.copyPath",
-        "when": "fileMatchOrFolderMatchWithResourceFocus"
-    },
-    {
-        "key": "ctrl+alt+c",
-        "command": "-workbench.action.browser.addElementCommentToChat",
-        "when": "browserHasUrl && chatIsEnabled && !browserHasError && activeEditor == 'workbench.editor.browser'",
-        "args": {
-            "continuous": true,
-            "mode": "comment",
-            "highlightFocusedElement": true
-        }
     },
     {
         "key": "ctrl+shift+alt+c",
@@ -2814,11 +576,6 @@
         "when": "debuggersAvailable && debugState != 'initializing'"
     },
     {
-        "key": "ctrl+f5",
-        "command": "-workbench.action.browser.hardReload",
-        "when": "browserFocused && activeEditor == 'workbench.editor.browser'"
-    },
-    {
         "key": "f5",
         "command": "-debug.openView",
         "when": "!debuggersAvailable"
@@ -2834,121 +591,14 @@
         "when": "debugState == 'stopped'"
     },
     {
-        "key": "f5",
-        "command": "-workbench.action.browser.reload",
-        "when": "browserFocused && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "alt+-",
-        "command": "-decreaseSearchEditorContextLines",
-        "when": "inSearchEditor"
-    },
-    {
-        "key": "alt+f1",
-        "command": "-editor.action.accessibilityHelp",
-        "when": "!accessibilityHelpIsShown"
-    },
-    {
-        "key": "shift+alt+f1",
-        "command": "-editor.action.accessibilityHelp",
-        "when": "!accessibilityHelpIsShown"
-    },
-    {
-        "key": "alt+a",
-        "command": "-editor.action.accessibilityHelpConfigureAssignedKeybindings",
-        "when": "accessibilityHelpIsShown && accessibleViewHasAssignedKeybindings"
-    },
-    {
-        "key": "alt+k",
-        "command": "-editor.action.accessibilityHelpConfigureKeybindings",
-        "when": "accessibilityHelpIsShown && accessibleViewHasUnassignedKeybindings"
-    },
-    {
-        "key": "alt+k",
-        "command": "-keybindings.editor.recordSearchKeys",
-        "when": "inKeybindings && inKeybindingsSearch"
-    },
-    {
-        "key": "alt+h",
-        "command": "-editor.action.accessibilityHelpOpenHelpLink",
-        "when": "accessibilityHelpIsShown"
-    },
-    {
         "key": "alt+h",
         "command": "-testing.toggleTestingPeekHistory",
         "when": "testing.isPeekVisible"
     },
     {
-        "key": "alt+f2",
-        "command": "-editor.action.accessibleView"
-    },
-    {
-        "key": "shift+alt+f2",
-        "command": "-editor.action.accessibleView"
-    },
-    {
-        "key": "shift+alt+f2",
-        "command": "-workbench.action.terminal.focusAccessibleBuffer",
-        "when": "accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported"
-    },
-    {
-        "key": "alt+f6",
-        "command": "-editor.action.accessibleViewDisableHint",
-        "when": "accessibilityHelpIsShown && accessibleViewVerbosityEnabled || accessibleViewIsShown && accessibleViewVerbosityEnabled"
-    },
-    {
-        "key": "ctrl+alt+pagedown",
-        "command": "-editor.action.accessibleViewNextCodeBlock",
-        "when": "accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'"
-    },
-    {
-        "key": "ctrl+alt+pagedown",
-        "command": "-quickInput.pageNext",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+pagedown",
-        "command": "-workbench.action.chat.nextCodeBlock",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
-        "key": "ctrl+alt+pageup",
-        "command": "-editor.action.accessibleViewPreviousCodeBlock",
-        "when": "accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'"
-    },
-    {
-        "key": "ctrl+alt+pageup",
-        "command": "-quickInput.pagePrevious",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+pageup",
-        "command": "-workbench.action.chat.previousCodeBlock",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
-        "key": "insert",
-        "command": "-editor.action.toggleOvertypeInsertMode"
-    },
-    {
         "key": "shift+f9",
         "command": "-editor.debug.action.toggleInlineBreakpoint",
         "when": "editorTextFocus"
-    },
-    {
-        "key": "shift+f9",
-        "command": "-settings.action.showContextMenu",
-        "when": "inSettingsEditor"
-    },
-    {
-        "key": "shift+alt+d",
-        "command": "-editor.detectLanguage",
-        "when": "editorTextFocus && !notebookEditable"
-    },
-    {
-        "key": "shift+alt+d",
-        "command": "-notebook.cell.detectLanguage",
-        "when": "notebookCellEditable && notebookEditable"
     },
     {
         "key": "shift+alt+h",
@@ -2981,111 +631,6 @@
         "when": "editorHasCallHierarchyProvider"
     },
     {
-        "key": "shift+alt+f",
-        "command": "-filesExplorer.findInFolder",
-        "when": "explorerResourceIsFolder && filesExplorerFocus && foldersViewVisible && !inputFocus"
-    },
-    {
-        "key": "shift+alt+f",
-        "command": "-search.action.restrictSearchToFolder",
-        "when": "folderMatchWithResourceFocus && searchViewletVisible"
-    },
-    {
-        "key": "alt+=",
-        "command": "-increaseSearchEditorContextLines",
-        "when": "inSearchEditor"
-    },
-    {
-        "key": "ctrl+k ctrl+a",
-        "command": "-keybindings.editor.addKeybinding",
-        "when": "inKeybindings && keybindingFocus"
-    },
-    {
-        "key": "ctrl+k ctrl+e",
-        "command": "-keybindings.editor.defineWhenExpression",
-        "when": "inKeybindings && keybindingFocus"
-    },
-    {
-        "key": "alt+home",
-        "command": "-list.focusAnyFirst",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "alt+end",
-        "command": "-list.focusAnyLast",
-        "when": "listFocus && !inputFocus && !treestickyScrollFocused"
-    },
-    {
-        "key": "ctrl+k m",
-        "command": "-notebook.cell.changeLanguage",
-        "when": "notebookCellEditable && notebookEditable && notebookEditorFocused"
-    },
-    {
-        "key": "ctrl+k m",
-        "command": "-workbench.action.editor.changeLanguageMode",
-        "when": "!notebookEditorFocused"
-    },
-    {
-        "key": "ctrl+k m",
-        "command": "-pr.makeSuggestion",
-        "when": "commentEditorFocused"
-    },
-    {
-        "key": "y",
-        "command": "-notebook.cell.changeToCode",
-        "when": "notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'markup'"
-    },
-    {
-        "key": "y",
-        "command": "-filesExplorer.copy",
-        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus"
-    },
-    {
-        "key": "m",
-        "command": "-notebook.cell.changeToMarkdown",
-        "when": "notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'code'"
-    },
-    {
-        "key": "ctrl+k i",
-        "command": "-notebook.cell.chat.start",
-        "when": "config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "alt+delete",
-        "command": "-notebook.cell.clearOutputs",
-        "when": "notebookCellEditable && notebookCellHasOutputs && notebookEditable && notebookEditorFocused && !inputFocus"
-    },
-    {
-        "key": "alt+delete",
-        "command": "-markdown.editor.deleteWordRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+k t",
-        "command": "-notebook.cell.collapseCellOutput",
-        "when": "notebookCellHasOutputs && notebookCellListFocused && !inputFocus && !notebookCellOutputIsCollapsed"
-    },
-    {
-        "key": "ctrl+k t",
-        "command": "-notebook.cell.expandCellOutput",
-        "when": "notebookCellListFocused && notebookCellOutputIsCollapsed"
-    },
-    {
-        "key": "shift+alt+meta+j",
-        "command": "-notebook.cell.joinAbove",
-        "when": "notebookEditorFocused"
-    },
-    {
-        "key": "alt+meta+j",
-        "command": "-notebook.cell.joinBelow",
-        "when": "notebookEditorFocused"
-    },
-    {
-        "key": "ctrl+k ctrl+shift+\\",
-        "command": "-notebook.cell.split",
-        "when": "editorTextFocus && notebookCellEditable && notebookEditable && notebookEditorFocused"
-    },
-    {
         "key": "ctrl+k ctrl+shift+\\",
         "command": "-workbench.action.joinEditorInGroup",
         "when": "sideBySideEditorActive"
@@ -3096,76 +641,9 @@
         "when": "activeEditorCanSplitInGroup"
     },
     {
-        "key": "ctrl+k y",
-        "command": "-notebook.cell.toggleOutputScrolling",
-        "when": "notebookCellHasOutputs && notebookCellListFocused && !inputFocus"
-    },
-    {
-        "key": "ctrl+k ctrl+shift+n",
-        "command": "-notifications.showList"
-    },
-    {
-        "key": "ctrl+shift+alt+enter",
-        "command": "-quickInput.accept",
-        "when": "inQuickInput && quickInputType != 'quickWidget'"
-    },
-    {
-        "key": "ctrl+alt+home",
-        "command": "-quickInput.first",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+escape",
-        "command": "-quickInput.hide",
-        "when": "inQuickInput"
-    },
-    {
-        "key": "alt+escape",
-        "command": "-quickInput.hide",
-        "when": "inQuickInput"
-    },
-    {
-        "key": "ctrl+alt+end",
-        "command": "-quickInput.last",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+down",
-        "command": "-quickInput.nextSeparator",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+down",
-        "command": "-workbench.action.chat.nextUserPrompt",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
-        "key": "ctrl+alt+up",
-        "command": "-quickInput.previousSeparator",
-        "when": "inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'"
-    },
-    {
-        "key": "ctrl+alt+up",
-        "command": "-workbench.action.chat.previousUserPrompt",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
         "key": "ctrl+alt+r",
         "command": "-revealFileInOS",
         "when": "!editorFocus"
-    },
-    {
-        "key": "ctrl+alt+r",
-        "command": "-workbench.action.terminal.runRecentCommand",
-        "when": "terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled"
-    },
-    {
-        "key": "ctrl+alt+r",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "accessibilityModeEnabled && terminalFocus",
-        "args": {
-            "text": "\u0012"
-        }
     },
     {
         "key": "ctrl+; ctrl+x",
@@ -3256,95 +734,6 @@
         "command": "-testing.toggleInlineTestOutput"
     },
     {
-        "key": "ctrl+alt+meta+n",
-        "command": "-welcome.showNewFileEntries",
-        "when": "!isSessionsWindow"
-    },
-    {
-        "key": "ctrl+alt+/",
-        "command": "-workbench.action.browser.openOrList"
-    },
-    {
-        "key": "ctrl+shift+alt+s",
-        "command": "-workbench.action.chat.attachAppWindowScreenshot",
-        "when": "chatIsEnabled && config.chat.appWindowScreenshots.enabled"
-    },
-    {
-        "key": "alt+t",
-        "command": "-workbench.action.chat.focusQuestionCarouselTerminal",
-        "when": "chatHasQuestionCarousel && chatQuestionCarouselHasTerminal && inChat && inChatQuestionCarousel"
-    },
-    {
-        "key": "alt+t",
-        "command": "-workbench.action.chat.toggleThinkingContentAccessibleView",
-        "when": "accessibleViewIsShown && chatIsEnabled && accessibleViewCurrentProviderId == 'panelChat'"
-    },
-    {
-        "key": "ctrl+shift+/",
-        "command": "-workbench.action.chat.focusTip",
-        "when": "inChat || inChat && inChatTip"
-    },
-    {
-        "key": "ctrl+f9",
-        "command": "-workbench.action.chat.nextFileTree",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
-        "key": "alt+n",
-        "command": "-workbench.action.chat.nextQuestion",
-        "when": "chatHasQuestionCarousel && inChat && inChatQuestionCarousel"
-    },
-    {
-        "key": "ctrl+alt+i",
-        "command": "-workbench.action.chat.open",
-        "when": "!chatSetupDisabledInWorkspace && !chatSetupHidden"
-    },
-    {
-        "key": "ctrl+alt+i",
-        "command": "-workbench.action.chat.showUpdateRequired",
-        "when": "workbench.panel.chat.updateRequired.active"
-    },
-    {
-        "key": "ctrl+alt+i",
-        "command": "-workbench.panel.chat",
-        "when": "workbench.panel.chat.view.copilot.active"
-    },
-    {
-        "key": "ctrl+alt+.",
-        "command": "-workbench.action.chat.openModelPicker",
-        "when": "chatIsEnabled && inChatInput"
-    },
-    {
-        "key": "ctrl+shift+alt+i",
-        "command": "-workbench.action.chat.openagent",
-        "when": "config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden"
-    },
-    {
-        "key": "ctrl+shift+f9",
-        "command": "-workbench.action.chat.previousFileTree",
-        "when": "chatIsEnabled && inChat"
-    },
-    {
-        "key": "ctrl+alt+meta+/",
-        "command": "-workbench.action.chat.run-in-new-chat.prompt.current",
-        "when": "chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'"
-    },
-    {
-        "key": "alt+meta+/",
-        "command": "-workbench.action.chat.run.prompt",
-        "when": "chatIsEnabled"
-    },
-    {
-        "key": "alt+meta+/",
-        "command": "-workbench.action.chat.run.prompt.current",
-        "when": "chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'"
-    },
-    {
-        "key": "ctrl+shift+alt+m",
-        "command": "-workbench.action.chat.toggleAgentsMode",
-        "when": "chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled"
-    },
-    {
         "key": "ctrl+k ctrl+w",
         "command": "-workbench.action.closeAllEditors"
     },
@@ -3367,38 +756,6 @@
         "when": "activeEditorGroupEmpty && multipleEditorGroups"
     },
     {
-        "key": "ctrl+w",
-        "command": "-workbench.action.restoreAuxiliaryBar",
-        "when": "auxiliaryBarMaximized"
-    },
-    {
-        "key": "ctrl+w",
-        "command": "-workbench.action.terminal.killEditor",
-        "when": "terminalEditorFocus && terminalFocus && terminalHasBeenCreated || terminalEditorFocus && terminalFocus && terminalProcessSupported"
-    },
-    {
-        "key": "ctrl+w",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.w && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-w>"
-    },
-    {
-        "key": "ctrl+w",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.w && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-w>"
-    },
-    {
-        "key": "ctrl+w",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-w>"
-    },
-    {
-        "key": "ctrl+w",
-        "command": "--workbench.action.switchWindow"
-    },
-    {
         "key": "ctrl+k u",
         "command": "-workbench.action.closeUnmodifiedEditors"
     },
@@ -3409,11 +766,6 @@
     {
         "key": "alt+f4",
         "command": "-workbench.action.closeWindow"
-    },
-    {
-        "key": "ctrl+k shift+o",
-        "command": "-workbench.action.compareEditor.openSide",
-        "when": "inDiffEditor"
     },
     {
         "key": "ctrl+k o",
@@ -3451,16 +803,6 @@
         "when": "debugState == 'stopped'"
     },
     {
-        "key": "f10",
-        "command": "-extension.node-debug.startWithStopOnEntry",
-        "when": "!inDebugMode && debugConfigurationType == 'node' || !inDebugMode && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && debugConfigurationType == 'pwa-node'"
-    },
-    {
-        "key": "ctrl+alt+v",
-        "command": "-workbench.action.editorDictation.start",
-        "when": "editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress"
-    },
-    {
         "key": "ctrl+k =",
         "command": "-workbench.action.evenEditorWidths",
         "when": "editorPartMultipleEditorGroups"
@@ -3470,54 +812,8 @@
         "command": "-workbench.action.files.copyPathOfActiveFile"
     },
     {
-        "key": "ctrl+o",
-        "command": "-workbench.action.files.openFileFolder",
-        "when": "isMacNative && openFolderWorkspaceSupport"
-    },
-    {
-        "key": "ctrl+o",
-        "command": "-workbench.action.files.openFolderViaWorkspace",
-        "when": "!openFolderWorkspaceSupport && workbenchState == 'workspace'"
-    },
-    {
-        "key": "ctrl+o",
-        "command": "-workbench.action.files.openLocalFile",
-        "when": "remoteFileDialogVisible"
-    },
-    {
-        "key": "ctrl+o",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.o && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-o>"
-    },
-    {
-        "key": "ctrl+o",
-        "command": "-vscode-neovim.escape",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.o && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-o>"
-    },
-    {
-        "key": "ctrl+k ctrl+o",
-        "command": "-workbench.action.files.openLocalFolder",
-        "when": "remoteFileDialogVisible"
-    },
-    {
         "key": "ctrl+k r",
         "command": "-workbench.action.files.revealActiveFileInWindows"
-    },
-    {
-        "key": "ctrl+shift+s",
-        "command": "-workbench.action.files.saveLocalFile",
-        "when": "remoteFileDialogVisible"
-    },
-    {
-        "key": "ctrl+shift+s",
-        "command": "-workbench.action.issueReporter.captureScreenshot",
-        "when": "issueReporterOpen"
-    },
-    {
-        "key": "ctrl+k s",
-        "command": "-workbench.action.files.saveWithoutFormatting"
     },
     {
         "key": "ctrl+k ctrl+up",
@@ -3589,52 +885,9 @@
         "command": "-workbench.action.gotoLine"
     },
     {
-        "key": "ctrl+g",
-        "command": "-workbench.action.terminal.goToRecentDirectory",
-        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported"
-    },
-    {
-        "key": "ctrl+g",
-        "command": "-pdfPreview.goToPage",
-        "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
-    },
-    {
-        "key": "ctrl+g",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.g && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-g>"
-    },
-    {
-        "key": "ctrl+g",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.g && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-g>"
-    },
-    {
-        "key": "ctrl+g",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-g>"
-    },
-    {
         "key": "ctrl+shift+o",
         "command": "-workbench.action.gotoSymbol",
         "when": "!accessibilityHelpIsShown && !accessibleViewIsShown"
-    },
-    {
-        "key": "ctrl+shift+o",
-        "command": "-workbench.action.terminal.openDetectedLink",
-        "when": "terminalFocus && terminalHasBeenCreated"
-    },
-    {
-        "key": "ctrl+shift+o",
-        "command": "-editor.action.accessibleViewGoToSymbol",
-        "when": "accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown"
-    },
-    {
-        "key": "ctrl+shift+o",
-        "command": "-pdfPreview.goToSection",
-        "when": "editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'"
     },
     {
         "key": "ctrl+k enter",
@@ -3662,36 +915,16 @@
         "command": "-workbench.action.moveActiveEditorGroupDown"
     },
     {
-        "key": "ctrl+k down",
-        "command": "-views.moveViewDown",
-        "when": "focusedView != ''"
-    },
-    {
         "key": "ctrl+k left",
         "command": "-workbench.action.moveActiveEditorGroupLeft"
-    },
-    {
-        "key": "ctrl+k left",
-        "command": "-views.moveViewLeft",
-        "when": "focusedView != ''"
     },
     {
         "key": "ctrl+k right",
         "command": "-workbench.action.moveActiveEditorGroupRight"
     },
     {
-        "key": "ctrl+k right",
-        "command": "-views.moveViewRight",
-        "when": "focusedView != ''"
-    },
-    {
         "key": "ctrl+k up",
         "command": "-workbench.action.moveActiveEditorGroupUp"
-    },
-    {
-        "key": "ctrl+k up",
-        "command": "-views.moveViewUp",
-        "when": "focusedView != ''"
     },
     {
         "key": "ctrl+shift+pageup",
@@ -3714,11 +947,6 @@
         "command": "-workbench.action.moveEditorToNextGroup"
     },
     {
-        "key": "ctrl+alt+right",
-        "command": "-quickInput.acceptInBackground",
-        "when": "cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"
-    },
-    {
         "key": "ctrl+alt+left",
         "command": "-workbench.action.moveEditorToPreviousGroup"
     },
@@ -3728,29 +956,14 @@
         "when": "canNavigateBack"
     },
     {
-        "key": "browserback",
-        "command": "-workbench.action.browser.goBack",
-        "when": "browserCanGoBack && activeEditor == 'workbench.editor.browser'"
-    },
-    {
         "key": "ctrl+alt+-",
         "command": "-workbench.action.navigateBack",
         "when": "canNavigateBack"
     },
     {
-        "key": "ctrl+alt+-",
-        "command": "-workbench.action.quickInputBack",
-        "when": "inQuickOpen"
-    },
-    {
         "key": "browserforward",
         "command": "-workbench.action.navigateForward",
         "when": "canNavigateForward"
-    },
-    {
-        "key": "browserforward",
-        "command": "-workbench.action.browser.goForward",
-        "when": "browserCanGoForward && activeEditor == 'workbench.editor.browser'"
     },
     {
         "key": "ctrl+shift+-",
@@ -3766,99 +979,8 @@
         "command": "-workbench.action.newWindow"
     },
     {
-        "key": "ctrl+shift+n",
-        "command": "-chatEditor.action.reject",
-        "when": "chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified"
-    },
-    {
         "key": "ctrl+k ctrl+pagedown",
         "command": "-workbench.action.nextEditorInGroup"
-    },
-    {
-        "key": "ctrl+shift+alt+a",
-        "command": "-workbench.action.openAgentsWindow",
-        "when": "accessibilityModeEnabled && chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow",
-        "args": {
-            "source": "keyboardShortcut"
-        }
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-workbench.action.openChat",
-        "when": "chatIsEnabled && inChat && inChatEditor"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-chatEditor.action.undoHunk",
-        "when": "chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-workbench.action.chat.newChat",
-        "when": "chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-markdown.editor.cursorDown",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-chatgpt.newChat",
-        "when": "chatgpt.supportsNewChatKeyShortcut"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.n && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-n>"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.n && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-n>"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-n>"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-list.focusDown",
-        "when": "inReferenceSearchEditor && neovim.mode == 'normal'"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-list.focusDown",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-showNextParameterHint",
-        "when": "editorTextFocus && parameterHintsMultipleSignatures && parameterHintsVisible"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-selectNextSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-workbench.action.quickOpenSelectNext",
-        "when": "inQuickOpen && neovim.mode != 'cmdline'"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-selectNextCodeAction",
-        "when": "codeActionMenuVisible"
-    },
-    {
-        "key": "ctrl+n",
-        "command": "-focusNextRenameSuggestion",
-        "when": "renameInputVisible"
     },
     {
         "key": "alt+1",
@@ -3916,25 +1038,8 @@
         "command": "-workbench.action.previousEditorInGroup"
     },
     {
-        "key": "ctrl+shift+alt+l",
-        "command": "-workbench.action.quickchat.toggle",
-        "when": "chatIsEnabled"
-    },
-    {
         "key": "ctrl+q",
         "command": "-workbench.action.quit"
-    },
-    {
-        "key": "ctrl+q",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.q && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-q>"
-    },
-    {
-        "key": "ctrl+q",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.q && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-q>"
     },
     {
         "key": "ctrl+alt+o",
@@ -3961,29 +1066,6 @@
     {
         "key": "ctrl+t",
         "command": "-workbench.action.showAllSymbols"
-    },
-    {
-        "key": "ctrl+t",
-        "command": "-workbench.action.browser.newTab",
-        "when": "activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+t",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.t && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-t>"
-    },
-    {
-        "key": "ctrl+t",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.t && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-t>"
-    },
-    {
-        "key": "ctrl+t",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-t>"
     },
     {
         "key": "ctrl+\\",
@@ -4015,53 +1097,6 @@
         "when": "taskCommandsRegistered"
     },
     {
-        "key": "ctrl+shift+alt+o",
-        "command": "-workbench.action.terminal.chat.focusMostRecentChatTerminalOutput",
-        "when": "inChat"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-workbench.action.terminal.chat.rerunRequest",
-        "when": "chatIsEnabled && terminalChatFocus && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatFocus && terminalProcessSupported && !terminalChatActiveRequest"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-workbench.action.terminal.runRecentCommand",
-        "when": "accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-workbench.action.quickOpenNavigateNextInRecentFilesPicker",
-        "when": "inQuickOpen && inRecentFilesPicker"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-workbench.action.reloadWindow",
-        "when": "isDevelopment"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-workbench.action.browser.reload",
-        "when": "browserFocused && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-pr.refreshDescription",
-        "when": "!isSessionsWindow && activeWebviewPanelId == 'PullRequestOverview'"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.r && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-r>"
-    },
-    {
-        "key": "ctrl+r",
-        "command": "-vscode-neovim.send-blocking",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.r && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-r>"
-    },
-    {
         "key": "ctrl+shift+alt+`",
         "command": "-workbench.action.terminal.newInNewWindow",
         "when": "terminalHasBeenCreated || terminalProcessSupported"
@@ -4070,97 +1105,6 @@
         "key": "ctrl+shift+c",
         "command": "-workbench.action.terminal.openNativeConsole",
         "when": "!isSessionsWindow && !terminalFocus"
-    },
-    {
-        "key": "ctrl+shift+c",
-        "command": "-workbench.action.browser.addElementToChat",
-        "when": "browserHasUrl && chatIsEnabled && !browserHasError && activeEditor == 'workbench.editor.browser'",
-        "args": {
-            "highlightFocusedElement": true
-        }
-    },
-    {
-        "key": "alt+space",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'",
-        "args": {
-            "text": "\u001b[24~b"
-        }
-    },
-    {
-        "key": "alt+right",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001b[1;5C"
-        }
-    },
-    {
-        "key": "alt+right",
-        "command": "-workbench.action.terminal.focusNextPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
-    },
-    {
-        "key": "alt+right",
-        "command": "-quickInput.acceptInBackground",
-        "when": "cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'"
-    },
-    {
-        "key": "alt+right",
-        "command": "-workbench.action.browser.goForward",
-        "when": "browserCanGoForward && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "alt+right",
-        "command": "-markdown.editor.cursorWordRight",
-        "when": "false"
-    },
-    {
-        "key": "alt+left",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001b[1;5D"
-        }
-    },
-    {
-        "key": "alt+left",
-        "command": "-workbench.action.terminal.focusPreviousPane",
-        "when": "terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive"
-    },
-    {
-        "key": "alt+left",
-        "command": "-workbench.action.browser.goBack",
-        "when": "browserCanGoBack && activeEditor == 'workbench.editor.browser'"
-    },
-    {
-        "key": "alt+left",
-        "command": "-markdown.editor.cursorWordLeft",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+alt+g",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u0007"
-        }
-    },
-    {
-        "key": "ctrl+shift+2",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u0000"
-        }
-    },
-    {
-        "key": "ctrl+shift+6",
-        "command": "-workbench.action.terminal.sendSequence",
-        "when": "terminalFocus",
-        "args": {
-            "text": "\u001e"
-        }
     },
     {
         "key": "ctrl+shift+5",
@@ -4191,11 +1135,6 @@
         "when": "debugState != 'inactive'"
     },
     {
-        "key": "f11",
-        "command": "-extension.node-debug.startWithStopOnEntry",
-        "when": "!inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'node' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-node'"
-    },
-    {
         "key": "ctrl+k ctrl+m",
         "command": "-workbench.action.toggleMaximizeEditorGroup",
         "when": "editorPartMaximizedEditorGroup || editorPartMultipleEditorGroups"
@@ -4210,54 +1149,24 @@
         "command": "-workbench.action.zoomIn"
     },
     {
-        "key": "ctrl+numpad_add",
-        "command": "-workbench.action.browser.zoomIn",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
-    },
-    {
         "key": "ctrl+shift+=",
         "command": "-workbench.action.zoomIn"
-    },
-    {
-        "key": "ctrl+shift+=",
-        "command": "-workbench.action.browser.zoomIn",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
     },
     {
         "key": "ctrl+=",
         "command": "-workbench.action.zoomIn"
     },
     {
-        "key": "ctrl+=",
-        "command": "-workbench.action.browser.zoomIn",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
-    },
-    {
         "key": "ctrl+numpad_subtract",
         "command": "-workbench.action.zoomOut"
     },
     {
-        "key": "ctrl+numpad_subtract",
-        "command": "-workbench.action.browser.zoomOut",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
-    },
-    {
         "key": "ctrl+-",
         "command": "-workbench.action.zoomOut"
-    },
-    {
-        "key": "ctrl+-",
-        "command": "-workbench.action.browser.zoomOut",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
     },
     {
         "key": "ctrl+numpad0",
         "command": "-workbench.action.zoomReset"
-    },
-    {
-        "key": "ctrl+numpad0",
-        "command": "-workbench.action.browser.resetZoom",
-        "when": "browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'"
     },
     {
         "key": "ctrl+shift+m",
@@ -4265,19 +1174,9 @@
         "when": "workbench.panel.markers.view.active"
     },
     {
-        "key": "ctrl+shift+m",
-        "command": "-agentsVoice.toggleMute",
-        "when": "agentsVoiceConnected && agentsVoiceEntitled && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled || agentsVoiceConnected && agentsVoiceEntitled && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow || agentsVoiceConnected && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceConnected && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceConnected && agentsVoiceEntitled && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceConnected && agentsVoiceEntitled && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow && config.agents.voice.useBYOKVoiceModel =~ /\\S/"
-    },
-    {
         "key": "ctrl+shift+y",
         "command": "-workbench.debug.action.toggleRepl",
         "when": "workbench.panel.repl.view.active"
-    },
-    {
-        "key": "ctrl+shift+y",
-        "command": "-chatEditor.action.accept",
-        "when": "chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified"
     },
     {
         "key": "ctrl+k c",
@@ -4309,178 +1208,9 @@
         "when": "workbench.scm.active"
     },
     {
-        "key": "ctrl+shift+g",
-        "command": "-workbench.action.terminal.openDetectedLink",
-        "when": "accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal'"
-    },
-    {
         "key": "ctrl+shift+f",
         "command": "-workbench.view.search",
         "when": "workbench.view.search.active && neverMatch =~ /doesNotMatch/"
-    },
-    {
-        "key": "ctrl+shift+f",
-        "command": "-workbench.action.terminal.searchWorkspace",
-        "when": "terminalFocus && terminalProcessSupported && terminalTextSelected"
-    },
-    {
-        "key": "shift+i",
-        "command": "-agentSession.markRead",
-        "when": "agentSessionsViewerFocused && listFocus && !inputFocus && !isSessionsWindow && !treestickyScrollFocused"
-    },
-    {
-        "key": "shift+u",
-        "command": "-agentSession.markUnread",
-        "when": "agentSessionsViewerFocused && listFocus && !inputFocus && !isSessionsWindow && !treestickyScrollFocused"
-    },
-    {
-        "key": "shift+delete",
-        "command": "-agentSession.unarchive",
-        "when": "agentSessionChildCanArchive && agentSessionIsArchived && agentSessionsViewerFocused || agentSessionIsArchived && agentSessionsViewerFocused && !agentSessionIsChild"
-    },
-    {
-        "key": "shift+delete",
-        "command": "-deleteFile",
-        "when": "filesExplorerFocus && foldersViewVisible && !inputFocus"
-    },
-    {
-        "key": "shift+delete",
-        "command": "-vscode-neovim.send",
-        "when": "neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<S-Del>"
-    },
-    {
-        "key": "ctrl+shift+t",
-        "command": "-workbench.action.chat.focusTodosView",
-        "when": "inChatInput && chatAgentKind == 'agent' || inChatTodoList && chatAgentKind == 'agent'"
-    },
-    {
-        "key": "ctrl+shift+t",
-        "command": "-mergeEditor.toggleBetweenInputs",
-        "when": "isMergeEditor"
-    },
-    {
-        "key": "alt+home alt+home",
-        "command": "-repl.input.focus",
-        "when": "mostRecentReplEditor"
-    },
-    {
-        "key": "ctrl+alt+y",
-        "command": "-chatEditor.action.acceptAllEdits",
-        "when": "chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified"
-    },
-    {
-        "key": "ctrl+shift+alt+g",
-        "command": "-editor.action.announceCursorPosition",
-        "when": "accessibilityModeEnabled && editorTextFocus"
-    },
-    {
-        "key": "ctrl+e",
-        "command": "-editor.action.toggleScreenReaderAccessibilityMode",
-        "when": "accessibilityHelpIsShown"
-    },
-    {
-        "key": "ctrl+e",
-        "command": "-workbench.action.quickOpenNavigateNextInFilePicker",
-        "when": "inFilesPicker && inQuickOpen"
-    },
-    {
-        "key": "ctrl+e",
-        "command": "-markdown.editor.cursorLogicalLineEnd",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+e",
-        "command": "-vscode-neovim.ctrl-e",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.e && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+e",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.e && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-e>"
-    },
-    {
-        "key": "shift+alt+f4",
-        "command": "-editor.action.toggleScreenReaderAccessibilityMode"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-workbench.action.quickOpenNavigateNextInFilePicker",
-        "when": "inFilesPicker && inQuickOpen"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-markdown.editor.cursorUp",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.p && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-p>"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.p && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-p>"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-p>"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-list.focusUp",
-        "when": "inReferenceSearchEditor && neovim.mode == 'normal'"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-list.focusUp",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-showPrevParameterHint",
-        "when": "editorTextFocus && parameterHintsMultipleSignatures && parameterHintsVisible"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-selectPrevSuggestion",
-        "when": "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-workbench.action.quickOpenSelectPrevious",
-        "when": "inQuickOpen && neovim.mode != 'cmdline'"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-selectPrevCodeAction",
-        "when": "codeActionMenuVisible"
-    },
-    {
-        "key": "ctrl+p",
-        "command": "-focusPreviousRenameSuggestion",
-        "when": "renameInputVisible"
-    },
-    {
-        "key": "ctrl+shift+e",
-        "command": "-workbench.action.quickOpenNavigatePreviousInFilePicker",
-        "when": "inFilesPicker && inQuickOpen"
-    },
-    {
-        "key": "ctrl+shift+e",
-        "command": "-markdown.editor.cursorLogicalLineEndSelect",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+shift+p",
-        "command": "-workbench.action.quickOpenNavigatePreviousInFilePicker",
-        "when": "inFilesPicker && inQuickOpen"
     },
     {
         "key": "ctrl+k ctrl+alt+s",
@@ -4503,652 +1233,8 @@
         "when": "editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
     },
     {
-        "key": "ctrl+b",
-        "command": "-markdown.editor.cursorLeft",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+b",
-        "command": "-vscode-neovim.ctrl-b",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.b && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'"
-    },
-    {
-        "key": "ctrl+b",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.b && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-b>"
-    },
-    {
-        "key": "ctrl+b",
-        "command": "-editor.action.pageUpHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "meta+left",
-        "command": "-markdown.editor.cursorVisualLineStart",
-        "when": "false"
-    },
-    {
-        "key": "meta+right",
-        "command": "-markdown.editor.cursorVisualLineEnd",
-        "when": "false"
-    },
-    {
-        "key": "shift+meta+left",
-        "command": "-markdown.editor.cursorVisualLineStartSelect",
-        "when": "false"
-    },
-    {
-        "key": "shift+meta+right",
-        "command": "-markdown.editor.cursorVisualLineEndSelect",
-        "when": "false"
-    },
-    {
-        "key": "meta+up",
-        "command": "-markdown.editor.cursorDocumentStart",
-        "when": "false"
-    },
-    {
-        "key": "meta+down",
-        "command": "-markdown.editor.cursorDocumentEnd",
-        "when": "false"
-    },
-    {
-        "key": "shift+meta+up",
-        "command": "-markdown.editor.cursorDocumentStartSelect",
-        "when": "false"
-    },
-    {
-        "key": "shift+meta+down",
-        "command": "-markdown.editor.cursorDocumentEndSelect",
-        "when": "false"
-    },
-    {
-        "key": "meta+a",
-        "command": "-markdown.editor.selectAll",
-        "when": "false"
-    },
-    {
-        "key": "alt+backspace",
-        "command": "-markdown.editor.deleteWordLeft",
-        "when": "false"
-    },
-    {
-        "key": "meta+backspace",
-        "command": "-markdown.editor.deleteLineLeft",
-        "when": "false"
-    },
-    {
-        "key": "meta+delete",
-        "command": "-markdown.editor.deleteLineRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+k",
-        "command": "-markdown.editor.deleteLineRight",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+k",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.k && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-k>"
-    },
-    {
-        "key": "ctrl+k",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.k && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-k>"
-    },
-    {
-        "key": "shift+meta+k",
-        "command": "-markdown.editor.deleteLines",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+j",
-        "command": "-markdown.editor.joinLines",
-        "when": "false"
-    },
-    {
-        "key": "ctrl+j",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.j && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-j>"
-    },
-    {
-        "key": "ctrl+j",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.j && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-j>"
-    },
-    {
-        "key": "ctrl+j",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-j>"
-    },
-    {
-        "key": "meta+e",
-        "command": "-markdown.editor.toggleLocked",
-        "when": "false"
-    },
-    {
-        "key": "meta+z",
-        "command": "-markdown.editor.undo",
-        "when": "false"
-    },
-    {
-        "key": "shift+meta+z",
-        "command": "-markdown.editor.redo",
-        "when": "false"
-    },
-    {
         "key": "ctrl+alt+e",
         "command": "-earshinov.toggleExcludeGitIgnore.toggleExcludeGitIgnore"
-    },
-    {
-        "key": "ctrl+s",
-        "command": "-issue.createIssueFromFile",
-        "when": "!isSessionsWindow && !issues.creatingFromFile && resourceScheme == 'newIssue' && config.files.autoSave != 'off'"
-    },
-    {
-        "key": "ctrl+s",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysNormal.s && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-s>"
-    },
-    {
-        "key": "ctrl+s",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.ctrlKeysInsert.s && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
-        "args": "<C-s>"
-    },
-    {
-        "key": "shift+alt+r",
-        "command": "-pr.revealFileInOS",
-        "when": "listFocus && !isSessionsWindow && focusedView =~ /(pr|prStatus):github/"
-    },
-    {
-        "key": "ctrl+r 0",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>0"
-    },
-    {
-        "key": "ctrl+r 1",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>1"
-    },
-    {
-        "key": "ctrl+r 2",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>2"
-    },
-    {
-        "key": "ctrl+r 3",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>3"
-    },
-    {
-        "key": "ctrl+r 4",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>4"
-    },
-    {
-        "key": "ctrl+r 5",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>5"
-    },
-    {
-        "key": "ctrl+r 6",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>6"
-    },
-    {
-        "key": "ctrl+r 7",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>7"
-    },
-    {
-        "key": "ctrl+r 8",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>8"
-    },
-    {
-        "key": "ctrl+r 9",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>9"
-    },
-    {
-        "key": "ctrl+r shift+0",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>)"
-    },
-    {
-        "key": "ctrl+r shift+1",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>!"
-    },
-    {
-        "key": "ctrl+r shift+2",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>@"
-    },
-    {
-        "key": "ctrl+r shift+3",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>#"
-    },
-    {
-        "key": "ctrl+r shift+4",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>$"
-    },
-    {
-        "key": "ctrl+r shift+5",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>%"
-    },
-    {
-        "key": "ctrl+r shift+6",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>^"
-    },
-    {
-        "key": "ctrl+r shift+7",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>&"
-    },
-    {
-        "key": "ctrl+r shift+8",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>*"
-    },
-    {
-        "key": "ctrl+r shift+9",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>("
-    },
-    {
-        "key": "ctrl+r shift+'",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>\""
-    },
-    {
-        "key": "ctrl+r shift+-",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>_"
-    },
-    {
-        "key": "ctrl+r shift+=",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>+"
-    },
-    {
-        "key": "ctrl+r shift+;",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>:"
-    },
-    {
-        "key": "ctrl+r [IntlBackslash]",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><"
-    },
-    {
-        "key": "ctrl+r shift+,",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><"
-    },
-    {
-        "key": "ctrl+r shift+[IntlBackslash]",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>>"
-    },
-    {
-        "key": "ctrl+r shift+.",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>>"
-    },
-    {
-        "key": "ctrl+r shift+/",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>?"
-    },
-    {
-        "key": "ctrl+r shift+`",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>~"
-    },
-    {
-        "key": "ctrl+r shift+[",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>{"
-    },
-    {
-        "key": "ctrl+r shift+]",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>}"
-    },
-    {
-        "key": "ctrl+r ctrl+a",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-a>"
-    },
-    {
-        "key": "ctrl+r ctrl+b",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-b>"
-    },
-    {
-        "key": "ctrl+r ctrl+c",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-c>"
-    },
-    {
-        "key": "ctrl+r ctrl+d",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-d>"
-    },
-    {
-        "key": "ctrl+r ctrl+e",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-e>"
-    },
-    {
-        "key": "ctrl+r ctrl+f",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-f>"
-    },
-    {
-        "key": "ctrl+r ctrl+g",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-g>"
-    },
-    {
-        "key": "ctrl+r ctrl+h",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-h>"
-    },
-    {
-        "key": "ctrl+r ctrl+i",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-i>"
-    },
-    {
-        "key": "ctrl+r ctrl+j",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-j>"
-    },
-    {
-        "key": "ctrl+r ctrl+k",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-k>"
-    },
-    {
-        "key": "ctrl+r ctrl+l",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-l>"
-    },
-    {
-        "key": "ctrl+r ctrl+m",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-m>"
-    },
-    {
-        "key": "ctrl+r ctrl+n",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-n>"
-    },
-    {
-        "key": "ctrl+r ctrl+o",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-o>"
-    },
-    {
-        "key": "ctrl+r ctrl+p",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-p>"
-    },
-    {
-        "key": "ctrl+r ctrl+q",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-q>"
-    },
-    {
-        "key": "ctrl+r ctrl+r",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-r>"
-    },
-    {
-        "key": "ctrl+r ctrl+s",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-s>"
-    },
-    {
-        "key": "ctrl+r ctrl+t",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-t>"
-    },
-    {
-        "key": "ctrl+r ctrl+u",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-u>"
-    },
-    {
-        "key": "ctrl+r ctrl+v",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-v>"
-    },
-    {
-        "key": "ctrl+r ctrl+w",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-w>"
-    },
-    {
-        "key": "ctrl+r ctrl+x",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-x>"
-    },
-    {
-        "key": "ctrl+r ctrl+y",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-y>"
-    },
-    {
-        "key": "ctrl+r ctrl+z",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-z>"
-    },
-    {
-        "key": "ctrl+r ctrl+]",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-]>"
-    },
-    {
-        "key": "ctrl+r ctrl+]",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r><C-]>"
-    },
-    {
-        "key": "ctrl+r /",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>/"
-    },
-    {
-        "key": "ctrl+r -",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>-"
-    },
-    {
-        "key": "ctrl+r .",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>."
-    },
-    {
-        "key": "ctrl+r =",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-r>="
-    },
-    {
-        "key": "ctrl+\\ e",
-        "command": "-vscode-neovim.send-cmdline",
-        "when": "neovim.init && neovim.mode == 'cmdline'",
-        "args": "<C-\\>e"
-    },
-    {
-        "key": "j",
-        "command": "-list.focusDown",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "j",
-        "command": "-editor.action.scrollDownHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "k",
-        "command": "-list.focusUp",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "k",
-        "command": "-editor.action.scrollUpHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "h",
-        "command": "-list.collapse",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "h",
-        "command": "-editor.action.scrollLeftHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "l",
-        "command": "-list.select",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "l",
-        "command": "-editor.action.scrollRightHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "g g",
-        "command": "-list.focusFirst",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "g g",
-        "command": "-editor.action.goToTopHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "shift+g",
-        "command": "-list.focusLast",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "shift+g",
-        "command": "-editor.action.goToBottomHover",
-        "when": "editorHoverFocused"
-    },
-    {
-        "key": "shift+g",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "G"
-    },
-    {
-        "key": "o",
-        "command": "-list.toggleExpand",
-        "when": "listFocus && !inputFocus"
-    },
-    {
-        "key": "/",
-        "command": "-list.find",
-        "when": "listFocus && listSupportsFind && !inputFocus"
-    },
-    {
-        "key": "d",
-        "command": "-deleteFile",
-        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceReadonly && !inputFocus"
-    },
-    {
-        "key": "x",
-        "command": "-filesExplorer.cut",
-        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
-    },
-    {
-        "key": "p",
-        "command": "-filesExplorer.paste",
-        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceReadonly && !inputFocus"
     },
     {
         "key": "v",
@@ -5156,175 +1242,310 @@
         "when": "explorerViewletFocus && explorerViewletVisible && !inputFocus"
     },
     {
+        "key": "j",
+        "command": "list.focusDown",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "k",
+        "command": "list.focusUp",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "h",
+        "command": "list.collapse",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "l",
+        "command": "list.select",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
         "key": "a",
-        "command": "-explorer.newFile",
+        "command": "explorer.newFile",
         "when": "filesExplorerFocus && !inputFocus"
     },
     {
         "key": "shift+a",
-        "command": "-explorer.newFolder",
+        "command": "explorer.newFolder",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "r",
+        "command": "renameFile",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "d",
+        "command": "moveFileToTrash",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "c",
+        "command": "filesExplorer.copy",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "x",
+        "command": "filesExplorer.cut",
+        "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+        "key": "p",
+        "command": "filesExplorer.paste",
         "when": "filesExplorerFocus && !inputFocus"
     },
     {
         "key": "shift+r",
-        "command": "-workbench.files.action.refreshFilesExplorer",
-        "when": "filesExplorerFocus && !explorerFindProviderActive && !inputFocus"
+        "command": "workbench.files.action.refreshFilesExplorer",
+        "when": "filesExplorerFocus && !inputFocus"
     },
     {
-        "key": "z o",
-        "command": "-list.expand",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "shift+c",
+        "command": "workbench.files.action.collapseExplorerFolders",
+        "when": "filesExplorerFocus && !inputFocus"
     },
     {
-        "key": "z shift+o",
-        "command": "-list.expand",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "space o",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "filesExplorerFocus && !inputFocus"
     },
     {
-        "key": "z c",
-        "command": "-list.collapse",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "j",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus",
+        "args": {
+            "commands": [
+                "list.focusDown",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "z shift+c",
-        "command": "-list.collapseAllToFocus",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "k",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus",
+        "args": {
+            "commands": [
+                "list.focusUp",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "z a",
-        "command": "-list.toggleExpand",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "h",
+        "command": "list.collapse",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "z shift+a",
-        "command": "-list.toggleExpand",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "l",
+        "command": "list.select",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "z m",
-        "command": "-list.collapseAll",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "s",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus",
+        "args": {
+            "commands": [
+                "list.selectAndPreserveFocus",
+                "git.stage",
+                "workbench.view.scm",
+                "list.focusDown",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "z shift+m",
-        "command": "-list.collapseAll",
-        "when": "listFocus && !editorTextFocus && !inputFocus"
+        "key": "u",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus",
+        "args": {
+            "commands": [
+                "list.selectAndPreserveFocus",
+                "git.unstage",
+                "workbench.view.scm",
+                "list.focusDown",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "ctrl+w q",
-        "command": "-workbench.action.closeActiveEditor",
-        "when": "!editorTextFocus && !filesExplorerFocus && !searchViewletFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "shift+s",
+        "command": "git.stageAll",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "shift+k",
-        "command": "-editor.action.showHover",
-        "when": "editorHoverVisible && editorTextFocus && neovim.init && neovim.mode == 'normal'"
+        "key": "shift+u",
+        "command": "git.unstageAll",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "ctrl+w ctrl+w",
-        "command": "-workbench.action.focusNextGroup",
-        "when": "!editorTextFocus && !filesExplorerFocus && !inSearchEditor && !replaceInputBoxFocus && !searchViewletFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "i",
+        "command": "workbench.scm.action.focusNextInput",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "ctrl+w up",
-        "command": "-workbench.action.navigateUp",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "escape",
+        "command": "workbench.scm.action.focusNextResourceGroup",
+        "when": "focusedView == 'workbench.scm' && textInputFocus"
     },
     {
-        "key": "ctrl+w k",
-        "command": "-workbench.action.navigateUp",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "ctrl+enter",
+        "command": "scm.acceptInput",
+        "when": "focusedView == 'workbench.scm' && textInputFocus"
     },
     {
-        "key": "ctrl+w down",
-        "command": "-workbench.action.navigateDown",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "r",
+        "command": "git.refresh",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "ctrl+w j",
-        "command": "-workbench.action.navigateDown",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "/",
+        "command": "list.find",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
     },
     {
-        "key": "ctrl+w left",
-        "command": "-workbench.action.navigateLeft",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+p",
+        "command": "workbench.action.showCommands"
     },
     {
-        "key": "ctrl+w h",
-        "command": "-workbench.action.navigateLeft",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "ctrl+s",
+        "command": "workbench.action.files.save"
     },
     {
-        "key": "ctrl+w right",
-        "command": "-workbench.action.navigateRight",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+s",
+        "command": "workbench.action.files.saveAll"
     },
     {
-        "key": "ctrl+w l",
-        "command": "-workbench.action.navigateRight",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+,",
+        "command": "workbench.action.openSettingsJson"
     },
     {
-        "key": "ctrl+w =",
-        "command": "-workbench.action.evenEditorWidths",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+b",
+        "command": "workbench.action.toggleSidebarVisibility"
     },
     {
-        "key": "ctrl+w shift+-",
-        "command": "-workbench.action.toggleEditorWidths",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+m",
+        "command": "workbench.action.toggleAuxiliaryBar"
     },
     {
-        "key": "ctrl+w shift+[IntlBackslash]",
-        "command": "-workbench.action.increaseViewWidth",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+n",
+        "command": "workbench.action.togglePanel"
     },
     {
-        "key": "ctrl+w shift+.",
-        "command": "-workbench.action.increaseViewWidth",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+z",
+        "command": "workbench.action.toggleZenMode"
     },
     {
-        "key": "ctrl+w [IntlBackslash]",
-        "command": "-workbench.action.decreaseViewWidth",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "space",
+        "command": "whichkey.show",
+        "when": "editorTextFocus && neovim.init && neovim.mode == 'normal' && !inQuickInput && !whichKeyVisible"
     },
     {
-        "key": "ctrl+w shift+,",
-        "command": "-workbench.action.decreaseViewWidth",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "space",
+        "command": "whichkey.show",
+        "when": "activeEditorGroupEmpty && !inputFocus && !terminalFocus && !sideBarFocus && !panelFocus && !inQuickInput && !whichKeyVisible"
     },
     {
-        "key": "ctrl+w shift+=",
-        "command": "-workbench.action.increaseViewHeight",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "ctrl+j",
+        "command": "runCommands",
+        "when": "sideBarFocus && activeViewlet == 'workbench.view.search'",
+        "args": {
+            "commands": [
+                "list.focusDown",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "ctrl+w -",
-        "command": "-workbench.action.decreaseViewHeight",
-        "when": "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "ctrl+k",
+        "command": "runCommands",
+        "when": "sideBarFocus && activeViewlet == 'workbench.view.search'",
+        "args": {
+            "commands": [
+                "list.focusUp",
+                "list.selectAndPreserveFocus"
+            ]
+        }
     },
     {
-        "key": "ctrl+w s",
-        "command": "-workbench.action.splitEditorDown",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "ctrl+'",
+        "command": "workbench.action.terminal.toggleTerminal"
     },
     {
-        "key": "ctrl+w v",
-        "command": "-workbench.action.splitEditorRight",
-        "when": "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
+        "key": "alt+t",
+        "command": "workbench.action.terminal.new"
     },
     {
-        "key": "shift+v",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "V"
+        "key": "alt+h",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "terminalFocus"
     },
     {
-        "key": "shift+y",
-        "command": "-vscode-neovim.send",
-        "when": "editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'",
-        "args": "Y"
+        "key": "alt+l",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+v",
+        "command": "workbench.action.terminal.split",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+x",
+        "command": "workbench.action.terminal.kill",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+r",
+        "command": "workbench.action.terminal.rename",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "alt+f",
+        "command": "workbench.action.quickOpenTerm",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "ctrl+h",
+        "command": "workbench.action.navigateLeft",
+        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.navigateDown",
+        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.navigateUp",
+        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "workbench.action.navigateRight",
+        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+    },
+    {
+        "key": "ctrl+shift+h",
+        "command": "workbench.action.decreaseViewWidth",
+        "when": "!inQuickInput && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+shift+l",
+        "command": "workbench.action.increaseViewWidth",
+        "when": "!inQuickInput && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+shift+j",
+        "command": "workbench.action.decreaseViewHeight",
+        "when": "!inQuickInput && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+shift+k",
+        "command": "workbench.action.increaseViewHeight",
+        "when": "!inQuickInput && !whichKeyVisible"
     }
 ]

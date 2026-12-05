@@ -1,0 +1,42 @@
+- key: l
+  name: LSP
+  bindings:
+    - key: a
+      name: Code actions
+      command: editor.action.quickFix
+
+    - key: r
+      name: Rename symbol
+      command: editor.action.rename
+
+    - key: f
+      name: Format document
+      command: editor.action.formatDocument
+
+    - key: R
+      name: References
+      command: editor.action.referenceSearch.trigger
+
+    - key: s
+      name: Document symbols
+      command: workbench.action.gotoSymbol
+
+    - key: G
+      name: Workspace symbols
+      command: workbench.action.showAllSymbols
+
+    - key: d
+      name: Diagnostics
+      command: workbench.actions.view.problems
+
+    - key: h
+      name: Signature help
+      command: editor.action.triggerParameterHints
+
+    - key: i
+      name: Organize imports
+      command: editor.action.organizeImports
+
+    - key: e
+      name: Refactor
+      command: editor.action.refactor

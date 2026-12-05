@@ -6571,7 +6571,7 @@ function vim.fn.prevnonblank(lnum) end
 ---   echo printf("%4d: E%d %.30s", lnum, errno, msg)
 --- <May result in:
 ---   "  99: E42 asdfasdfasdfasdfasdfasdfasdfas" ~
----
+-- -
 --- When used as a |method| the base is passed as the second
 --- argument: >vim
 ---   Compute()->printf("result: %d")

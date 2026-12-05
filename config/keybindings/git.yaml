@@ -1,0 +1,86 @@
+# Navigation
+j:
+  command: runCommands
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+  args:
+    commands:
+      - list.focusDown
+      - list.selectAndPreserveFocus
+
+k:
+  command: runCommands
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+  args:
+    commands:
+      - list.focusUp
+      - list.selectAndPreserveFocus
+
+h:
+  command: list.collapse
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+l:
+  command: list.select
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+# Staging
+# s:
+#   command: git.stage
+#   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+# u:
+#   command: git.unstage
+#   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+s:
+  command: runCommands
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+  args:
+    commands:
+      - list.selectAndPreserveFocus
+      - git.stage
+      - workbench.view.scm
+      - list.focusDown
+      - list.selectAndPreserveFocus
+
+u:
+  command: runCommands
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+  args:
+    commands:
+      - list.selectAndPreserveFocus
+      - git.unstage
+      - workbench.view.scm
+      - list.focusDown
+      - list.selectAndPreserveFocus
+
+shift+s:
+  command: git.stageAll
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+shift+u:
+  command: git.unstageAll
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+# Commit
+i:
+  command: workbench.scm.action.focusNextInput
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+escape:
+  command: workbench.scm.action.focusNextResourceGroup
+  when: focusedView == 'workbench.scm' && textInputFocus
+
+ctrl+enter:
+  command: scm.acceptInput
+  when: focusedView == 'workbench.scm' && textInputFocus
+
+# Refresh
+r:
+  command: git.refresh
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+
+# Filter
+"/":
+  command: list.find
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus

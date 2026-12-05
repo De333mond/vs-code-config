@@ -1,0 +1,60 @@
+# Navigation
+j:
+  command: list.focusDown
+  when: filesExplorerFocus && !inputFocus
+
+k:
+  command: list.focusUp
+  when: filesExplorerFocus && !inputFocus
+
+h:
+  command: list.collapse
+  when: filesExplorerFocus && !inputFocus
+
+l:
+  command: list.select
+  when: filesExplorerFocus && !inputFocus
+
+# Create
+a:
+  command: explorer.newFile
+  when: filesExplorerFocus && !inputFocus
+
+shift+a:
+  command: explorer.newFolder
+  when: filesExplorerFocus && !inputFocus
+
+# File operations
+r:
+  command: renameFile
+  when: filesExplorerFocus && !inputFocus
+
+d:
+  command: moveFileToTrash
+  when: filesExplorerFocus && !inputFocus
+
+c:
+  command: filesExplorer.copy
+  when: filesExplorerFocus && !inputFocus
+
+x:
+  command: filesExplorer.cut
+  when: filesExplorerFocus && !inputFocus
+
+p:
+  command: filesExplorer.paste
+  when: filesExplorerFocus && !inputFocus
+
+# Tree operations
+shift+r:
+  command: workbench.files.action.refreshFilesExplorer
+  when: filesExplorerFocus && !inputFocus
+
+shift+c:
+  command: workbench.files.action.collapseExplorerFolders
+  when: filesExplorerFocus && !inputFocus
+
+# Return to editor
+space o:
+  command: workbench.action.focusActiveEditorGroup
+  when: filesExplorerFocus && !inputFocus

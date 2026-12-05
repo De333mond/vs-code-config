@@ -1,0 +1,43 @@
+# Command palette
+alt+p: workbench.action.showCommands
+
+# Save
+ctrl+s: workbench.action.files.save
+
+# Save all
+alt+s: workbench.action.files.saveAll
+
+# Settings
+alt+,:
+  command: workbench.action.openSettingsJson
+
+# Toggle primary sidebar
+alt+b: workbench.action.toggleSidebarVisibility
+
+# Toggle secondary sidebar
+alt+m: workbench.action.toggleAuxiliaryBar
+
+# Toggle bottom panel
+alt+n: workbench.action.togglePanel
+
+# Toggle Zen mode
+alt+z: workbench.action.toggleZenMode
+
+space:
+  - command: whichkey.show
+    when: >-
+      editorTextFocus
+      && neovim.init
+      && neovim.mode == 'normal'
+      && !inQuickInput
+      && !whichKeyVisible
+
+  - command: whichkey.show
+    when: >-
+      activeEditorGroupEmpty
+      && !inputFocus
+      && !terminalFocus
+      && !sideBarFocus
+      && !panelFocus
+      && !inQuickInput
+      && !whichKeyVisible

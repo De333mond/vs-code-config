@@ -1,427 +1,61 @@
-ctrl+end:
-  - command: -cursorBottom
-    when: textInputFocus
-  - command: -interactive.scrollToBottom
-    when: activeEditor == 'workbench.editor.interactive'
-  - command: -notebook.focusBottom
-    when: notebookEditorFocused && !inputFocus
-  - command: -markdown.editor.cursorDocumentEnd
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-ctrl+shift+end:
-  - command: -cursorBottomSelect
-    when: textInputFocus
-  - command: -markdown.editor.cursorDocumentEndSelect
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-end:
-  - command: -cursorEnd
-    when: textInputFocus
-    args:
-      sticky: false
-  - command: -editor.action.goToBottomHover
-    when: editorHoverFocused
-  - command: -notifications.focusLastToast
-    when: notificationFocus && notificationToastsVisible
-  - command: -workbench.statusBar.focusLast
-    when: statusBarFocused
-  - command: -lastCompressedFolder
-    when: explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedLastFocus && !inputFocus
-  - command: -markdown.editor.cursorVisualLineEnd
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <end>
-shift+end:
-  - command: -cursorEndSelect
-    when: textInputFocus
-    args:
-      sticky: false
-  - command: -workbench.action.terminal.scrollToBottom
-    when: terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive
-  - command: -workbench.action.terminal.scrollToBottomAccessibleView
-    when: accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'
-  - command: -markdown.editor.cursorVisualLineEndSelect
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-home:
-  - command: -cursorHome
-    when: textInputFocus
-  - command: -editor.action.goToTopHover
-    when: editorHoverFocused
-  - command: -notifications.focusFirstToast
-    when: notificationFocus && notificationToastsVisible
-  - command: -workbench.statusBar.focusFirst
-    when: statusBarFocused
-  - command: -firstCompressedFolder
-    when: explorerViewletCompressedFocus && filesExplorerFocus && foldersViewVisible && !explorerViewletCompressedFirstFocus && !inputFocus
-  - command: -markdown.editor.cursorVisualLineStart
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <home>
-shift+home:
-  - command: -cursorHomeSelect
-    when: textInputFocus
-  - command: -workbench.action.terminal.scrollToTop
-    when: terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive
-  - command: -workbench.action.terminal.scrollToTopAccessibleView
-    when: accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'
-  - command: -markdown.editor.cursorVisualLineStartSelect
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-pagedown:
-  - command: -cursorPageDown
-    when: textInputFocus
-  - command: -editor.action.pageDownHover
-    when: editorHoverFocused
-  - command: -notebook.cell.cursorPageDown
-    when: editorTextFocus && inputFocus && notebookEditorFocused
-  - command: -selectNextPageSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -notifications.focusLastToast
-    when: notificationFocus && notificationToastsVisible
-  - command: -workbench.action.interactivePlayground.pageDown
-    when: interactivePlaygroundFocus && !editorTextFocus
-  - command: -workbench.action.terminal.selectNextPageSuggestion
-    when: terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible
-shift+pagedown:
-  - command: -cursorPageDownSelect
-    when: textInputFocus
-  - command: -cursorColumnSelectPageDown
-    when: editorColumnSelection && textInputFocus
-  - command: -notebook.cell.cursorPageDownSelect
-    when: editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused
-  - command: -workbench.action.terminal.scrollDownPage
-    when: terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive
-pageup:
-  - command: -cursorPageUp
-    when: textInputFocus
-  - command: -editor.action.pageUpHover
-    when: editorHoverFocused
-  - command: -notebook.cell.cursorPageUp
-    when: editorTextFocus && inputFocus && notebookEditorFocused
-  - command: -selectPrevPageSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -notifications.focusFirstToast
-    when: notificationFocus && notificationToastsVisible
-  - command: -workbench.action.interactivePlayground.pageUp
-    when: interactivePlaygroundFocus && !editorTextFocus
-  - command: -workbench.action.terminal.selectPrevPageSuggestion
-    when: terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible
-shift+pageup:
-  - command: -cursorPageUpSelect
-    when: textInputFocus
-  - command: -cursorColumnSelectPageUp
-    when: editorColumnSelection && textInputFocus
-  - command: -notebook.cell.cursorPageUpSelect
-    when: editorTextFocus && inputFocus && notebookEditorFocused && !notebookOutputFocused
-  - command: -workbench.action.terminal.scrollUpPage
-    when: terminalFocusInAny && terminalHasBeenCreated && !terminalAltBufferActive || terminalFocusInAny && terminalProcessSupported && !terminalAltBufferActive
-ctrl+home:
-  - command: -cursorTop
-    when: textInputFocus
-  - command: -interactive.scrollToTop
-    when: activeEditor == 'workbench.editor.interactive'
-  - command: -notebook.focusTop
-    when: notebookEditorFocused && !inputFocus
-  - command: -markdown.editor.cursorDocumentStart
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-ctrl+shift+home:
-  - command: -cursorTopSelect
-    when: textInputFocus
-  - command: -markdown.editor.cursorDocumentStartSelect
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-shift+backspace:
-  - command: -deleteLeft
-    when: textInputFocus
-  - command: -markdown.editor.deleteLeft
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <S-BS>
-backspace:
-  - command: -deleteLeft
-    when: textInputFocus
-  - command: -noteMultiCursor.deleteLeft
-    when: config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'
-  - command: -markdown.editor.deleteLeft
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <BS>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-    args: <BS>
-delete:
-  - command: -deleteRight
-    when: textInputFocus
-  - command: -debug.removeBreakpoint
-    when: breakpointsFocused && !breakpointInputFocused
-  - command: -debug.removeWatchExpression
-    when: watchExpressionsFocused && !expressionSelected
-  - command: -keybindings.editor.removeKeybinding
-    when: inKeybindings && keybindingFocus && !inputFocus
-  - command: -noteMultiCursor.deleteRight
-    when: config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '1' || config.notebook.multiCursor.enabled && isNotebookMultiSelect && activeEditor == 'workbench.editor.notebook' && notebookMultiSelectCursorState == '2'
-  - command: -notebook.cell.delete
-    when: notebookEditorFocused && !inputFocus && !notebookOutputInputFocused
-  - command: -notification.clear
-    when: notificationFocus
-  - command: -search.action.remove
-    when: fileMatchOrMatchFocus && searchViewletVisible
-  - command: -workbench.action.chat.restoreCheckpoint
-    when: inChat && !chatIsReadonly && !inChatQuestionCarousel && !inputFocus && !textInputFocus
-  - command: -workbench.action.chat.undoEdits
-    when: inChat && !chatIsReadonly && !inChatQuestionCarousel && !inputFocus && !textInputFocus
-  - command: -workbench.action.terminal.killActiveTab
-    when: terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus
-  - command: -agentSession.archive
-    when: agentSessionChildCanArchive && agentSessionsViewerFocused && !agentSessionIsArchived || agentSessionsViewerFocused && !agentSessionIsArchived && !agentSessionIsChild
-  - command: -deleteFile
-    when: filesExplorerFocus && foldersViewVisible && !explorerResourceMoveableToTrash && !inputFocus
-  - command: -moveFileToTrash
-    when: explorerResourceMoveableToTrash && filesExplorerFocus && foldersViewVisible && !inputFocus
-  - command: -remote.tunnel.closeInline
-    when: tunnelCloseable && tunnelViewFocus
-  - command: -markdown.editor.deleteRight
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <Del>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-    args: <Del>
-ctrl+a:
-  - -editor.action.selectAll
-  - command: -list.selectAll
-    when: listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused
-  - command: -notebook.cell.output.selectAll
-    when: notebookEditorFocused && notebookOutputFocused
-  - command: -markdown.editor.cursorLogicalLineStart
-    when: "false"
-  - command: -markdown.editor.selectAll
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.a && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-a>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.a && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-a>
-ctrl+l:
-  - command: -expandLineSelection
-    when: textInputFocus
-  - command: -notebook.centerActiveCell
-    when: notebookEditorFocused
-  - command: -workbench.action.browser.focusUrlInput
-    when: activeEditor == 'workbench.editor.browser'
-  - command: -workbench.action.chat.newChat
-    when: chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.l && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-l>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.l && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-l>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-l>
-ctrl+shift+z:
-  - -redo
-  - command: -markdown.editor.redo
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-ctrl+y:
-  - -redo
-  - command: -chatEditor.action.acceptHunk
-    when: chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified
-  - command: -markdown.editor.redo
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.ctrl-y
-    when: editorTextFocus && neovim.ctrlKeysNormal.y && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.y && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-y>
-alt+pagedown:
-  - command: -scrollPageDown
-    when: textInputFocus
-  - command: -quickInput.pageNext
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-alt+pageup:
-  - command: -scrollPageUp
-    when: textInputFocus
-  - command: -quickInput.pagePrevious
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-ctrl+z:
-  - -undo
-  - command: -markdown.editor.undo
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.z && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-z>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.z && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-z>
+# Disable IDE shortcuts intended for custom remapping.
+# Default UI, input and Neovim bindings are preserved.
 ctrl+k ctrl+i:
   - -workbench.action.showHover
   - command: -editor.action.showHover
     when: editorTextFocus
-  - command: -editor.debug.action.showDebugHover
-    when: editorTextFocus && inDebugMode
-  - command: -editor.action.showHover
-    when: inChatInput && textInputFocus
-  - command: -list.showHover
-    when: listFocus && !inputFocus && !treestickyScrollFocused
-  - command: -workbench.action.terminal.focusHover
-    when: terminalFocus && terminalHasBeenCreated || terminalFocus && terminalIsOpen || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalIsOpen && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus
 f12:
-  - command: -goToNextReference
-    when: inReferenceSearchEditor || referenceSearchVisible
   - command: -editor.action.revealDefinition
     when: editorHasDefinitionProvider && editorTextFocus
-  - command: -editor.gotoNextSymbolFromResult
-    when: hasSymbols
   - command: -workbench.action.browser.toggleDevTools
     when: browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 f4:
-  - command: -goToNextReference
-    when: inReferenceSearchEditor || referenceSearchVisible
-  - command: -search.action.focusNextSearchResult
-    when: hasSearchResult || inSearchEditor
   - command: -references-view.next
     when: reference-list.hasResult && references-view.canNavigate
 shift+f12:
-  - command: -goToPreviousReference
-    when: inReferenceSearchEditor || referenceSearchVisible
   - command: -editor.action.goToReferences
     when: editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor
 shift+f4:
-  - command: -goToPreviousReference
-    when: inReferenceSearchEditor || referenceSearchVisible
-  - command: -search.action.focusPreviousSearchResult
-    when: hasSearchResult || inSearchEditor
   - command: -references-view.prev
     when: reference-list.hasResult && references-view.canNavigate
 ctrl+enter:
   - command: -editor.action.insertLineAfter
     when: editorTextFocus && !editorReadonly
-
   - command: -openReferenceToSide
     when: listFocus && referenceSearchVisible && !inputFocus && !treeElementCanCollapse && !treeElementCanExpand && !treestickyScrollFocused
-
   - command: -breadcrumbs.revealFocused
     when: breadcrumbsActive && breadcrumbsVisible
-
   - command: -breadcrumbs.revealFocusedFromTreeAside
     when: breadcrumbsActive && breadcrumbsVisible && listFocus && !inputFocus && !treestickyScrollFocused
-
   - command: -debug.openBreakpointToSide
     when: breakpointsFocused
-
   - command: -explorer.openToSide
     when: explorerViewletFocus && foldersViewVisible && !inputFocus
-
   - command: -problems.action.openToSide
     when: problemFocus
-
   - command: -search.action.openResultToSide
     when: fileMatchOrMatchFocus && searchViewletVisible
-
 alt+enter:
   - command: -testing.editFocusedTest
     when: focusedView == 'workbench.view.testing'
-
   - command: -editor.action.selectAllMatches
     when: editorFocus && findWidgetVisible
-
   - command: -debug.openBreakpointToSide
     when: breakpointsFocused
-
   - command: -search.action.openInEditor
     when: hasSearchResult && searchViewletFocus
-ctrl+u:
-  - command: -cursorUndo
-    when: textInputFocus
-  - command: -vscode-neovim.ctrl-u
-    when: editorTextFocus && neovim.ctrlKeysNormal.u && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.u && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-u>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-u>
-  - command: -list.focusPageUp
-    when: listFocus && !inputFocus
-  - command: -editor.action.pageUpHover
-    when: editorHoverFocused
-ctrl+backspace:
-  - command: -deleteWordLeft
-    when: textInputFocus && !editorReadonly
-  - command: -chatEditing.discardAllFiles
-    when: hasUndecidedChatEditingResource && inChatInput && !chatInputHasText
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\x17"
-  - command: -markdown.editor.deleteLeft
-    when: "false"
-  - command: -markdown.editor.deleteWordLeft
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.backspace && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-BS>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.backspace && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-BS>
-ctrl+delete:
-  - command: -deleteWordRight
-    when: textInputFocus && !editorReadonly
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\ed"
-  - command: -markdown.editor.deleteRight
-    when: "false"
-  - command: -markdown.editor.deleteWordRight
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.delete && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-Del>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.delete && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-Del>
 f7:
-  - command: -editor.action.accessibleDiffViewer.next
-    when: isInDiffEditor
   - command: -editor.action.wordHighlight.next
     when: editorTextFocus && hasWordHighlights
-  - command: -chatEditor.action.showAccessibleDiffView
-    when: accessibilityModeEnabled && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified
 shift+f7:
-  - command: -editor.action.accessibleDiffViewer.prev
-    when: isInDiffEditor
   - command: -editor.action.wordHighlight.prev
     when: editorTextFocus && hasWordHighlights
 ctrl+k ctrl+c:
   - command: -editor.action.addCommentLine
     when: editorTextFocus && !editorReadonly
-  - command: -notebook.cell.collapseCellInput
-    when: notebookCellListFocused && !inputFocus && !notebookCellInputIsCollapsed
-  - command: -notebook.cell.expandCellInput
-    when: notebookCellInputIsCollapsed && notebookCellListFocused
 ctrl+d:
   - command: -editor.action.addSelectionToNextFindMatch
     when: editorFocus
-  - command: -notebook.addFindMatchToSelection
-    when: config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'
-  - command: -workbench.action.browser.toggleFavorite
-    when: browserHasUrl && activeEditor == 'workbench.editor.browser'
-  - command: -markdown.editor.deleteRight
-    when: "false"
-  - command: -vscode-neovim.ctrl-d
-    when: editorTextFocus && neovim.ctrlKeysNormal.d && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.d && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-d>
-  - command: -list.focusPageDown
-    when: listFocus && !inputFocus
-  - command: -editor.action.pageDownHover
-    when: editorHoverFocused
 shift+alt+[IntlBackslash]:
   command: -editor.action.autoFix
   when: textInputFocus && !editorReadonly && supportedCodeAction =~ /(\s|^)quickfix\b/
@@ -431,184 +65,32 @@ shift+alt+.:
 ctrl+shift+a:
   - command: -editor.action.blockComment
     when: editorTextFocus && !editorReadonly
-  - command: -workbench.action.browser.quickOpen
-    when: activeEditor == 'workbench.editor.browser'
-  - command: -workbench.action.chat.focusConfirmation
-    when: accessibilityModeEnabled && chatIsEnabled && !chatHasQuestionCarousel
-  - command: -workbench.action.chat.focusQuestionCarousel
-    when: chatHasQuestionCarousel && inChat
-  - command: -workbench.action.openAgentsWindow
-    when: chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && editorReadonly && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow || chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !accessibilityModeEnabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !editorAreaFocus && !isAuxiliaryWindow && !isSessionsWindow
-    args:
-      source: keyboardShortcut
-  - command: -notification.acceptPrimaryAction
-    when: accessibilityModeEnabled && notificationFocus || accessibilityModeEnabled && notificationToastsVisible
-  - command: -markdown.editor.cursorLogicalLineStartSelect
-    when: "false"
 ctrl+f2:
   command: -editor.action.changeAll
   when: editorTextFocus && !editorReadonly
-ctrl+c:
-  - -editor.action.clipboardCopyAction
-  - command: -chat.inlineResourceAnchor.copyResource
-    when: chatAttachmentResource
-  - command: -keybindings.editor.copyKeybindingEntry
-    when: inKeybindings && keybindingFocus && !whenFocus
-  - command: -problems.action.copy
-    when: problemsVisibility && !relatedInformationFocus && focusedView == 'workbench.panel.markers.view'
-  - command: -search.action.copyMatch
-    when: fileMatchOrMatchFocus
-  - command: -suggestWidgetCopy
-    when: suggestWidgetDetailsFocused
-  - command: -workbench.debug.viewlet.action.copyValue
-    when: "!expressionSelected && focusedView == 'workbench.debug.variablesView' || !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'"
-  - command: -remote.tunnel.copyAddressInline
-    when: tunnelViewFocus && tunnelType == 'Detected' && tunnelViewMultiSelection == 'undefined' || tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'
-  - command: -vscode-neovim.escape
-    when: editorTextFocus && neovim.ctrlKeysNormal.c && neovim.init && !dirtyDiffVisible && !findWidgetVisible && !inReferenceSearchEditor && !markersNavigationVisible && !notebookCellFocused && !notificationCenterVisible && !parameterHintsVisible && !referenceSearchVisible && neovim.mode == 'normal' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.escape
-    when: editorTextFocus && neovim.ctrlKeysInsert.c && neovim.init && neovim.mode != 'normal' && editorLangId not in 'neovim.editorLangIdExclusions'
-ctrl+x:
-  - -editor.action.clipboardCutAction
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.x && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-x>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.x && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-x>
-shift+insert:
-  - -editor.action.clipboardPasteAction
-  - command: -workbench.action.terminal.pasteSelection
-    when: terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported
-ctrl+v:
-  - -editor.action.clipboardPasteAction
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.v && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-v>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.v && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-v>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-    args: <C-v>
 ctrl+/:
   - command: -editor.action.commentLine
     when: editorTextFocus && !editorReadonly
-  - command: -toggleExplainMode
-    when: suggestWidgetVisible
-  - command: -workbench.action.chat.attachContext
-    when: inChatInput && !chatTranscriptProgressActive && chatLocation == 'panel'
-  - command: -editor.action.accessibleViewAcceptInlineCompletion
-    when: accessibleViewIsShown && accessibleViewCurrentProviderId == 'inlineCompletions'
-  - command: -notebook.commentSelectedCells
-    when: notebookEditable && notebookEditorFocused && !inputFocus
-  - command: -terminalSuggestToggleExplainMode
-    when: terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal./ && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-/>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert./ && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-/>
 ctrl+shift+alt+down:
   - command: -editor.action.copyLinesDownAction
     when: editorTextFocus && !editorReadonly
-  - command: -markdown.editor.copyLinesDown
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 ctrl+shift+alt+up:
   - command: -editor.action.copyLinesUpAction
     when: editorTextFocus && !editorReadonly
-  - command: -markdown.editor.copyLinesUp
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 ctrl+shift+k:
   - command: -editor.action.deleteLines
     when: textInputFocus && !editorReadonly
-  - command: -markdown.editor.deleteLines
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 alt+f3:
   - command: -editor.action.dirtydiff.next
     when: editorTextFocus && !textCompareEditorActive
-  - command: -notebook.diff.action.next
-    when: activeEditor == 'workbench.editor.notebookTextDiffEditor'
 shift+alt+f3:
   - command: -editor.action.dirtydiff.previous
     when: editorTextFocus && !textCompareEditorActive
-  - command: -notebook.diff.action.previous
-    when: activeEditor == 'workbench.editor.notebookTextDiffEditor'
-shift+enter:
-  - command: -editor.action.extensioneditor.findPrevious
-    when: webviewFindWidgetFocused && !editorFocus && activeEditor == 'workbench.editor.extension'
-  - command: -editor.action.webvieweditor.findPrevious
-    when: webviewFindWidgetFocused && !editorFocus && activeEditor == 'WebviewEditor'
-  - command: -interactive.execute
-    when: config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && activeEditor == 'workbench.editor.interactive'
-  - command: -notebook.cell.executeAndSelectBelow
-    when: notebookCellListFocused && !inlineChatFocused && notebookCellType == 'markup' || notebookCellListFocused && notebookMissingKernelExtension && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelCount > 0 || notebookCellListFocused && !inlineChatFocused && !notebookCellExecuting && notebookCellType == 'code' && notebookKernelSourceCount > 0
-  - command: -repl.execute
-    when: config.interactiveWindow.executeWithShiftEnter && isCompositeNotebook && !notebookCellListFocused && activeEditor == 'workbench.editor.repl'
-  - command: -workbench.action.browser.findPrevious
-    when: browserFindWidgetFocused && activeEditor == 'workbench.editor.browser'
-  - command: -acceptAlternativeSelectedSuggestion
-    when: suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus
-  - command: -editor.refocusCallHierarchy
-    when: callHierarchyVisible
-  - command: -editor.refocusTypeHierarchy
-    when: typeHierarchyVisible
-  - command: -quickInput.accept
-    when: inQuickInput && quickInputType != 'quickWidget'
-  - command: -workbench.action.chat.findPrevious
-    when: chatFindInputFocused
-  - command: -workbench.action.terminal.sendSequence
-    when: config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'
-    args:
-      text: "\e[24~c"
-  - command: -markdown.editor.insertHardLineBreak
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -python.execSelectionInTerminal
-    when: editorTextFocus && !findInputFocussed && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && !replaceInputFocussed && editorLangId == 'python'
-  - command: -python.execInREPL
-    when: config.python.REPL.sendToNativeREPL && editorTextFocus && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && editorLangId == 'python'
-ctrl+f:
-  - command: -editor.action.extensioneditor.showfind
-    when: "!editorFocus && activeEditor == 'workbench.editor.extension'"
-  - command: -editor.action.webvieweditor.showFind
-    when: webviewFindWidgetEnabled && !editorFocus && activeEditor == 'WebviewEditor'
-  - command: -repl.action.filter
-    when: inDebugRepl && textInputFocus
-  - command: -settings.action.search
-    when: inSettingsEditor
-  - command: -workbench.action.browser.showFind
-    when: browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
-  - command: -commentsFocusFilter
-    when: focusedView == 'workbench.panel.comments'
-  - command: -keybindings.editor.searchKeybindings
-    when: inKeybindings
-  - command: -notebook.find
-    when: notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.interactive' || notebookEditorFocused && !editorFocus && activeEditor == 'workbench.editor.notebook'
-  - command: -problems.action.focusFilter
-    when: focusedView == 'workbench.panel.markers.view'
-  - command: -workbench.action.chat.find
-    when: chatFindSupported && chatIsEnabled && inChat && !editorFocus
-  - command: -pdfPreview.find
-    when: editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'
-  - command: -markdown.editor.cursorRight
-    when: "false"
-  - command: -vscode-neovim.ctrl-f
-    when: editorTextFocus && neovim.ctrlKeysNormal.f && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.f && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-f>
-  - command: -editor.action.pageDownHover
-    when: editorHoverFocused
 ctrl+shift+i:
   - command: -editor.action.formatDocument
     when: editorHasDocumentFormattingProvider && editorTextFocus && !editorReadonly && !inCompositeEditor
   - command: -editor.action.formatDocument.none
     when: editorTextFocus && !editorHasDocumentFormattingProvider && !editorReadonly
-  - command: -notebook.formatCell
-    when: editorHasDocumentFormattingProvider && editorTextFocus && inCompositeEditor && notebookEditable && !editorReadonly && activeEditor == 'workbench.editor.notebook'
-  - command: -notebook.format
-    when: notebookEditable && !editorTextFocus && activeEditor == 'workbench.editor.notebook'
   - command: -workbench.action.toggleDevTools
     when: isDevelopment
 ctrl+k ctrl+f:
@@ -622,21 +104,9 @@ ctrl+f12:
 ctrl+shift+[IntlBackslash]:
   - command: -editor.action.inPlaceReplace.down
     when: editorTextFocus && !editorReadonly
-  - command: -breadcrumbs.focusAndSelect
-    when: breadcrumbsPossible && breadcrumbsVisible
-  - command: -breadcrumbs.toggleToOn
-    when: "!config.breadcrumbs.enabled"
-  - command: -editor.action.accessibleViewGoToSymbol
-    when: accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown
 ctrl+shift+.:
   - command: -editor.action.inPlaceReplace.down
     when: editorTextFocus && !editorReadonly
-  - command: -breadcrumbs.focusAndSelect
-    when: breadcrumbsPossible && breadcrumbsVisible
-  - command: -breadcrumbs.toggleToOn
-    when: "!config.breadcrumbs.enabled"
-  - command: -editor.action.accessibleViewGoToSymbol
-    when: accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown
 ctrl+[IntlBackslash]:
   command: -editor.action.inPlaceReplace.up
   when: editorTextFocus && !editorReadonly
@@ -646,69 +116,27 @@ ctrl+shift+,:
 ctrl+]:
   - command: -editor.action.indentLines
     when: editorTextFocus && !editorReadonly
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.] && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-]>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.[BracketRight] && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-]>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.] && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-]>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.[BracketRight] && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-]>
-alt+]:
-  - command: -editor.action.inlineSuggest.showNext
-    when: inlineSuggestionVisible && !editorReadonly
-  - command: -editor.action.accessibleViewNext
-    when: accessibleViewIsShown && accessibleViewSupportsNavigation
-alt+[:
-  - command: -editor.action.inlineSuggest.showPrevious
-    when: inlineSuggestionVisible && !editorReadonly
-  - command: -editor.action.accessibleViewPrevious
-    when: accessibleViewIsShown && accessibleViewSupportsNavigation
+ctrl+shift+up:
+  - command: -editor.action.insertCursorAbove
+    when: editorTextFocus
 shift+alt+up:
   - command: -editor.action.insertCursorAbove
     when: editorTextFocus
-  - command: -notebook.cell.copyUp
-    when: notebookEditorFocused && !inputFocus
-  - command: -markdown.editor.copyLinesUp
-    when: "false"
-  - command: -markdown.editor.copyLinesUp
-    when: "false"
 shift+alt+i:
   command: -editor.action.insertCursorAtEndOfEachLineSelected
   when: editorTextFocus
+ctrl+shift+down:
+  - command: -editor.action.insertCursorBelow
+    when: editorTextFocus
 shift+alt+down:
   - command: -editor.action.insertCursorBelow
     when: editorTextFocus
-  - command: -notebook.cell.copyDown
-    when: notebookEditorFocused && !inputFocus
-  - command: -markdown.editor.copyLinesDown
-    when: "false"
-  - command: -markdown.editor.copyLinesDown
-    when: "false"
 ctrl+shift+enter:
   - command: -editor.action.insertLineBefore
     when: editorTextFocus && !editorReadonly
-  - command: -list.toggleSelection
-    when: listFocus && !inputFocus && !treestickyScrollFocused
-  - command: -notebook.cell.insertCodeCellAbove
-    when: notebookCellListFocused && !inputFocus
-  - command: -quickInput.accept
-    when: inQuickInput && quickInputType != 'quickWidget'
-  - command: -search.action.replaceAllInFile
-    when: fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible
-  - command: -search.action.replaceAllInFolder
-    when: folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible
-  - command: -workbench.action.chat.sendToNewChat
-    when: chatInputHasText && inChatInput
 ctrl+shift+\:
   - command: -editor.action.jumpToBracket
     when: editorTextFocus
-  - command: -workbench.action.terminal.focusTabs
-    when: terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalTabsFocus || terminalProcessSupported && terminalTabsFocus
 ctrl+shift+f2:
   command: -editor.action.linkedEditing
   when: editorHasRenameProvider && editorTextFocus && !editorReadonly
@@ -731,77 +159,15 @@ shift+f8:
 alt+down:
   - command: -editor.action.moveLinesDownAction
     when: editorTextFocus && !editorReadonly
-  - command: -editor.action.pageDownHover
-    when: editorHoverFocused
-  - command: -showNextParameterHint
-    when: editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible
-  - command: -history.showNext
-    when: historyNavigationForwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible
-  - command: -list.focusAnyDown
-    when: listFocus && !inputFocus && !treestickyScrollFocused
-  - command: -notebook.cell.moveDown
-    when: notebookEditorFocused && !inputFocus
-  - command: -quickInput.nextSeparatorWithQuickAccessFallback
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -scm.forceViewNextCommit
-    when: scmRepository
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\e[1;5B"
-  - command: -workbench.action.terminal.focusNextPane
-    when: terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive
-  - command: -workbench.action.terminal.accessibleBufferGoToNextCommand
-    when: accessibleViewIsShown && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'
-  - command: -workbench.action.navigateModalEditorNext
-    when: editorPartModal && editorPartModalNavigation
-  - command: -markdown.editor.moveLinesDown
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 alt+up:
   - command: -editor.action.moveLinesUpAction
     when: editorTextFocus && !editorReadonly
-  - command: -editor.action.pageUpHover
-    when: editorHoverFocused
-  - command: -showPrevParameterHint
-    when: editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible
-  - command: -history.showPrevious
-    when: historyNavigationBackwardsEnabled && historyNavigationWidgetFocus && !suggestWidgetVisible
-  - command: -list.focusAnyUp
-    when: listFocus && !inputFocus && !treestickyScrollFocused
-  - command: -notebook.cell.moveUp
-    when: notebookEditorFocused && !inputFocus
-  - command: -quickInput.previousSeparatorWithQuickAccessFallback
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -scm.forceViewPreviousCommit
-    when: scmRepository
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\e[1;5A"
-  - command: -workbench.action.terminal.focusPreviousPane
-    when: terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive
-  - command: -workbench.action.terminal.accessibleBufferGoToPreviousCommand
-    when: accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'
-  - command: -workbench.action.navigateModalEditorPrevious
-    when: editorPartModal && editorPartModalNavigation
-  - command: -markdown.editor.moveLinesUp
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 ctrl+k ctrl+d:
   command: -editor.action.moveSelectionToNextFindMatch
   when: editorFocus
 alt+f9:
-  - -editor.action.nextCommentThreadAction
   - command: -testing.coverage.goToNextMissedLine
     when: activeEditor && testing.hasCoverageInFile
-alt+f10:
-  command: -editor.action.nextCommentedRangeAction
-  when: activeEditorHasCommentingRange
-ctrl+k ctrl+alt+down:
-  command: -editor.action.nextCommentingRange
-  when: accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'
-ctrl+f3:
-  command: -editor.action.nextSelectionMatchFindAction
-  when: editorFocus
 shift+alt+o:
   command: -editor.action.organizeImports
   when: textInputFocus && !editorReadonly && supportedCodeAction =~ /(\s|^)source\.organizeImports\b/
@@ -815,48 +181,14 @@ ctrl+shift+f12:
   command: -editor.action.peekImplementation
   when: editorHasImplementationProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor
 shift+alt+f9:
-  - -editor.action.previousCommentThreadAction
   - command: -testing.coverage.goToPreviousMissedLine
     when: activeEditor && testing.hasCoverageInFile
-shift+alt+f10:
-  command: -editor.action.previousCommentedRangeAction
-  when: activeEditorHasCommentingRange
-ctrl+k ctrl+alt+up:
-  command: -editor.action.previousCommentingRange
-  when: accessibilityModeEnabled && commentFocused || accessibilityModeEnabled && editorFocus || accessibilityHelpIsShown && accessibilityModeEnabled && accessibleViewCurrentProviderId == 'comments'
-ctrl+shift+f3:
-  command: -editor.action.previousSelectionMatchFindAction
-  when: editorFocus
 ctrl+.:
   - command: -editor.action.quickFix
     when: editorHasCodeActionsProvider && textInputFocus && !editorReadonly
-  - command: -editor.changeDropType
-    when: dropWidgetVisible
-  - command: -editor.changePasteType
-    when: pasteWidgetVisible
-  - command: -workbench.action.chat.openModePicker
-    when: chatIsEnabled && inChatInput && !dropWidgetVisible && !pasteWidgetVisible && chatLocation == 'panel'
-  - command: -notebook.cell.openFailureActions
-    when: notebookCellFocused && notebookCellHasErrorDiagnostics && !notebookCellEditorFocused
-  - command: -problems.action.showQuickFixes
-    when: problemFocus
-  - command: -workbench.action.terminal.showQuickFixes
-    when: terminalFocus
-  - command: -acceptSelectedCodeAction
-    when: codeActionMenuVisible
 ctrl+shift+r:
   - command: -editor.action.refactor
     when: editorHasCodeActionsProvider && textInputFocus && !editorReadonly
-  - command: -rerunSearchEditorSearch
-    when: inSearchEditor
-  - command: -workbench.action.issueReporter.toggleRecording
-    when: issueReporterOpen
-  - command: -workbench.action.tasks.rerunForActiveTerminal
-    when: taskTerminalActive && terminalFocus
-  - command: -workbench.action.quickOpenNavigatePreviousInRecentFilesPicker
-    when: inQuickOpen && inRecentFilesPicker
-  - command: -workbench.action.browser.hardReload
-    when: browserFocused && activeEditor == 'workbench.editor.browser'
 ctrl+alt+backspace:
   command: -editor.action.removeBrackets
   when: editorTextFocus
@@ -866,20 +198,6 @@ ctrl+k ctrl+u:
 f2:
   - command: -editor.action.rename
     when: editorHasRenameProvider && editorTextFocus && !editorReadonly
-  - command: -workbench.action.terminal.renameActiveTab
-    when: terminalHasBeenCreated && terminalTabsFocus && terminalTabsSingularSelection || terminalProcessSupported && terminalTabsFocus && terminalTabsSingularSelection
-  - command: -agentSession.rename
-    when: agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType == 'local' || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType =~ /^agent-host-/ || agentSessionsViewerFocused && !agentSessionHasMultipleSelected && !agentSessionIsChild && chatSessionType =~ /^remote-/
-  - command: -agentSession.rename
-    when: chatSessionSupportsRename && inChat && !isSessionsWindow && !quickChatHasFocus
-  - command: -debug.renameWatchExpression
-    when: watchExpressionsFocused
-  - command: -debug.setVariable
-    when: variablesFocused
-  - command: -remote.tunnel.label
-    when: tunnelViewFocus && tunnelType == 'Forwarded' && tunnelViewMultiSelection == 'undefined'
-  - command: -markdown.editor.rename
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
 ctrl+k f12:
   command: -editor.action.revealDefinitionAside
   when: editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor
@@ -889,108 +207,23 @@ ctrl+k ctrl+f12:
 ctrl+k ctrl+k:
   - command: -editor.action.selectFromAnchorToCursor
     when: editorTextFocus && selectionAnchorSet
-  - command: -editor.action.defineKeybinding
-    when: resource == 'vscode-userdata:/home/dezzzmond/projects/vscode-config/.data/User/keybindings.json'
 ctrl+shift+l:
   - command: -editor.action.selectHighlights
     when: editorFocus
-  - command: -addCursorsAtSearchResults
-    when: fileMatchOrMatchFocus && searchViewletVisible
-  - command: -notebook.selectAllFindMatches
-    when: config.notebook.multiCursor.enabled && notebookFindWidgetFocused || config.notebook.multiCursor.enabled && notebookCellEditorFocused && activeEditor == 'workbench.editor.notebook'
-  - command: -selectAllSearchEditorMatches
-    when: inSearchEditor
 ctrl+k ctrl+b:
   command: -editor.action.setSelectionAnchor
   when: editorTextFocus
-shift+f10:
-  command: -editor.action.showContextMenu
-  when: textInputFocus
 shift+alt+right:
   - command: -editor.action.smartSelect.expand
     when: editorTextFocus
-  - command: -markdown.editor.cursorWordRightSelect
-    when: "false"
 shift+alt+left:
   - command: -editor.action.smartSelect.shrink
     when: editorTextFocus
-  - command: -markdown.editor.cursorWordLeftSelect
-    when: "false"
 ctrl+h:
   - command: -editor.action.startFindReplaceAction
     when: editorFocus || editorIsOpen
-  - command: -workbench.action.browser.showHistory
-    when: activeEditor == 'workbench.editor.browser' && browserStorageScope != 'agent' && browserStorageScope != 'ephemeral'
-  - command: -markdown.editor.deleteLeft
-    when: "false"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.h && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-h>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.h && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-h>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-h>
-ctrl+m:
-  - -editor.action.toggleTabFocusMode
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.m && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-m>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.m && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-m>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-m>
 alt+z:
   - -editor.action.toggleWordWrap
-  - command: -workbench.action.terminal.sizeToContentWidth
-    when: terminalFocus && terminalHasBeenCreated && terminalIsOpen || terminalFocus && terminalIsOpen && terminalProcessSupported
-ctrl+shift+space:
-  - command: -editor.action.triggerParameterHints
-    when: editorHasSignatureHelpProvider && editorTextFocus
-  - command: -agentsVoice.startVoiceInChat
-    when: agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\S/
-  - command: -workbench.action.chat.voiceInputMode.holdToTalk
-    when: agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput || chatIsEnabled && config.agents.voice.enabled && inChatInput && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && config.agents.voice.useBYOKVoiceModel =~ /\S/
-  - command: -issue.suggestRefresh
-    when: suggestWidgetVisible && !isSessionsWindow
-ctrl+i:
-  - command: -editor.action.triggerSuggest
-    when: editorHasCompletionItemProvider && textInputFocus && !editorReadonly && !suggestWidgetVisible
-  - command: -settings.action.toggleAiSearch
-    when: aiSettingResultsAvailable && inSettingsEditor
-  - command: -focusSuggestion
-    when: suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -toggleSuggestionDetails
-    when: suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus
-  - command: -inlineChat.askInChat
-    when: config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || config.inlineChat.askInChat && editorFocus && inlineChatFileBelongsToChat && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook'
-  - command: -inlineChat.start
-    when: editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasEditsAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookAgent && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasEditsAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook' || editorFocus && inlineChatHasNotebookAgent && inlineChatHasNotebookInline && inlineChatPossible && !config.inlineChat.askInChat && !editorReadonly && !editorSimpleInput && !inlineChatFileBelongsToChat && activeEditor == 'workbench.editor.notebook'
-  - command: -notebook.cell.chat.start
-    when: config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus
-  - command: -search.action.searchWithAI
-    when: hasAIResultProviderKey && searchViewletFocus
-  - command: -workbench.action.chat.holdToVoiceChatInChatView
-    when: chatIsEnabled && hasSpeechProvider && !chatSessionRequestInProgress && !editorFocus && !inChatInput && !inSettingsEditor && !inlineChatFocused && !notebookEditorFocused && !searchViewletFocus
-  - command: -workbench.action.chat.startVoiceChat
-    when: chatIsEnabled && hasSpeechProvider && inChatInput && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress || chatIsEnabled && hasSpeechProvider && inlineChatFocused && !chatSpeechToTextConfigured && !editorFocus && !notebookEditorFocused && !scopedVoiceChatGettingReady && !speechToTextInProgress
-  - command: -workbench.action.chat.stopListeningAndSubmit
-    when: inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view'
-  - command: -workbench.action.chat.toggleSpeechToText
-    when: chatIsEnabled && chatSpeechToTextConfigured && inChatInput && !chatTranscriptProgressActive && !editorFocus && !notebookEditorFocused
-  - command: -workbench.action.terminal.chat.start
-    when: chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalHasBeenCreated || chatIsEnabled && terminalChatAgentRegistered && terminalFocusInAny && terminalProcessSupported
-  - command: -workbench.action.terminal.suggestToggleDetails
-    when: simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.i && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-i>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.i && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-i>
 ctrl+k ctrl+x:
   command: -editor.action.trimTrailingWhitespace
   when: editorTextFocus && !editorReadonly
@@ -1003,8 +236,6 @@ f9:
 ctrl+shift+[:
   - command: -editor.fold
     when: editorTextFocus && foldingEnabled
-  - command: -notebook.fold
-    when: notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'
 ctrl+k ctrl+0:
   command: -editor.foldAll
   when: editorTextFocus && foldingEnabled
@@ -1053,8 +284,6 @@ ctrl+k ctrl+shift+l:
 ctrl+shift+]:
   - command: -editor.unfold
     when: editorTextFocus && foldingEnabled
-  - command: -notebook.unfold
-    when: notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'
 ctrl+k ctrl+j:
   command: -editor.unfoldAll
   when: editorTextFocus && foldingEnabled
@@ -1067,324 +296,47 @@ ctrl+k ctrl+9:
 ctrl+k ctrl+]:
   command: -editor.unfoldRecursively
   when: editorTextFocus && foldingEnabled
-alt+f5:
-  - command: -multiDiffEditor.goToNextChange
-    when: activeEditor == 'multiDiffEditor'
-  - command: -workbench.action.editor.nextChange
-    when: editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'
-  - command: -chatEditor.action.navigateNext
-    when: chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && focusedCustomEditorIsEditable || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused
-  - command: -workbench.action.compareEditor.nextChange
-    when: textCompareEditorVisible
-shift+alt+f5:
-  - command: -multiDiffEditor.goToPreviousChange
-    when: activeEditor == 'multiDiffEditor'
-  - command: -workbench.action.editor.previousChange
-    when: editorTextFocus && !textCompareEditorActive && quickDiffDecorationCount != '0'
-  - command: -chatEditor.action.navigatePrevious
-    when: chatEdits.hasEditorModifications && chatIsEnabled && editorFocus || chatEdits.hasEditorModifications && chatIsEnabled && focusedCustomEditorIsEditable || chatEdits.hasEditorModifications && chatIsEnabled && notebookCellListFocused
-  - command: -workbench.action.compareEditor.previousChange
-    when: textCompareEditorVisible
 ctrl+shift+v:
-  - command: -notebook.cell.pasteAbove
-    when: notebookEditorFocused && !inputFocus
-  - command: -editor.action.pasteAsText
-    when: chatInputHasFocus
   - command: -markdown.togglePreview
-    when: "!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/"
-ctrl+alt+f:
-  - command: -repl.action.find
-    when: inDebugRepl || inDebugRepl && focusedView == 'workbench.panel.repl.view'
-  - command: -list.find
-    when: listFocus && listSupportsFind
-  - command: -list.find.replInputFocus
-    when: view == 'workbench.panel.repl.view'
-alt+end alt+end:
-  command: -repl.focusLastItemExecuted
-  when: isCompositeNotebook && mostRecentReplEditor || mostRecentReplEditor && !notebookCellListFocused
-ctrl+shift+backspace:
-  command: -search.searchEditor.action.deleteFileResults
-  when: inSearchEditor
-ctrl+k f2:
-  - command: -togglePeekWidgetFocus
-    when: inReferenceSearchEditor || referenceSearchVisible
-  - command: -toggleQuickDiffWidgetFocus
-    when: dirtyDiffVisible
+    when: '!terminalFocus && activeCustomEditorId == ''vscode.markdown.preview.editor'' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/'
 ctrl+k ctrl+alt+c:
-  - command: -workbench.action.addComment
-    when: activeCursorHasCommentingRange
   - command: -copyFilePath
     when: editorFocus
-f3:
-  - command: -workbench.action.browser.findNext
-    when: browserFindWidgetVisible && activeEditor == 'workbench.editor.browser'
-  - command: -list.find
-    when: listFocus && listSupportsFind
-  - command: -workbench.action.chat.findNext
-    when: chatFindSupported && inChat && !editorFocus
-  - command: -list.find.replInputFocus
-    when: view == 'workbench.panel.repl.view'
-  - command: -notebook.findNext.fromWidget
-    when: findWidgetVisible && notebookEditorFocused
-  - command: -pdfPreview.findNext
-    when: editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'
-shift+f3:
-  - command: -workbench.action.browser.findPrevious
-    when: browserFindWidgetVisible && activeEditor == 'workbench.editor.browser'
-  - command: -workbench.action.chat.findPrevious
-    when: chatFindSupported && inChat && !editorFocus
-  - command: -notebook.findPrevious.fromWidget
-    when: findWidgetVisible && notebookEditorFocused
-  - command: -pdfPreview.findPrevious
-    when: editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'
-ctrl+alt+enter:
-  - command: -workbench.action.chat.runInTerminal
-    when: accessibleViewInCodeBlock && chatIsEnabled || chatIsEnabled && inChat
-  - command: -editor.action.replaceAll
-    when: editorFocus && findWidgetVisible
-  - command: -quickInput.accept
-    when: inQuickInput && quickInputType != 'quickWidget'
-  - command: -search.action.replaceAll
-    when: replaceActive && searchViewletVisible && !findWidgetVisible
-  - command: -workbench.action.terminal.chat.insertCommand
-    when: chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalHasBeenCreated && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks || chatIsEnabled && terminalChatResponseContainsCodeBlock && terminalProcessSupported && !terminalChatActiveRequest && !terminalChatResponseContainsMultipleCodeBlocks
-  - command: -workbench.action.terminal.chat.insertFirstCommand
-    when: chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatResponseContainsMultipleCodeBlocks && terminalProcessSupported && !terminalChatActiveRequest
-  - command: -workbench.action.chat.openSessionInNewEditorGroup
-    when: agentSessionsViewerFocused && !isSessionsWindow
-  - command: -workbench.action.chat.skipTool
-    when: chatHasToolConfirmation && inChat
-shift+alt+enter:
-  - command: -workbench.action.chat.submitWithoutDispatching
-    when: chatInputHasText && inChatInput && !chatSessionRequestInProgress && !chatTranscriptProgressActive && chatAgentKind == 'ask'
-  - command: -quickInput.accept
-    when: inQuickInput && quickInputType != 'quickWidget'
-ctrl+escape:
-  - command: -workbench.action.collapseVisibleComments
-    when: commentWidgetVisible && editorFocus
-  - command: -quickInput.hide
-    when: inQuickInput
-  - command: -workbench.action.chat.cancel
-    when: chatSessionHasActiveRequest && !chatRemoteJobCreating || chatTranscriptProgressActive && !chatRemoteJobCreating
-  - command: -workbench.action.focusActiveEditorGroup
-    when: terminalFocus
-ctrl+shift+1:
-  - command: -editor.action.replaceOne
-    when: editorFocus && findWidgetVisible
-  - command: -search.action.replace
-    when: isEditableItem && matchFocus && replaceActive && searchViewletVisible
-  - command: -search.action.replaceAllInFile
-    when: fileMatchFocus && isEditableItem && replaceActive && searchViewletVisible
-  - command: -search.action.replaceAllInFolder
-    when: folderMatchFocus && isEditableItem && replaceActive && searchViewletVisible
-alt+c:
-  - command: -toggleFindCaseSensitive
-    when: editorFocus
-  - command: -toggleSearchCaseSensitive
-    when: searchViewletFocus
-  - command: -toggleSearchEditorCaseSensitive
-    when: inSearchEditor && searchInputBoxFocus
-  - command: -workbench.action.chat.toggleFindCaseSensitive
-    when: chatFindWidgetVisible
-  - command: -workbench.action.terminal.toggleFindCaseSensitive
-    when: terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported
-alt+l:
-  - command: -toggleFindInSelection
-    when: editorFocus
-  - command: -toggleSearchEditorContextLines
-    when: inSearchEditor
-alt+r:
-  - command: -toggleFindRegex
-    when: editorFocus
-  - command: -toggleSearchEditorRegex
-    when: inSearchEditor && searchInputBoxFocus
-  - command: -toggleSearchRegex
-    when: searchViewletFocus
-  - command: -workbench.action.chat.toggleFindRegex
-    when: chatFindWidgetVisible
-  - command: -workbench.action.terminal.toggleFindRegex
-    when: terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported
-alt+w:
-  - command: -toggleFindWholeWord
-    when: editorFocus
-  - command: -toggleSearchEditorWholeWord
-    when: inSearchEditor && searchInputBoxFocus
-  - command: -toggleSearchWholeWord
-    when: searchViewletFocus
-  - command: -workbench.action.chat.toggleFindWholeWord
-    when: chatFindWidgetVisible
-  - command: -workbench.action.terminal.toggleFindWholeWord
-    when: terminalFindVisible && terminalHasBeenCreated || terminalFindVisible && terminalProcessSupported
-alt+p:
-  - command: -togglePreserveCase
-    when: editorFocus
-  - command: -keybindings.editor.toggleSortByPrecedence
-    when: inKeybindings
-  - command: -toggleSearchPreserveCase
-    when: searchViewletFocus
-  - command: -workbench.action.chat.previousQuestion
-    when: chatHasQuestionCarousel && inChat && inChatQuestionCarousel
-ctrl+space:
-  - command: -focusSuggestion
-    when: suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -toggleSuggestionDetails
-    when: suggestWidgetHasFocusedSuggestion && suggestWidgetVisible && textInputFocus
-  - command: -quickInput.toggleHover
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -workbench.action.terminal.sendSequence
-    when: config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'
-    args:
-      text: "\e[24~a"
-  - command: -workbench.action.terminal.triggerSuggest
-    when: config.terminal.integrated.suggest.enabled && terminalFocus && terminalProcessSupported && !terminalSuggestWidgetVisible
-  - command: -markdown.editor.triggerSuggest
-    when: markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor'
-  - command: -workbench.action.terminal.suggestToggleDetails
-    when: simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalHasBeenCreated && terminalIsOpen && terminalSuggestWidgetVisible || simpleSuggestWidgetHasFocusedSuggestion && terminalFocus && terminalIsOpen && terminalProcessSupported && terminalSuggestWidgetVisible
 ctrl+pagedown:
-  - command: -selectNextPageSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -quickInput.pageNext
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
   - -workbench.action.nextEditor
-  - command: -workbench.action.terminal.focusNext
-    when: terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus
-  - command: -notebook.focusNextEditor
-    when: accessibilityModeEnabled && notebookCellEditorFocused
   - command: -workbench.action.debug.nextConsole
     when: inDebugRepl
 ctrl+pageup:
-  - command: -selectPrevPageSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus || suggestWidgetVisible && textInputFocus && !suggestWidgetHasFocusedSuggestion
-  - command: -quickInput.pagePrevious
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
   - -workbench.action.previousEditor
-  - command: -workbench.action.terminal.focusPrevious
-    when: terminalFocus && terminalHasBeenCreated && !terminalEditorFocus || terminalFocus && terminalProcessSupported && !terminalEditorFocus
-  - command: -notebook.focusPreviousEditor
-    when: accessibilityModeEnabled && notebookCellEditorFocused
   - command: -workbench.action.debug.prevConsole
     when: inDebugRepl
-ctrl+alt+space:
-  - command: -toggleSuggestionFocus
-    when: suggestWidgetVisible && textInputFocus
-  - command: -workbench.action.terminal.suggestToggleDetailsFocus
-    when: "!textInputFocus"
-ctrl+shift+;:
-  command: -breadcrumbs.focus
-  when: breadcrumbsPossible && breadcrumbsVisible
-space:
-  - command: -breadcrumbs.revealFocused
-    when: breadcrumbsActive && breadcrumbsVisible
-  - command: -list.toggleExpand
-    when: listFocus && !inputFocus && !treestickyScrollFocused
-  - command: -notification.toggle
-    when: notificationFocus
-  - command: -quickInput.toggleCheckbox
-    when: inQuickInput && !inputFocus && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickTree'
-  - command: -refactorPreview.toggleCheckedState
-    when: listFocus && refactorPreview.enabled && !inputFocus && !treestickyScrollFocused
-  - command: -debug.toggleBreakpoint
-    when: breakpointsFocused && !inputFocus
-  - command: -filesExplorer.openFilePreserveFocus
-    when: filesExplorerFocus && foldersViewVisible && !explorerResourceIsFolder && !inputFocus
-  - command: -list.stickyScrolltoggleExpand
-    when: treestickyScrollFocused
-  - command: -toggleSectionCodeAction
-    when: codeActionMenuVisible && !codeActionMenuFilterFocused
-shift+alt+f7:
-  command: -chatEditor.action.toggleDiff
-  when: chatEdits.hasEditorModifications && editorFocus || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable
 ctrl+alt+c:
   - command: -copyFilePath
-    when: "!editorFocus"
-  - command: -debug.copyWatchExpression
-    when: watchExpressionsExist && !expressionSelected && focusedView == 'workbench.debug.watchExpressionsView'
-  - command: -search.action.copyPath
-    when: fileMatchOrFolderMatchWithResourceFocus
-  - command: -workbench.action.browser.addElementCommentToChat
-    when: browserHasUrl && chatIsEnabled && !browserHasError && activeEditor == 'workbench.editor.browser'
-    args:
-      continuous: true
-      mode: comment
-      highlightFocusedElement: true
+    when: '!editorFocus'
 ctrl+shift+alt+c:
   command: -copyRelativeFilePath
-  when: "!editorFocus"
+  when: '!editorFocus'
 ctrl+k ctrl+shift+alt+c:
   command: -copyRelativeFilePath
   when: editorFocus
 ctrl+f5:
   - command: -debug.openView
-    when: "!debuggersAvailable"
+    when: '!debuggersAvailable'
   - command: -workbench.action.debug.run
     when: debuggersAvailable && debugState != 'initializing'
-  - command: -workbench.action.browser.hardReload
-    when: browserFocused && activeEditor == 'workbench.editor.browser'
 f5:
   - command: -debug.openView
-    when: "!debuggersAvailable"
+    when: '!debuggersAvailable'
   - command: -workbench.action.debug.start
     when: debuggersAvailable && debugState == 'inactive'
   - command: -workbench.action.debug.continue
     when: debugState == 'stopped'
-  - command: -workbench.action.browser.reload
-    when: browserFocused && activeEditor == 'workbench.editor.browser'
-alt+-:
-  command: -decreaseSearchEditorContextLines
-  when: inSearchEditor
-alt+f1:
-  command: -editor.action.accessibilityHelp
-  when: "!accessibilityHelpIsShown"
-shift+alt+f1:
-  command: -editor.action.accessibilityHelp
-  when: "!accessibilityHelpIsShown"
-alt+a:
-  command: -editor.action.accessibilityHelpConfigureAssignedKeybindings
-  when: accessibilityHelpIsShown && accessibleViewHasAssignedKeybindings
-alt+k:
-  - command: -editor.action.accessibilityHelpConfigureKeybindings
-    when: accessibilityHelpIsShown && accessibleViewHasUnassignedKeybindings
-  - command: -keybindings.editor.recordSearchKeys
-    when: inKeybindings && inKeybindingsSearch
 alt+h:
-  - command: -editor.action.accessibilityHelpOpenHelpLink
-    when: accessibilityHelpIsShown
   - command: -testing.toggleTestingPeekHistory
     when: testing.isPeekVisible
-alt+f2: -editor.action.accessibleView
-shift+alt+f2:
-  - -editor.action.accessibleView
-  - command: -workbench.action.terminal.focusAccessibleBuffer
-    when: accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported
-alt+f6:
-  command: -editor.action.accessibleViewDisableHint
-  when: accessibilityHelpIsShown && accessibleViewVerbosityEnabled || accessibleViewIsShown && accessibleViewVerbosityEnabled
-ctrl+alt+pagedown:
-  - command: -editor.action.accessibleViewNextCodeBlock
-    when: accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'
-  - command: -quickInput.pageNext
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -workbench.action.chat.nextCodeBlock
-    when: chatIsEnabled && inChat
-ctrl+alt+pageup:
-  - command: -editor.action.accessibleViewPreviousCodeBlock
-    when: accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'inlineChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'panelChat' || accessibleViewContainsCodeBlocks && accessibleViewCurrentProviderId == 'quickChat'
-  - command: -quickInput.pagePrevious
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -workbench.action.chat.previousCodeBlock
-    when: chatIsEnabled && inChat
-insert: -editor.action.toggleOvertypeInsertMode
 shift+f9:
   - command: -editor.debug.action.toggleInlineBreakpoint
     when: editorTextFocus
-  - command: -settings.action.showContextMenu
-    when: inSettingsEditor
-shift+alt+d:
-  - command: -editor.detectLanguage
-    when: editorTextFocus && !notebookEditable
-  - command: -notebook.cell.detectLanguage
-    when: notebookCellEditable && notebookEditable
 shift+alt+h:
   - command: -editor.showCallHierarchy
     when: editorHasCallHierarchyProvider && editorTextFocus && !inReferenceSearchEditor
@@ -1398,105 +350,14 @@ shift+alt+h:
     when: typeHierarchyVisible && typeHierarchyDirection == 'subtypes'
   - command: -references-view.showCallHierarchy
     when: editorHasCallHierarchyProvider
-shift+alt+f:
-  - command: -filesExplorer.findInFolder
-    when: explorerResourceIsFolder && filesExplorerFocus && foldersViewVisible && !inputFocus
-  - command: -search.action.restrictSearchToFolder
-    when: folderMatchWithResourceFocus && searchViewletVisible
-alt+=:
-  command: -increaseSearchEditorContextLines
-  when: inSearchEditor
-ctrl+k ctrl+a:
-  command: -keybindings.editor.addKeybinding
-  when: inKeybindings && keybindingFocus
-ctrl+k ctrl+e:
-  command: -keybindings.editor.defineWhenExpression
-  when: inKeybindings && keybindingFocus
-alt+home:
-  command: -list.focusAnyFirst
-  when: listFocus && !inputFocus && !treestickyScrollFocused
-alt+end:
-  command: -list.focusAnyLast
-  when: listFocus && !inputFocus && !treestickyScrollFocused
-ctrl+k m:
-  - command: -notebook.cell.changeLanguage
-    when: notebookCellEditable && notebookEditable && notebookEditorFocused
-  - command: -workbench.action.editor.changeLanguageMode
-    when: "!notebookEditorFocused"
-  - command: -pr.makeSuggestion
-    when: commentEditorFocused
-y:
-  - command: -notebook.cell.changeToCode
-    when: notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'markup'
-  - command: -filesExplorer.copy
-    when: explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !inputFocus
-m:
-  command: -notebook.cell.changeToMarkdown
-  when: notebookEditorFocused && !inputFocus && !notebookOutputFocused && activeEditor == 'workbench.editor.notebook' && notebookCellType == 'code'
-ctrl+k i:
-  command: -notebook.cell.chat.start
-  when: config.notebook.experimental.cellChat && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus || config.notebook.experimental.generate && notebookChatAgentRegistered && notebookEditable && notebookEditorFocused && !inputFocus
-alt+delete:
-  - command: -notebook.cell.clearOutputs
-    when: notebookCellEditable && notebookCellHasOutputs && notebookEditable && notebookEditorFocused && !inputFocus
-  - command: -markdown.editor.deleteWordRight
-    when: "false"
-ctrl+k t:
-  - command: -notebook.cell.collapseCellOutput
-    when: notebookCellHasOutputs && notebookCellListFocused && !inputFocus && !notebookCellOutputIsCollapsed
-  - command: -notebook.cell.expandCellOutput
-    when: notebookCellListFocused && notebookCellOutputIsCollapsed
-shift+alt+meta+j:
-  command: -notebook.cell.joinAbove
-  when: notebookEditorFocused
-alt+meta+j:
-  command: -notebook.cell.joinBelow
-  when: notebookEditorFocused
 ctrl+k ctrl+shift+\:
-  - command: -notebook.cell.split
-    when: editorTextFocus && notebookCellEditable && notebookEditable && notebookEditorFocused
   - command: -workbench.action.joinEditorInGroup
     when: sideBySideEditorActive
   - command: -workbench.action.splitEditorInGroup
     when: activeEditorCanSplitInGroup
-ctrl+k y:
-  command: -notebook.cell.toggleOutputScrolling
-  when: notebookCellHasOutputs && notebookCellListFocused && !inputFocus
-ctrl+k ctrl+shift+n: -notifications.showList
-ctrl+shift+alt+enter:
-  command: -quickInput.accept
-  when: inQuickInput && quickInputType != 'quickWidget'
-ctrl+alt+home:
-  command: -quickInput.first
-  when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-ctrl+alt+escape:
-  command: -quickInput.hide
-  when: inQuickInput
-alt+escape:
-  command: -quickInput.hide
-  when: inQuickInput
-ctrl+alt+end:
-  command: -quickInput.last
-  when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-ctrl+alt+down:
-  - command: -quickInput.nextSeparator
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -workbench.action.chat.nextUserPrompt
-    when: chatIsEnabled && inChat
-ctrl+alt+up:
-  - command: -quickInput.previousSeparator
-    when: inQuickInput && quickInputType == 'quickPick' || inQuickInput && quickInputType == 'quickTree'
-  - command: -workbench.action.chat.previousUserPrompt
-    when: chatIsEnabled && inChat
 ctrl+alt+r:
   - command: -revealFileInOS
-    when: "!editorFocus"
-  - command: -workbench.action.terminal.runRecentCommand
-    when: terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled
-  - command: -workbench.action.terminal.sendSequence
-    when: accessibilityModeEnabled && terminalFocus
-    args:
-      text: "\x12"
+    when: '!editorFocus'
 ctrl+; ctrl+x: -testing.cancelRun
 ctrl+; ctrl+shift+a: -testing.coverageAll
 ctrl+; ctrl+shift+c:
@@ -1533,54 +394,6 @@ ctrl+; ctrl+o:
   when: testing.hasAnyResults
 ctrl+; ctrl+shift+i: -testing.toggleInlineCoverage
 ctrl+; ctrl+i: -testing.toggleInlineTestOutput
-ctrl+alt+meta+n:
-  command: -welcome.showNewFileEntries
-  when: "!isSessionsWindow"
-ctrl+alt+/: -workbench.action.browser.openOrList
-ctrl+shift+alt+s:
-  command: -workbench.action.chat.attachAppWindowScreenshot
-  when: chatIsEnabled && config.chat.appWindowScreenshots.enabled
-alt+t:
-  - command: -workbench.action.chat.focusQuestionCarouselTerminal
-    when: chatHasQuestionCarousel && chatQuestionCarouselHasTerminal && inChat && inChatQuestionCarousel
-  - command: -workbench.action.chat.toggleThinkingContentAccessibleView
-    when: accessibleViewIsShown && chatIsEnabled && accessibleViewCurrentProviderId == 'panelChat'
-ctrl+shift+/:
-  command: -workbench.action.chat.focusTip
-  when: inChat || inChat && inChatTip
-ctrl+f9:
-  command: -workbench.action.chat.nextFileTree
-  when: chatIsEnabled && inChat
-alt+n:
-  command: -workbench.action.chat.nextQuestion
-  when: chatHasQuestionCarousel && inChat && inChatQuestionCarousel
-ctrl+alt+i:
-  - command: -workbench.action.chat.open
-    when: "!chatSetupDisabledInWorkspace && !chatSetupHidden"
-  - command: -workbench.action.chat.showUpdateRequired
-    when: workbench.panel.chat.updateRequired.active
-  - command: -workbench.panel.chat
-    when: workbench.panel.chat.view.copilot.active
-ctrl+alt+.:
-  command: -workbench.action.chat.openModelPicker
-  when: chatIsEnabled && inChatInput
-ctrl+shift+alt+i:
-  command: -workbench.action.chat.openagent
-  when: config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden
-ctrl+shift+f9:
-  command: -workbench.action.chat.previousFileTree
-  when: chatIsEnabled && inChat
-ctrl+alt+meta+/:
-  command: -workbench.action.chat.run-in-new-chat.prompt.current
-  when: chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'
-alt+meta+/:
-  - command: -workbench.action.chat.run.prompt
-    when: chatIsEnabled
-  - command: -workbench.action.chat.run.prompt.current
-    when: chatIsEnabled && editorTextFocus && resourceSet && resourceLangId == 'prompt'
-ctrl+shift+alt+m:
-  command: -workbench.action.chat.toggleAgentsMode
-  when: chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled
 ctrl+k ctrl+w: -workbench.action.closeAllEditors
 ctrl+k ctrl+shift+w: -workbench.action.closeAllGroups
 ctrl+k w: -workbench.action.closeEditorsInGroup
@@ -1590,26 +403,9 @@ ctrl+k f:
 ctrl+w:
   - command: -workbench.action.closeGroup
     when: activeEditorGroupEmpty && multipleEditorGroups
-  - command: -workbench.action.restoreAuxiliaryBar
-    when: auxiliaryBarMaximized
-  - command: -workbench.action.terminal.killEditor
-    when: terminalEditorFocus && terminalFocus && terminalHasBeenCreated || terminalEditorFocus && terminalFocus && terminalProcessSupported
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.w && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-w>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.w && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-w>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-w>
-  - --workbench.action.switchWindow
 ctrl+k u: -workbench.action.closeUnmodifiedEditors
 ctrl+shift+w: -workbench.action.closeWindow
 alt+f4: -workbench.action.closeWindow
-ctrl+k shift+o:
-  command: -workbench.action.compareEditor.openSide
-  when: inDiffEditor
 ctrl+k o:
   command: -workbench.action.copyEditorToNewWindow
   when: activeEditor
@@ -1630,38 +426,11 @@ shift+f11:
 f10:
   - command: -workbench.action.debug.stepOver
     when: debugState == 'stopped'
-  - command: -extension.node-debug.startWithStopOnEntry
-    when: "!inDebugMode && debugConfigurationType == 'node' || !inDebugMode && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && debugConfigurationType == 'pwa-node'"
-ctrl+alt+v:
-  command: -workbench.action.editorDictation.start
-  when: editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress
 ctrl+k =:
   command: -workbench.action.evenEditorWidths
   when: editorPartMultipleEditorGroups
 ctrl+k p: -workbench.action.files.copyPathOfActiveFile
-ctrl+o:
-  - command: -workbench.action.files.openFileFolder
-    when: isMacNative && openFolderWorkspaceSupport
-  - command: -workbench.action.files.openFolderViaWorkspace
-    when: "!openFolderWorkspaceSupport && workbenchState == 'workspace'"
-  - command: -workbench.action.files.openLocalFile
-    when: remoteFileDialogVisible
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.o && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-o>
-  - command: -vscode-neovim.escape
-    when: editorTextFocus && neovim.ctrlKeysInsert.o && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-o>
-ctrl+k ctrl+o:
-  command: -workbench.action.files.openLocalFolder
-  when: remoteFileDialogVisible
 ctrl+k r: -workbench.action.files.revealActiveFileInWindows
-ctrl+shift+s:
-  - command: -workbench.action.files.saveLocalFile
-    when: remoteFileDialogVisible
-  - command: -workbench.action.issueReporter.captureScreenshot
-    when: issueReporterOpen
-ctrl+k s: -workbench.action.files.saveWithoutFormatting
 ctrl+k ctrl+up: -workbench.action.focusAboveGroup
 ctrl+k ctrl+down: -workbench.action.focusBelowGroup
 ctrl+8: -workbench.action.focusEighthEditorGroup
@@ -1682,28 +451,9 @@ ctrl+6: -workbench.action.focusSixthEditorGroup
 ctrl+3: -workbench.action.focusThirdEditorGroup
 ctrl+g:
   - -workbench.action.gotoLine
-  - command: -workbench.action.terminal.goToRecentDirectory
-    when: terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported
-  - command: -pdfPreview.goToPage
-    when: editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.g && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-g>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.g && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-g>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-g>
 ctrl+shift+o:
   - command: -workbench.action.gotoSymbol
-    when: "!accessibilityHelpIsShown && !accessibleViewIsShown"
-  - command: -workbench.action.terminal.openDetectedLink
-    when: terminalFocus && terminalHasBeenCreated
-  - command: -editor.action.accessibleViewGoToSymbol
-    when: accessibilityHelpIsShown && accessibleViewGoToSymbolSupported || accessibleViewGoToSymbolSupported && accessibleViewIsShown
-  - command: -pdfPreview.goToSection
-    when: editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview'
+    when: '!accessibilityHelpIsShown && !accessibleViewIsShown'
 ctrl+k enter: -workbench.action.keepEditor
 ctrl+k ctrl+r:
   - -workbench.action.keybindingsReference
@@ -1713,92 +463,35 @@ ctrl+9: -workbench.action.lastEditorInGroup
 alt+0: -workbench.action.lastEditorInGroup
 ctrl+k down:
   - -workbench.action.moveActiveEditorGroupDown
-  - command: -views.moveViewDown
-    when: focusedView != ''
 ctrl+k left:
   - -workbench.action.moveActiveEditorGroupLeft
-  - command: -views.moveViewLeft
-    when: focusedView != ''
 ctrl+k right:
   - -workbench.action.moveActiveEditorGroupRight
-  - command: -views.moveViewRight
-    when: focusedView != ''
 ctrl+k up:
   - -workbench.action.moveActiveEditorGroupUp
-  - command: -views.moveViewUp
-    when: focusedView != ''
 ctrl+shift+pageup: -workbench.action.moveEditorLeftInGroup
 ctrl+shift+pagedown: -workbench.action.moveEditorRightInGroup
 shift+alt+1: -workbench.action.moveEditorToFirstGroup
 shift+alt+9: -workbench.action.moveEditorToLastGroup
 ctrl+alt+right:
   - -workbench.action.moveEditorToNextGroup
-  - command: -quickInput.acceptInBackground
-    when: cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'
 ctrl+alt+left: -workbench.action.moveEditorToPreviousGroup
 browserback:
   - command: -workbench.action.navigateBack
     when: canNavigateBack
-  - command: -workbench.action.browser.goBack
-    when: browserCanGoBack && activeEditor == 'workbench.editor.browser'
 ctrl+alt+-:
   - command: -workbench.action.navigateBack
     when: canNavigateBack
-  - command: -workbench.action.quickInputBack
-    when: inQuickOpen
 browserforward:
   - command: -workbench.action.navigateForward
     when: canNavigateForward
-  - command: -workbench.action.browser.goForward
-    when: browserCanGoForward && activeEditor == 'workbench.editor.browser'
 ctrl+shift+-:
   command: -workbench.action.navigateForward
   when: canNavigateForward
 ctrl+k ctrl+q: -workbench.action.navigateToLastEditLocation
 ctrl+shift+n:
   - -workbench.action.newWindow
-  - command: -chatEditor.action.reject
-    when: chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified
 ctrl+k ctrl+pagedown: -workbench.action.nextEditorInGroup
-ctrl+shift+alt+a:
-  command: -workbench.action.openAgentsWindow
-  when: accessibilityModeEnabled && chatHasCreatedSessionInAgentsWindow && config.chat.agent.enabled && !chatSetupDisabledInWorkspace && !chatSetupHidden && !isAuxiliaryWindow && !isSessionsWindow
-  args:
-    source: keyboardShortcut
-ctrl+n:
-  - command: -workbench.action.openChat
-    when: chatIsEnabled && inChat && inChatEditor
-  - command: -chatEditor.action.undoHunk
-    when: chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified
-  - command: -workbench.action.chat.newChat
-    when: chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel'
-  - command: -markdown.editor.cursorDown
-    when: "false"
-  - command: -chatgpt.newChat
-    when: chatgpt.supportsNewChatKeyShortcut
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.n && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-n>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.n && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-n>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-n>
-  - command: -list.focusDown
-    when: inReferenceSearchEditor && neovim.mode == 'normal'
-  - command: -list.focusDown
-    when: listFocus && !inputFocus
-  - command: -showNextParameterHint
-    when: editorTextFocus && parameterHintsMultipleSignatures && parameterHintsVisible
-  - command: -selectNextSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus
-  - command: -workbench.action.quickOpenSelectNext
-    when: inQuickOpen && neovim.mode != 'cmdline'
-  - command: -selectNextCodeAction
-    when: codeActionMenuVisible
-  - command: -focusNextRenameSuggestion
-    when: renameInputVisible
 alt+1: -workbench.action.openEditorAtIndex1
 alt+2: -workbench.action.openEditorAtIndex2
 alt+3: -workbench.action.openEditorAtIndex3
@@ -1813,25 +506,16 @@ ctrl+k ctrl+h:
   when: workbench.panel.output.active
 ctrl+k shift+enter:
   - command: -workbench.action.pinEditor
-    when: "!activeEditorIsPinned"
+    when: '!activeEditorIsPinned'
   - command: -workbench.action.unpinEditor
     when: activeEditorIsPinned
 ctrl+k ctrl+pageup: -workbench.action.previousEditorInGroup
-ctrl+shift+alt+l:
-  command: -workbench.action.quickchat.toggle
-  when: chatIsEnabled
 ctrl+q:
   - -workbench.action.quit
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.q && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-q>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.q && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-q>
 ctrl+alt+o: -workbench.action.remote.showMenu
 ctrl+shift+h:
   command: -workbench.action.replaceInFiles
-  when: "!isSessionsWindow"
+  when: '!isSessionsWindow'
 ctrl+shift+j:
   command: -workbench.action.search.toggleQueryDetails
   when: inSearchEditor || searchViewletFocus
@@ -1839,17 +523,6 @@ ctrl+k ctrl+t: -workbench.action.selectTheme
 ctrl+k ctrl+p: -workbench.action.showAllEditors
 ctrl+t:
   - -workbench.action.showAllSymbols
-  - command: -workbench.action.browser.newTab
-    when: activeEditor == 'workbench.editor.browser'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.t && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-t>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.t && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-t>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-t>
 ctrl+\: -workbench.action.splitEditor
 ctrl+k ctrl+\:
   - -workbench.action.splitEditorDown
@@ -1860,82 +533,12 @@ ctrl+k ctrl+\:
 ctrl+shift+b:
   command: -workbench.action.tasks.build
   when: taskCommandsRegistered
-ctrl+shift+alt+o:
-  command: -workbench.action.terminal.chat.focusMostRecentChatTerminalOutput
-  when: inChat
-ctrl+r:
-  - command: -workbench.action.terminal.chat.rerunRequest
-    when: chatIsEnabled && terminalChatFocus && terminalHasBeenCreated && !terminalChatActiveRequest || chatIsEnabled && terminalChatFocus && terminalProcessSupported && !terminalChatActiveRequest
-  - command: -workbench.action.terminal.runRecentCommand
-    when: accessibilityModeEnabled && terminalFocus && terminalHasBeenCreated || accessibilityModeEnabled && terminalFocus && terminalProcessSupported || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'
-  - command: -workbench.action.quickOpenNavigateNextInRecentFilesPicker
-    when: inQuickOpen && inRecentFilesPicker
-  - command: -workbench.action.reloadWindow
-    when: isDevelopment
-  - command: -workbench.action.browser.reload
-    when: browserFocused && activeEditor == 'workbench.editor.browser'
-  - command: -pr.refreshDescription
-    when: "!isSessionsWindow && activeWebviewPanelId == 'PullRequestOverview'"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.r && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-r>
-  - command: -vscode-neovim.send-blocking
-    when: editorTextFocus && neovim.ctrlKeysInsert.r && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-r>
 ctrl+shift+alt+`:
   command: -workbench.action.terminal.newInNewWindow
   when: terminalHasBeenCreated || terminalProcessSupported
 ctrl+shift+c:
   - command: -workbench.action.terminal.openNativeConsole
-    when: "!isSessionsWindow && !terminalFocus"
-  - command: -workbench.action.browser.addElementToChat
-    when: browserHasUrl && chatIsEnabled && !browserHasError && activeEditor == 'workbench.editor.browser'
-    args:
-      highlightFocusedElement: true
-alt+space:
-  command: -workbench.action.terminal.sendSequence
-  when: config.terminal.integrated.enableWin32InputMode && terminalFocus && terminalShellIntegrationEnabled && !accessibilityModeEnabled && terminalShellType == 'pwsh'
-  args:
-    text: "\e[24~b"
-alt+right:
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\e[1;5C"
-  - command: -workbench.action.terminal.focusNextPane
-    when: terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive
-  - command: -quickInput.acceptInBackground
-    when: cursorAtEndOfQuickInputBox && inQuickInput && quickInputType == 'quickPick' || inQuickInput && !inputFocus && quickInputType == 'quickPick'
-  - command: -workbench.action.browser.goForward
-    when: browserCanGoForward && activeEditor == 'workbench.editor.browser'
-  - command: -markdown.editor.cursorWordRight
-    when: "false"
-alt+left:
-  - command: -workbench.action.terminal.sendSequence
-    when: terminalFocus
-    args:
-      text: "\e[1;5D"
-  - command: -workbench.action.terminal.focusPreviousPane
-    when: terminalFocus && terminalHasBeenCreated && terminalSplitPaneActive || terminalFocus && terminalProcessSupported && terminalSplitPaneActive
-  - command: -workbench.action.browser.goBack
-    when: browserCanGoBack && activeEditor == 'workbench.editor.browser'
-  - command: -markdown.editor.cursorWordLeft
-    when: "false"
-ctrl+alt+g:
-  command: -workbench.action.terminal.sendSequence
-  when: terminalFocus
-  args:
-    text: "\a"
-ctrl+shift+2:
-  command: -workbench.action.terminal.sendSequence
-  when: terminalFocus
-  args:
-    text: "\0"
-ctrl+shift+6:
-  command: -workbench.action.terminal.sendSequence
-  when: terminalFocus
-  args:
-    text: "\x1e"
+    when: '!isSessionsWindow && !terminalFocus'
 ctrl+shift+5:
   - command: -workbench.action.terminal.split
     when: terminalFocus && terminalProcessSupported || terminalFocus && terminalWebExtensionContributedProfile
@@ -1945,54 +548,36 @@ ctrl+alt+b: -workbench.action.toggleAuxiliaryBar
 shift+alt+0: -workbench.action.toggleEditorGroupLayout
 f11:
   - command: -workbench.action.toggleFullScreen
-    when: "!isIOS"
+    when: '!isIOS'
   - command: -workbench.action.debug.stepInto
     when: debugState != 'inactive'
-  - command: -extension.node-debug.startWithStopOnEntry
-    when: "!inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'node' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-extensionHost' || !inDebugMode && activeViewlet == 'workbench.view.debug' && debugConfigurationType == 'pwa-node'"
 ctrl+k ctrl+m:
   command: -workbench.action.toggleMaximizeEditorGroup
   when: editorPartMaximizedEditorGroup || editorPartMultipleEditorGroups
 ctrl+k z:
   command: -workbench.action.toggleZenMode
-  when: "!isAuxiliaryWindowFocusedContext"
+  when: '!isAuxiliaryWindowFocusedContext'
 ctrl+numpad_add:
   - -workbench.action.zoomIn
-  - command: -workbench.action.browser.zoomIn
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+shift+=:
   - -workbench.action.zoomIn
-  - command: -workbench.action.browser.zoomIn
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+=:
   - -workbench.action.zoomIn
-  - command: -workbench.action.browser.zoomIn
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+numpad_subtract:
   - -workbench.action.zoomOut
-  - command: -workbench.action.browser.zoomOut
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+-:
   - -workbench.action.zoomOut
-  - command: -workbench.action.browser.zoomOut
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+numpad0:
   - -workbench.action.zoomReset
-  - command: -workbench.action.browser.resetZoom
-    when: browserFocused && browserHasUrl && !browserHasError && activeEditor == 'workbench.editor.browser'
 ctrl+shift+m:
   - command: -workbench.actions.view.problems
     when: workbench.panel.markers.view.active
-  - command: -agentsVoice.toggleMute
-    when: agentsVoiceConnected && agentsVoiceEntitled && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled || agentsVoiceConnected && agentsVoiceEntitled && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow || agentsVoiceConnected && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceConnected && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceConnected && agentsVoiceEntitled && agentsVoiceInitiatedHere && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && config.agents.voice.useBYOKVoiceModel =~ /\S/ || agentsVoiceConnected && agentsVoiceEntitled && chatInputHasFocus && chatIsEnabled && config.agents.voice.enabled && !isSessionsWindow && config.agents.voice.useBYOKVoiceModel =~ /\S/
 ctrl+shift+y:
   - command: -workbench.debug.action.toggleRepl
     when: workbench.panel.repl.view.active
-  - command: -chatEditor.action.accept
-    when: chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified
 ctrl+k c:
   command: -workbench.files.action.compareWithClipboard
-  when: "!isSessionsWindow"
+  when: '!isSessionsWindow'
 ctrl+k d: -workbench.files.action.compareWithSaved
 ctrl+k e:
   command: -workbench.files.action.focusOpenEditorsView
@@ -2006,90 +591,9 @@ ctrl+shift+x:
 ctrl+shift+g:
   - command: -workbench.view.scm
     when: workbench.scm.active
-  - command: -workbench.action.terminal.openDetectedLink
-    when: accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal'
 ctrl+shift+f:
   - command: -workbench.view.search
     when: workbench.view.search.active && neverMatch =~ /doesNotMatch/
-  - command: -workbench.action.terminal.searchWorkspace
-    when: terminalFocus && terminalProcessSupported && terminalTextSelected
-shift+i:
-  command: -agentSession.markRead
-  when: agentSessionsViewerFocused && listFocus && !inputFocus && !isSessionsWindow && !treestickyScrollFocused
-shift+u:
-  command: -agentSession.markUnread
-  when: agentSessionsViewerFocused && listFocus && !inputFocus && !isSessionsWindow && !treestickyScrollFocused
-shift+delete:
-  - command: -agentSession.unarchive
-    when: agentSessionChildCanArchive && agentSessionIsArchived && agentSessionsViewerFocused || agentSessionIsArchived && agentSessionsViewerFocused && !agentSessionIsChild
-  - command: -deleteFile
-    when: filesExplorerFocus && foldersViewVisible && !inputFocus
-  - command: -vscode-neovim.send
-    when: neovim.init && neovim.recording || editorTextFocus && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <S-Del>
-ctrl+shift+t:
-  - command: -workbench.action.chat.focusTodosView
-    when: inChatInput && chatAgentKind == 'agent' || inChatTodoList && chatAgentKind == 'agent'
-  - command: -mergeEditor.toggleBetweenInputs
-    when: isMergeEditor
-alt+home alt+home:
-  command: -repl.input.focus
-  when: mostRecentReplEditor
-ctrl+alt+y:
-  command: -chatEditor.action.acceptAllEdits
-  when: chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified
-ctrl+shift+alt+g:
-  command: -editor.action.announceCursorPosition
-  when: accessibilityModeEnabled && editorTextFocus
-ctrl+e:
-  - command: -editor.action.toggleScreenReaderAccessibilityMode
-    when: accessibilityHelpIsShown
-  - command: -workbench.action.quickOpenNavigateNextInFilePicker
-    when: inFilesPicker && inQuickOpen
-  - command: -markdown.editor.cursorLogicalLineEnd
-    when: "false"
-  - command: -vscode-neovim.ctrl-e
-    when: editorTextFocus && neovim.ctrlKeysNormal.e && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.e && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-e>
-shift+alt+f4: -editor.action.toggleScreenReaderAccessibilityMode
-ctrl+p:
-  - command: -workbench.action.quickOpenNavigateNextInFilePicker
-    when: inFilesPicker && inQuickOpen
-  - command: -markdown.editor.cursorUp
-    when: "false"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.p && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-p>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.p && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-p>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-p>
-  - command: -list.focusUp
-    when: inReferenceSearchEditor && neovim.mode == 'normal'
-  - command: -list.focusUp
-    when: listFocus && !inputFocus
-  - command: -showPrevParameterHint
-    when: editorTextFocus && parameterHintsMultipleSignatures && parameterHintsVisible
-  - command: -selectPrevSuggestion
-    when: suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus
-  - command: -workbench.action.quickOpenSelectPrevious
-    when: inQuickOpen && neovim.mode != 'cmdline'
-  - command: -selectPrevCodeAction
-    when: codeActionMenuVisible
-  - command: -focusPreviousRenameSuggestion
-    when: renameInputVisible
-ctrl+shift+e:
-  - command: -workbench.action.quickOpenNavigatePreviousInFilePicker
-    when: inFilesPicker && inQuickOpen
-  - command: -markdown.editor.cursorLogicalLineEndSelect
-    when: "false"
-ctrl+shift+p:
-  command: -workbench.action.quickOpenNavigatePreviousInFilePicker
-  when: inFilesPicker && inQuickOpen
 ctrl+k ctrl+alt+s:
   command: -git.stageSelectedRanges
   when: editorTextFocus && !operationInProgress && resourceScheme == 'file'
@@ -2102,509 +606,7 @@ ctrl+k ctrl+n:
 ctrl+k v:
   command: -markdown.showPreviewToSide
   when: editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/
-ctrl+b:
-  - command: -markdown.editor.cursorLeft
-    when: "false"
-  - command: -vscode-neovim.ctrl-b
-    when: editorTextFocus && neovim.ctrlKeysNormal.b && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.b && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-b>
-  - command: -editor.action.pageUpHover
-    when: editorHoverFocused
-meta+left:
-  command: -markdown.editor.cursorVisualLineStart
-  when: "false"
-meta+right:
-  command: -markdown.editor.cursorVisualLineEnd
-  when: "false"
-shift+meta+left:
-  command: -markdown.editor.cursorVisualLineStartSelect
-  when: "false"
-shift+meta+right:
-  command: -markdown.editor.cursorVisualLineEndSelect
-  when: "false"
-meta+up:
-  command: -markdown.editor.cursorDocumentStart
-  when: "false"
-meta+down:
-  command: -markdown.editor.cursorDocumentEnd
-  when: "false"
-shift+meta+up:
-  command: -markdown.editor.cursorDocumentStartSelect
-  when: "false"
-shift+meta+down:
-  command: -markdown.editor.cursorDocumentEndSelect
-  when: "false"
-meta+a:
-  command: -markdown.editor.selectAll
-  when: "false"
-alt+backspace:
-  command: -markdown.editor.deleteWordLeft
-  when: "false"
-meta+backspace:
-  command: -markdown.editor.deleteLineLeft
-  when: "false"
-meta+delete:
-  command: -markdown.editor.deleteLineRight
-  when: "false"
-ctrl+k:
-  - command: -markdown.editor.deleteLineRight
-    when: "false"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.k && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-k>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.k && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-k>
-shift+meta+k:
-  command: -markdown.editor.deleteLines
-  when: "false"
-ctrl+j:
-  - command: -markdown.editor.joinLines
-    when: "false"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.j && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-j>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.j && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-j>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-j>
-meta+e:
-  command: -markdown.editor.toggleLocked
-  when: "false"
-meta+z:
-  command: -markdown.editor.undo
-  when: "false"
-shift+meta+z:
-  command: -markdown.editor.redo
-  when: "false"
 ctrl+alt+e: -earshinov.toggleExcludeGitIgnore.toggleExcludeGitIgnore
-ctrl+s:
-  - command: -issue.createIssueFromFile
-    when: "!isSessionsWindow && !issues.creatingFromFile && resourceScheme == 'newIssue' && config.files.autoSave != 'off'"
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysNormal.s && neovim.init && neovim.mode != 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-s>
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.ctrlKeysInsert.s && neovim.init && neovim.mode == 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'
-    args: <C-s>
-shift+alt+r:
-  command: -pr.revealFileInOS
-  when: listFocus && !isSessionsWindow && focusedView =~ /(pr|prStatus):github/
-ctrl+r 0:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>0
-ctrl+r 1:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>1
-ctrl+r 2:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>2
-ctrl+r 3:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>3
-ctrl+r 4:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>4
-ctrl+r 5:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>5
-ctrl+r 6:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>6
-ctrl+r 7:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>7
-ctrl+r 8:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>8
-ctrl+r 9:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>9
-ctrl+r shift+0:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>)
-ctrl+r shift+1:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>!
-ctrl+r shift+2:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>@
-ctrl+r shift+3:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>#
-ctrl+r shift+4:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>$
-ctrl+r shift+5:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>%
-ctrl+r shift+6:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>^
-ctrl+r shift+7:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>&
-ctrl+r shift+8:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>*
-ctrl+r shift+9:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>(
-ctrl+r shift+':
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>"
-ctrl+r shift+-:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>_
-ctrl+r shift+=:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>+
-ctrl+r shift+;:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: "<C-r>:"
-ctrl+r [IntlBackslash]:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><
-ctrl+r shift+,:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><
-ctrl+r shift+[IntlBackslash]:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>>
-ctrl+r shift+.:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>>
-ctrl+r shift+/:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>?
-ctrl+r shift+`:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>~
-ctrl+r shift+[:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>{
-ctrl+r shift+]:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>}
-ctrl+r ctrl+a:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-a>
-ctrl+r ctrl+b:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-b>
-ctrl+r ctrl+c:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-c>
-ctrl+r ctrl+d:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-d>
-ctrl+r ctrl+e:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-e>
-ctrl+r ctrl+f:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-f>
-ctrl+r ctrl+g:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-g>
-ctrl+r ctrl+h:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-h>
-ctrl+r ctrl+i:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-i>
-ctrl+r ctrl+j:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-j>
-ctrl+r ctrl+k:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-k>
-ctrl+r ctrl+l:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-l>
-ctrl+r ctrl+m:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-m>
-ctrl+r ctrl+n:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-n>
-ctrl+r ctrl+o:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-o>
-ctrl+r ctrl+p:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-p>
-ctrl+r ctrl+q:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-q>
-ctrl+r ctrl+r:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-r>
-ctrl+r ctrl+s:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-s>
-ctrl+r ctrl+t:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-t>
-ctrl+r ctrl+u:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-u>
-ctrl+r ctrl+v:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-v>
-ctrl+r ctrl+w:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-w>
-ctrl+r ctrl+x:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-x>
-ctrl+r ctrl+y:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-y>
-ctrl+r ctrl+z:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r><C-z>
-ctrl+r ctrl+]:
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-r><C-]>
-  - command: -vscode-neovim.send-cmdline
-    when: neovim.init && neovim.mode == 'cmdline'
-    args: <C-r><C-]>
-ctrl+r /:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>/
-ctrl+r -:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>-
-ctrl+r .:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>.
-ctrl+r =:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-r>=
-ctrl+\ e:
-  command: -vscode-neovim.send-cmdline
-  when: neovim.init && neovim.mode == 'cmdline'
-  args: <C-\>e
-j:
-  - command: -list.focusDown
-    when: listFocus && !inputFocus
-  - command: -editor.action.scrollDownHover
-    when: editorHoverFocused
-k:
-  - command: -list.focusUp
-    when: listFocus && !inputFocus
-  - command: -editor.action.scrollUpHover
-    when: editorHoverFocused
-h:
-  - command: -list.collapse
-    when: listFocus && !inputFocus
-  - command: -editor.action.scrollLeftHover
-    when: editorHoverFocused
-l:
-  - command: -list.select
-    when: listFocus && !inputFocus
-  - command: -editor.action.scrollRightHover
-    when: editorHoverFocused
-g g:
-  - command: -list.focusFirst
-    when: listFocus && !inputFocus
-  - command: -editor.action.goToTopHover
-    when: editorHoverFocused
-shift+g:
-  - command: -list.focusLast
-    when: listFocus && !inputFocus
-  - command: -editor.action.goToBottomHover
-    when: editorHoverFocused
-  - command: -vscode-neovim.send
-    when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-    args: G
-o:
-  command: -list.toggleExpand
-  when: listFocus && !inputFocus
-/:
-  command: -list.find
-  when: listFocus && listSupportsFind && !inputFocus
-d:
-  command: -deleteFile
-  when: explorerViewletVisible && filesExplorerFocus && !explorerResourceReadonly && !inputFocus
-x:
-  command: -filesExplorer.cut
-  when: explorerViewletVisible && filesExplorerFocus && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus
-p:
-  command: -filesExplorer.paste
-  when: explorerViewletVisible && filesExplorerFocus && !explorerResourceReadonly && !inputFocus
 v:
   command: -explorer.openToSide
   when: explorerViewletFocus && explorerViewletVisible && !inputFocus
-a:
-  command: -explorer.newFile
-  when: filesExplorerFocus && !inputFocus
-shift+a:
-  command: -explorer.newFolder
-  when: filesExplorerFocus && !inputFocus
-shift+r:
-  command: -workbench.files.action.refreshFilesExplorer
-  when: filesExplorerFocus && !explorerFindProviderActive && !inputFocus
-z o:
-  command: -list.expand
-  when: listFocus && !editorTextFocus && !inputFocus
-z shift+o:
-  command: -list.expand
-  when: listFocus && !editorTextFocus && !inputFocus
-z c:
-  command: -list.collapse
-  when: listFocus && !editorTextFocus && !inputFocus
-z shift+c:
-  command: -list.collapseAllToFocus
-  when: listFocus && !editorTextFocus && !inputFocus
-z a:
-  command: -list.toggleExpand
-  when: listFocus && !editorTextFocus && !inputFocus
-z shift+a:
-  command: -list.toggleExpand
-  when: listFocus && !editorTextFocus && !inputFocus
-z m:
-  command: -list.collapseAll
-  when: listFocus && !editorTextFocus && !inputFocus
-z shift+m:
-  command: -list.collapseAll
-  when: listFocus && !editorTextFocus && !inputFocus
-ctrl+w q:
-  command: -workbench.action.closeActiveEditor
-  when: "!editorTextFocus && !filesExplorerFocus && !searchViewletFocus && !terminalFocus && neovim.mode != 'cmdline'"
-shift+k:
-  command: -editor.action.showHover
-  when: editorHoverVisible && editorTextFocus && neovim.init && neovim.mode == 'normal'
-ctrl+w ctrl+w:
-  command: -workbench.action.focusNextGroup
-  when: "!editorTextFocus && !filesExplorerFocus && !inSearchEditor && !replaceInputBoxFocus && !searchViewletFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w up:
-  command: -workbench.action.navigateUp
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w k:
-  command: -workbench.action.navigateUp
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w down:
-  command: -workbench.action.navigateDown
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w j:
-  command: -workbench.action.navigateDown
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w left:
-  command: -workbench.action.navigateLeft
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w h:
-  command: -workbench.action.navigateLeft
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w right:
-  command: -workbench.action.navigateRight
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w l:
-  command: -workbench.action.navigateRight
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w =:
-  command: -workbench.action.evenEditorWidths
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w shift+-:
-  command: -workbench.action.toggleEditorWidths
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w shift+[IntlBackslash]:
-  command: -workbench.action.increaseViewWidth
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w shift+.:
-  command: -workbench.action.increaseViewWidth
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w [IntlBackslash]:
-  command: -workbench.action.decreaseViewWidth
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w shift+,:
-  command: -workbench.action.decreaseViewWidth
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w shift+=:
-  command: -workbench.action.increaseViewHeight
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w -:
-  command: -workbench.action.decreaseViewHeight
-  when: "!editorTextFocus && !isAuxiliaryWindowFocusedContext && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w s:
-  command: -workbench.action.splitEditorDown
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-ctrl+w v:
-  command: -workbench.action.splitEditorRight
-  when: "!editorTextFocus && !terminalFocus && neovim.mode != 'cmdline'"
-shift+v:
-  command: -vscode-neovim.send
-  when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-  args: V
-shift+y:
-  command: -vscode-neovim.send
-  when: editorTextFocus && neovim.init && focusedView == 'workbench.panel.output' && neovim.mode != 'insert'
-  args: Y

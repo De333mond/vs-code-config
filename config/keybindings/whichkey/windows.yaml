@@ -1,0 +1,34 @@
+- key: w
+  name: Windows
+  bindings:
+    - key: v
+      name: Vertical split
+      command: workbench.action.splitEditorRight
+
+    - key: s
+      name: Horizontal split
+      command: workbench.action.splitEditorDown
+
+    - key: c
+      name: Close group
+      command: workbench.action.closeEditorsInGroup
+
+    - key: z
+      name: Maximize group
+      command: workbench.action.toggleMaximizeEditorGroup
+
+    - key: h
+      name: Move editor left
+      command: workbench.action.moveEditorToLeftGroup
+
+    - key: j
+      name: Move editor down
+      command: workbench.action.moveEditorToBelowGroup
+
+    - key: k
+      name: Move editor up
+      command: workbench.action.moveEditorToAboveGroup
+
+    - key: l
+      name: Move editor right
+      command: workbench.action.moveEditorToRightGroup

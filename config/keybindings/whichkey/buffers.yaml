@@ -1,0 +1,30 @@
+- key: b
+  name: Buffers
+  bindings:
+    - key: b
+      name: Select buffer
+      command: workbench.action.showAllEditors
+
+    - key: c
+      name: Close buffer
+      command: workbench.action.closeActiveEditor
+
+    - key: C
+      name: Close all buffers
+      command: workbench.action.closeAllEditors
+
+    - key: o
+      name: Close other buffers
+      command: workbench.action.closeOtherEditors
+
+    - key: p
+      name: Previous buffer
+      command: workbench.action.previousEditor
+
+    - key: n
+      name: Next buffer
+      command: workbench.action.nextEditor
+
+    - key: r
+      name: Reopen closed buffer
+      command: workbench.action.reopenClosedEditor

@@ -1,0 +1,44 @@
+- key: f
+  name: Find
+  bindings:
+    - key: f
+      name: Find files
+      command: workbench.action.quickOpen
+
+    - key: b
+      name: Find buffers
+      command: workbench.action.showAllEditors
+
+    - key: w
+      name: Find words
+      command: workbench.action.findInFiles
+
+    - key: c
+      name: Find word under cursor
+      command: workbench.action.findInFiles
+      args:
+        query: "${selectedText}"
+
+    - key: k
+      name: Find commands
+      command: workbench.action.showCommands
+
+    - key: t
+      name: Find themes
+      command: workbench.action.selectTheme
+
+    - key: n
+      name: Find notifications
+      command: notifications.showList
+
+    - key: o
+      name: Find recent files
+      command: workbench.action.quickOpenPreviousRecentlyUsedEditor
+
+    - key: "'"
+      name: Find marks
+      command: workbench.action.showAllSymbols
+
+    - key: "/"
+      name: Find in current file
+      command: actions.find

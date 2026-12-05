@@ -1,0 +1,34 @@
+# Focus navigation
+ctrl+h:
+  command: workbench.action.navigateLeft
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+j:
+  command: workbench.action.navigateDown
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+k:
+  command: workbench.action.navigateUp
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+l:
+  command: workbench.action.navigateRight
+  when: "!inQuickInput && !whichKeyVisible"
+  
+
+# Resize views
+ctrl+shift+h:
+  command: workbench.action.decreaseViewWidth
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+shift+l:
+  command: workbench.action.increaseViewWidth
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+shift+j:
+  command: workbench.action.decreaseViewHeight
+  when: "!inQuickInput && !whichKeyVisible"
+
+ctrl+shift+k:
+  command: workbench.action.increaseViewHeight
+  when: "!inQuickInput && !whichKeyVisible"

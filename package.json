@@ -1,7 +1,7 @@
 {
     "scripts": {
-        "build": "node scripts/build-keybindings.cjs",
-        "watch": "node --watch-path=config/keybindings scripts/build-keybindings.cjs"
+        "build": "node scripts/build.cjs",
+        "watch": "node --watch-path=config/keybindings scripts/build.cjs"
     },
     "devDependencies": {
         "jsonc-parser": "^3.3.1",

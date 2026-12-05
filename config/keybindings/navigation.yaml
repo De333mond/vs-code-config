@@ -1,0 +1,41 @@
+# # Find files
+# pace f f:
+#   command: workbench.action.quickOpen
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Find buffers
+# space f b:
+#   command: workbench.action.showAllEditors
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Live grep
+# space f w:
+#   command: workbench.action.findInFiles
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Find word under cursor
+# space f c:
+#   command: workbench.action.findInFiles
+#   when: editorTextFocus && neovim.mode == 'normal'
+#   args:
+#     query: "${selectedText}"
+
+# # Find commands
+# space f shift+c:
+#   command: workbench.action.showCommands
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Find keybindings
+# space f k:
+#   command: workbench.action.openGlobalKeybindings
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Find color schemes
+# space f t:
+#   command: workbench.action.selectTheme
+#   when: editorTextFocus && neovim.mode == 'normal'
+
+# # Notifications
+# space f n:
+#   command: notifications.showList
+#   when: editorTextFocus && neovim.mode == 'normal'

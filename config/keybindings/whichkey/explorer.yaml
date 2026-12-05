@@ -1,0 +1,3 @@
+- key: o
+  name: Toggle Explorer focus
+  command: workbench.files.action.showActiveFileInExplorer

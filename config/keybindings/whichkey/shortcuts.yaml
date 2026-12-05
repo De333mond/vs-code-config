@@ -1,0 +1,7 @@
+- key: c
+  name: Close buffer
+  command: workbench.action.closeActiveEditor
+
+- key: s
+  name: Save buffer
+  command: workbench.action.files.save

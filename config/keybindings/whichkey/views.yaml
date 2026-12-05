@@ -1,0 +1,46 @@
+- key: v
+  name: Views
+  bindings:
+    - key: v
+      name: Select view
+      command: workbench.action.quickOpenView
+
+    - key: e
+      name: Explorer
+      command: workbench.view.explorer
+
+    - key: o
+      name: Outline
+      command: outline.focus
+
+    - key: g
+      name: Source control
+      command: workbench.view.scm
+
+    - key: s
+      name: Search
+      command: workbench.view.search
+
+    - key: x
+      name: Extensions
+      command: workbench.view.extensions
+
+    - key: r
+      name: Run and Debug
+      command: workbench.view.debug
+
+    - key: p
+      name: Problems
+      command: workbench.actions.view.problems
+
+    - key: l
+      name: Output
+      command: workbench.action.output.toggleOutput
+
+    - key: t
+      name: Testing
+      command: workbench.view.testing
+
+    - key: c
+      name: Debug console
+      command: workbench.debug.action.toggleRepl

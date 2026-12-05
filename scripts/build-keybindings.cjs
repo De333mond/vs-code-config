@@ -6,7 +6,9 @@ const root = path.resolve(__dirname, "..");
 const directory = path.join(root, "config", "keybindings");
 
 const disabledFile = "disabled.yaml";
-const files = fs.readdirSync(directory)
+const files = fs.readdirSync(directory, { withFileTypes: true })
+    .filter(entry => !entry.isDirectory())
+    .map(entry => entry.name)
     .filter(file => file !== disabledFile && /\.ya?ml$/.test(file))
     .sort();
 

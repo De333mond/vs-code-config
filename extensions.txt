@@ -13,3 +13,4 @@ openai.codex-audio
 pkief.material-icon-theme
 sumneko.lua
 usernamehw.errorlens
+vspacecode.whichkey

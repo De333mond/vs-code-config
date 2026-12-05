@@ -157,5 +157,358 @@
     },
     
     "outline.collapseItems": "alwaysCollapse",
-    "terminal.integrated.initialHint": false
+    "terminal.integrated.initialHint": false,
+    "terminal.integrated.gpuAcceleration": "on",
+    "terminal.integrated.tabs.enabled": true,
+    "terminal.integrated.tabs.hideCondition": "singleTerminal",
+    
+    "telemetry.telemetryLevel": "off",
+    "workbench.enableExperiments": false,
+    "extensions.ignoreRecommendations": true,
+    "extensions.autoCheckUpdates": false,
+    "extensions.autoUpdate": "off",
+    "git.autofetch": false,
+    "whichkey.bindings": [
+        {
+            "key": "b",
+            "name": "Buffers",
+            "type": "bindings",
+            "bindings": [
+                {
+                    "key": "b",
+                    "name": "Select buffer",
+                    "type": "command",
+                    "command": "workbench.action.showAllEditors"
+                },
+                {
+                    "key": "c",
+                    "name": "Close buffer",
+                    "type": "command",
+                    "command": "workbench.action.closeActiveEditor"
+                },
+                {
+                    "key": "C",
+                    "name": "Close all buffers",
+                    "type": "command",
+                    "command": "workbench.action.closeAllEditors"
+                },
+                {
+                    "key": "o",
+                    "name": "Close other buffers",
+                    "type": "command",
+                    "command": "workbench.action.closeOtherEditors"
+                },
+                {
+                    "key": "p",
+                    "name": "Previous buffer",
+                    "type": "command",
+                    "command": "workbench.action.previousEditor"
+                },
+                {
+                    "key": "n",
+                    "name": "Next buffer",
+                    "type": "command",
+                    "command": "workbench.action.nextEditor"
+                },
+                {
+                    "key": "r",
+                    "name": "Reopen closed buffer",
+                    "type": "command",
+                    "command": "workbench.action.reopenClosedEditor"
+                }
+            ]
+        },
+        {
+            "key": "o",
+            "name": "Toggle Explorer focus",
+            "type": "command",
+            "command": "workbench.files.action.showActiveFileInExplorer"
+        },
+        {
+            "key": "f",
+            "name": "Find",
+            "type": "bindings",
+            "bindings": [
+                {
+                    "key": "f",
+                    "name": "Find files",
+                    "type": "command",
+                    "command": "workbench.action.quickOpen"
+                },
+                {
+                    "key": "b",
+                    "name": "Find buffers",
+                    "type": "command",
+                    "command": "workbench.action.showAllEditors"
+                },
+                {
+                    "key": "w",
+                    "name": "Find words",
+                    "type": "command",
+                    "command": "workbench.action.findInFiles"
+                },
+                {
+                    "key": "c",
+                    "name": "Find word under cursor",
+                    "type": "command",
+                    "command": "workbench.action.findInFiles",
+                    "args": {
+                        "query": "${selectedText}"
+                    }
+                },
+                {
+                    "key": "k",
+                    "name": "Find commands",
+                    "type": "command",
+                    "command": "workbench.action.showCommands"
+                },
+                {
+                    "key": "t",
+                    "name": "Find themes",
+                    "type": "command",
+                    "command": "workbench.action.selectTheme"
+                },
+                {
+                    "key": "n",
+                    "name": "Find notifications",
+                    "type": "command",
+                    "command": "notifications.showList"
+                },
+                {
+                    "key": "o",
+                    "name": "Find recent files",
+                    "type": "command",
+                    "command": "workbench.action.quickOpenPreviousRecentlyUsedEditor"
+                },
+                {
+                    "key": "'",
+                    "name": "Find marks",
+                    "type": "command",
+                    "command": "workbench.action.showAllSymbols"
+                },
+                {
+                    "key": "/",
+                    "name": "Find in current file",
+                    "type": "command",
+                    "command": "actions.find"
+                }
+            ]
+        },
+        {
+            "key": "l",
+            "name": "LSP",
+            "type": "bindings",
+            "bindings": [
+                {
+                    "key": "a",
+                    "name": "Code actions",
+                    "type": "command",
+                    "command": "editor.action.quickFix"
+                },
+                {
+                    "key": "r",
+                    "name": "Rename symbol",
+                    "type": "command",
+                    "command": "editor.action.rename"
+                },
+                {
+                    "key": "f",
+                    "name": "Format document",
+                    "type": "command",
+                    "command": "editor.action.formatDocument"
+                },
+                {
+                    "key": "R",
+                    "name": "References",
+                    "type": "command",
+                    "command": "editor.action.referenceSearch.trigger"
+                },
+                {
+                    "key": "s",
+                    "name": "Document symbols",
+                    "type": "command",
+                    "command": "workbench.action.gotoSymbol"
+                },
+                {
+                    "key": "G",
+                    "name": "Workspace symbols",
+                    "type": "command",
+                    "command": "workbench.action.showAllSymbols"
+                },
+                {
+                    "key": "d",
+                    "name": "Diagnostics",
+                    "type": "command",
+                    "command": "workbench.actions.view.problems"
+                },
+                {
+                    "key": "h",
+                    "name": "Signature help",
+                    "type": "command",
+                    "command": "editor.action.triggerParameterHints"
+                },
+                {
+                    "key": "i",
+                    "name": "Organize imports",
+                    "type": "command",
+                    "command": "editor.action.organizeImports"
+                },
+                {
+                    "key": "e",
+                    "name": "Refactor",
+                    "type": "command",
+                    "command": "editor.action.refactor"
+                }
+            ]
+        },
+        {
+            "key": "c",
+            "name": "Close buffer",
+            "type": "command",
+            "command": "workbench.action.closeActiveEditor"
+        },
+        {
+            "key": "s",
+            "name": "Save buffer",
+            "type": "command",
+            "command": "workbench.action.files.save"
+        },
+        {
+            "key": "v",
+            "name": "Views",
+            "type": "bindings",
+            "bindings": [
+                {
+                    "key": "v",
+                    "name": "Select view",
+                    "type": "command",
+                    "command": "workbench.action.quickOpenView"
+                },
+                {
+                    "key": "e",
+                    "name": "Explorer",
+                    "type": "command",
+                    "command": "workbench.view.explorer"
+                },
+                {
+                    "key": "o",
+                    "name": "Outline",
+                    "type": "command",
+                    "command": "outline.focus"
+                },
+                {
+                    "key": "g",
+                    "name": "Source control",
+                    "type": "command",
+                    "command": "workbench.view.scm"
+                },
+                {
+                    "key": "s",
+                    "name": "Search",
+                    "type": "command",
+                    "command": "workbench.view.search"
+                },
+                {
+                    "key": "x",
+                    "name": "Extensions",
+                    "type": "command",
+                    "command": "workbench.view.extensions"
+                },
+                {
+                    "key": "r",
+                    "name": "Run and Debug",
+                    "type": "command",
+                    "command": "workbench.view.debug"
+                },
+                {
+                    "key": "p",
+                    "name": "Problems",
+                    "type": "command",
+                    "command": "workbench.actions.view.problems"
+                },
+                {
+                    "key": "l",
+                    "name": "Output",
+                    "type": "command",
+                    "command": "workbench.action.output.toggleOutput"
+                },
+                {
+                    "key": "t",
+                    "name": "Testing",
+                    "type": "command",
+                    "command": "workbench.view.testing"
+                },
+                {
+                    "key": "c",
+                    "name": "Debug console",
+                    "type": "command",
+                    "command": "workbench.debug.action.toggleRepl"
+                }
+            ]
+        },
+        {
+            "key": "w",
+            "name": "Windows",
+            "type": "bindings",
+            "bindings": [
+                {
+                    "key": "v",
+                    "name": "Vertical split",
+                    "type": "command",
+                    "command": "workbench.action.splitEditorRight"
+                },
+                {
+                    "key": "s",
+                    "name": "Horizontal split",
+                    "type": "command",
+                    "command": "workbench.action.splitEditorDown"
+                },
+                {
+                    "key": "c",
+                    "name": "Close group",
+                    "type": "command",
+                    "command": "workbench.action.closeEditorsInGroup"
+                },
+                {
+                    "key": "z",
+                    "name": "Maximize group",
+                    "type": "command",
+                    "command": "workbench.action.toggleMaximizeEditorGroup"
+                },
+                {
+                    "key": "h",
+                    "name": "Move editor left",
+                    "type": "command",
+                    "command": "workbench.action.moveEditorToLeftGroup"
+                },
+                {
+                    "key": "j",
+                    "name": "Move editor down",
+                    "type": "command",
+                    "command": "workbench.action.moveEditorToBelowGroup"
+                },
+                {
+                    "key": "k",
+                    "name": "Move editor up",
+                    "type": "command",
+                    "command": "workbench.action.moveEditorToAboveGroup"
+                },
+                {
+                    "key": "l",
+                    "name": "Move editor right",
+                    "type": "command",
+                    "command": "workbench.action.moveEditorToRightGroup"
+                }
+            ]
+        }
+    ],
+    "whichkey.delay":  0,
+    "workbench.list.defaultFindMode": "filter",
+    
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.quickOpenTerm",
+        "workbench.action.terminal.rename"
+    ],
+    "search.searchOnType": true,
+    "search.collapseResults": "alwaysExpand"
 }

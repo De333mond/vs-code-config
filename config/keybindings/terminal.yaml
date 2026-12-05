@@ -1,0 +1,28 @@
+"ctrl+'": workbench.action.terminal.toggleTerminal
+
+alt+t:
+  command: workbench.action.terminal.new
+
+alt+h:
+  command: workbench.action.terminal.focusPrevious
+  when: terminalFocus
+
+alt+l:
+  command: workbench.action.terminal.focusNext
+  when: terminalFocus
+
+alt+v:
+  command: workbench.action.terminal.split
+  when: terminalFocus
+
+alt+x:
+  command: workbench.action.terminal.kill
+  when: terminalFocus
+
+alt+r:
+  command: workbench.action.terminal.rename
+  when: terminalFocus
+
+alt+f:
+  command: workbench.action.quickOpenTerm
+  when: terminalFocus
