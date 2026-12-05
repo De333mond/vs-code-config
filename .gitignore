@@ -9,3 +9,6 @@
 .env.*
 !.env.example
 /nvim/.local
+
+.serena
+node_modules

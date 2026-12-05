@@ -8,6 +8,8 @@ ms-python.debugpy
 ms-python.python
 ms-python.vscode-pylance
 ms-python.vscode-python-envs
+openai.chatgpt
+openai.codex-audio
 pkief.material-icon-theme
 sumneko.lua
 usernamehw.errorlens
