@@ -5,11 +5,13 @@ charliermarsh.ruff
 earshinov.vscode-toggle-exclude-gitignore
 github.vscode-pull-request-github
 migliorelli.astronvimtheme
+ms-azuretools.vscode-containers
 ms-pyright.pyright
 ms-python.debugpy
 ms-python.mypy-type-checker
 ms-python.python
 ms-python.vscode-python-envs
+nefrob.vscode-just-syntax
 openai.chatgpt
 pkief.material-icon-theme
 redhat.vscode-yaml

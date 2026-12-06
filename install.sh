@@ -60,6 +60,15 @@ install_extensions() {
     code "$@" "${extension_args[@]}"
 }
 
+link_theme() {
+    local extensions_dir=$1
+    local source="$root/themes/astrodark" target="$extensions_dir/de333mond.astrodark"
+
+    check_link "$source" "$target"
+    mkdir -p -- "$extensions_dir"
+    create_link "$source" "$target"
+}
+
 restore_layout() {
     python3 "$root/scripts/vscode-layout.py" restore "$1" "$root/config/ui-layout.json"
 }
@@ -80,6 +89,7 @@ if [[ $# == 1 && ( "$1" == --local || "$1" == --run-local ) ]]; then
     nvim_config="$XDG_CONFIG_HOME/nvim-vscode"
     link_config "$root/.data/User" create_link
     mkdir -p -- "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$root/.extensions"
+    link_theme "$root/.extensions"
     install_extensions "${code_args[@]}"
     restore_layout "$root/.data/User"
     exit 0
@@ -105,6 +115,12 @@ else
 fi
 root=$(cd -- "$root" && pwd -P)
 
+extensions_dir="$HOME/.vscode/extensions"
+if [[ -n "${VSCODE_PORTABLE:-}" ]]; then
+    extensions_dir="$VSCODE_PORTABLE/extensions"
+fi
+
+link_theme "${VSCODE_EXTENSIONS:-$extensions_dir}"
 link_config "$config_home/Code/User" install_link
 install_extensions
 restore_layout "$config_home/Code/User"

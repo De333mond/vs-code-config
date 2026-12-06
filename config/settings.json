@@ -8,18 +8,20 @@
         "asvetliakov.vscode-neovim": 1
     },
 
-    // Pyright
+    // BasedPyright
     "python.languageServer": "None",
-    "python.analysis.typeCheckingMode": "basic",
-    "python.analysis.diagnosticMode": "openFilesOnly",
-    "python.analysis.autoSearchPaths": true,
-    "python.analysis.useLibraryCodeForTypes": true,
-    "pyright.disableOrganizeImports": true,
+    "basedpyright.analysis.typeCheckingMode": "basic",
+    "basedpyright.analysis.diagnosticMode": "openFilesOnly",
+    "basedpyright.analysis.autoSearchPaths": true,
+    "basedpyright.analysis.useLibraryCodeForTypes": true,
+    "basedpyright.disableOrganizeImports": true,
+
     // Mypy 
     "mypy-type-checker.importStrategy": "fromEnvironment",
     "mypy-type-checker.reportingScope": "file",
 
     "[python]": {
+        "editor.bracketPairColorization.enabled": false,
         "editor.defaultFormatter": "charliermarsh.ruff",
         "editor.formatOnSave": false,
         "editor.codeActionsOnSave": {
@@ -135,30 +137,11 @@
     "editor.padding.top": 8,
     "editor.padding.bottom": 8,
     
-    "workbench.colorCustomizations": {
-        "errorLens.errorBackground": "#00000000",
-        "errorLens.warningBackground": "#00000000",
-        "errorLens.infoBackground": "#00000000",
-        "errorLens.hintBackground": "#00000000"
-    },
     "errorLens.messageMaxChars": 120,
     "errorLens.removeLinebreaks": true,
     "errorLens.replaceLinebreaksSymbol": " · ",
 
     "workbench.iconTheme": "material-icon-theme",
-    "workbench.colorTheme": "AstroDark",
-    
-    "editor.tokenColorCustomizations": {
-        "textMateRules": [
-            {
-                "scope": "string.quoted.docstring.multi.python",
-                "settings": {
-                    "foreground": "#87C05F",
-                    "fontStyle": ""
-                }
-            }
-        ]
-    },
     
     "outline.collapseItems": "alwaysCollapse",
     "terminal.integrated.initialHint": false,

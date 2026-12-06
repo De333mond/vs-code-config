@@ -14,6 +14,15 @@ curl -fsSL https://raw.githubusercontent.com/De333mond/vs-code-config/master/ins
 расширения — в `.extensions/`. После изменения `extensions.txt` снова
 выполните `just setup`.
 
+Оба режима подключают `AstroDark Local` символьной ссылкой из каталога
+расширений. Для разработки измените `themes/astrodark/themes/astrodark-color-theme.json`
+в открытом репозитории и перезагрузите окно VS Code командой
+`Developer: Reload Window`.
+
+Цвета интерфейса взяты из [AstroNvim Theme для VS Code](https://github.com/migliorelli/astro-theme-vscode).
+Подсветка перенесена из [AstroTheme для Neovim](https://github.com/AstroNvim/astrotheme).
+Тема распространяется по [GPL-3.0](themes/astrodark/LICENSE.txt).
+
 Установка требует `python3`. Закройте целевой экземпляр VS Code перед
 установкой, чтобы он сохранил состояние и не перезаписал восстановленную
 раскладку. Установщик восстанавливает раскладку из `config/ui-layout.json`

@@ -1,0 +1,20 @@
+{
+    "name": "astrodark",
+    "displayName": "AstroDark Local",
+    "version": "1.0.0",
+    "publisher": "de333mond",
+    "license": "GPL-3.0-only",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": ["Themes"],
+    "contributes": {
+        "themes": [
+            {
+                "label": "AstroDark Local",
+                "uiTheme": "vs-dark",
+                "path": "./themes/astrodark-color-theme.json"
+            }
+        ]
+    }
+}
