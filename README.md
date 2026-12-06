@@ -9,6 +9,11 @@ curl -fsSL https://raw.githubusercontent.com/De333mond/vs-code-config/master/ins
 
 Запуск после установки — `code`.
 
+Для изолированного запуска из репозитория выполните `just setup`, затем
+`just run`. Профиль VS Code и каталоги Neovim находятся в `.data/`,
+расширения — в `.extensions/`. После изменения `extensions.txt` снова
+выполните `just setup`.
+
 ## Общие
 
 | Клавиши | Действие |

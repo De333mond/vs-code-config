@@ -49,15 +49,40 @@ link_config() {
     "$link" "$root/nvim" "$nvim_config"
 }
 
-config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
-nvim_config="$config_home/nvim-vscode"
+install_extensions() {
+    local extension
+    local -a extensions extension_args=()
+    mapfile -t extensions < "$root/extensions.txt"
+    for extension in "${extensions[@]}"; do
+        [[ -n "$extension" ]] || continue
+        extension_args+=(--install-extension "$extension")
+    done
+    code "$@" "${extension_args[@]}"
+}
 
-if [[ "${1:-}" == "--link-local" && $# == 1 ]]; then
+if [[ $# == 1 && ( "$1" == --local || "$1" == --run-local ) ]]; then
     root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+    export XDG_CONFIG_HOME="$root/.data/xdg-config"
+    export XDG_DATA_HOME="$root/.data/xdg-data"
+    export XDG_STATE_HOME="$root/.data/xdg-state"
+    export XDG_CACHE_HOME="$root/.data/xdg-cache"
+    unset VSCODE_IPC_HOOK_CLI
+
+    code_args=(--user-data-dir "$root/.data" --extensions-dir "$root/.extensions")
+    if [[ "$1" == --run-local ]]; then
+        exec code "${code_args[@]}" --new-window
+    fi
+
+    nvim_config="$XDG_CONFIG_HOME/nvim-vscode"
     link_config "$root/.data/User" create_link
+    mkdir -p -- "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$root/.extensions"
+    install_extensions "${code_args[@]}"
     exit 0
 fi
 [[ $# == 0 ]] || fail "Использование: bash install.sh"
+
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+nvim_config="$config_home/nvim-vscode"
 
 for command in git code nvim; do
     command -v "$command" >/dev/null || fail "Команда $command отсутствует в PATH."
@@ -76,12 +101,6 @@ fi
 root=$(cd -- "$root" && pwd -P)
 
 link_config "$config_home/Code/User" install_link
-mapfile -t extensions < "$root/extensions.txt"
-extension_args=()
-for extension in "${extensions[@]}"; do
-    [[ -n "$extension" ]] || continue
-    extension_args+=(--install-extension "$extension")
-done
-code "${extension_args[@]}"
+install_extensions
 
 printf '\nКонфиг установлен в основной профиль VS Code. Запуск: code\n'

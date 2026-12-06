@@ -1446,7 +1446,7 @@
     {
         "key": "space",
         "command": "whichkey.show",
-        "when": "activeEditorGroupEmpty && !inputFocus && !terminalFocus && !sideBarFocus && !panelFocus && !inQuickInput && !whichKeyVisible"
+        "when": "activeEditorGroupEmpty && editorFocus && !inputFocus && !inQuickInput && !whichKeyVisible"
     },
     {
         "key": "ctrl+j",
@@ -1511,22 +1511,22 @@
     {
         "key": "ctrl+h",
         "command": "workbench.action.navigateLeft",
-        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+        "when": "!inQuickInput && !whichKeyVisible"
     },
     {
         "key": "ctrl+j",
         "command": "workbench.action.navigateDown",
-        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+        "when": "!inQuickInput && !whichKeyVisible"
     },
     {
         "key": "ctrl+k",
         "command": "workbench.action.navigateUp",
-        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+        "when": "!inQuickInput && !whichKeyVisible"
     },
     {
         "key": "ctrl+l",
         "command": "workbench.action.navigateRight",
-        "when": "!inQuickInput && !whichKeyVisible && !(sideBarFocus && activeViewlet == 'workbench.view.search')"
+        "when": "!inQuickInput && !whichKeyVisible"
     },
     {
         "key": "ctrl+shift+h",

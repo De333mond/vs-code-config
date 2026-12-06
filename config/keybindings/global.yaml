@@ -35,9 +35,7 @@ space:
   - command: whichkey.show
     when: >-
       activeEditorGroupEmpty
+      && editorFocus
       && !inputFocus
-      && !terminalFocus
-      && !sideBarFocus
-      && !panelFocus
       && !inQuickInput
       && !whichKeyVisible

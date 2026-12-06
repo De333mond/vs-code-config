@@ -1,11 +1,10 @@
 root := justfile_directory()
 
-run: link-config
-    code --user-data-dir "{{root}}/.data" \
-         --extensions-dir "{{root}}/.extensions"
+setup:
+    bash "{{root}}/install.sh" --local
 
-link-config:
-    bash "{{root}}/install.sh" --link-local
+run:
+    bash "{{root}}/install.sh" --run-local
 
 build-keybindings:
     npm run build
