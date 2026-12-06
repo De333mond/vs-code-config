@@ -60,6 +60,10 @@ install_extensions() {
     code "$@" "${extension_args[@]}"
 }
 
+restore_layout() {
+    python3 "$root/scripts/vscode-layout.py" restore "$1" "$root/config/ui-layout.json"
+}
+
 if [[ $# == 1 && ( "$1" == --local || "$1" == --run-local ) ]]; then
     root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
     export XDG_CONFIG_HOME="$root/.data/xdg-config"
@@ -77,6 +81,7 @@ if [[ $# == 1 && ( "$1" == --local || "$1" == --run-local ) ]]; then
     link_config "$root/.data/User" create_link
     mkdir -p -- "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$root/.extensions"
     install_extensions "${code_args[@]}"
+    restore_layout "$root/.data/User"
     exit 0
 fi
 [[ $# == 0 ]] || fail "Использование: bash install.sh"
@@ -84,7 +89,7 @@ fi
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 nvim_config="$config_home/nvim-vscode"
 
-for command in git code nvim; do
+for command in git code nvim python3; do
     command -v "$command" >/dev/null || fail "Команда $command отсутствует в PATH."
 done
 
@@ -102,5 +107,6 @@ root=$(cd -- "$root" && pwd -P)
 
 link_config "$config_home/Code/User" install_link
 install_extensions
+restore_layout "$config_home/Code/User"
 
 printf '\nКонфиг установлен в основной профиль VS Code. Запуск: code\n'

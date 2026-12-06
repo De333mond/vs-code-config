@@ -1,0 +1,15 @@
+ctrl+j:
+  command: runCommands
+  when: sideBarFocus && activeViewlet == 'workbench.view.search'
+  args:
+    commands:
+      - list.focusDown
+      - list.selectAndPreserveFocus
+
+ctrl+k:
+  command: runCommands
+  when: sideBarFocus && activeViewlet == 'workbench.view.search'
+  args:
+    commands:
+      - list.focusUp
+      - list.selectAndPreserveFocus

@@ -1,0 +1,19 @@
+h:
+  command: list.collapse
+  when: focusedView == outline && listFocus && !inputFocus
+
+j:
+  command: list.focusDown
+  when: focusedView == outline && listFocus && !inputFocus
+
+k:
+  command: list.focusUp
+  when: focusedView == outline && listFocus && !inputFocus
+
+l:
+  command: list.expand
+  when: focusedView == outline && listFocus && !inputFocus
+
+enter:
+  command: list.select
+  when: focusedView == outline && listFocus && !inputFocus

@@ -3,13 +3,34 @@ ctrl+h:
   command: workbench.action.navigateLeft
   when: "!inQuickInput && !whichKeyVisible"
 
+# Git contexts follow the window commands so they take precedence.
 ctrl+j:
-  command: workbench.action.navigateDown
-  when: "!inQuickInput && !whichKeyVisible"
+  - command: workbench.action.navigateDown
+    when: "!inQuickInput && !whichKeyVisible"
+  - command: runCommands
+    when: focusedView == 'workbench.scm' && listFocus && !inputFocus && !whichKeyVisible
+    args:
+      commands:
+        - list.focusDown
+        - list.selectAndPreserveFocus
+  - command: workbench.action.editor.nextChange
+    when: editorTextFocus && !inDiffEditor && !textCompareEditorActive && quickDiffDecorationCount > 0 && !whichKeyVisible
+  - command: workbench.action.compareEditor.nextChange
+    when: editorTextFocus && inDiffEditor && textCompareEditorActive && !whichKeyVisible
 
 ctrl+k:
-  command: workbench.action.navigateUp
-  when: "!inQuickInput && !whichKeyVisible"
+  - command: workbench.action.navigateUp
+    when: "!inQuickInput && !whichKeyVisible"
+  - command: runCommands
+    when: focusedView == 'workbench.scm' && listFocus && !inputFocus && !whichKeyVisible
+    args:
+      commands:
+        - list.focusUp
+        - list.selectAndPreserveFocus
+  - command: workbench.action.editor.previousChange
+    when: editorTextFocus && !inDiffEditor && !textCompareEditorActive && quickDiffDecorationCount > 0 && !whichKeyVisible
+  - command: workbench.action.compareEditor.previousChange
+    when: editorTextFocus && inDiffEditor && textCompareEditorActive && !whichKeyVisible
 
 ctrl+l:
   command: workbench.action.navigateRight

@@ -44,3 +44,7 @@
     - key: c
       name: Debug console
       command: workbench.debug.action.toggleRepl
+    
+    - key: a
+      name: Codex
+      command: chatgpt.openSidebar

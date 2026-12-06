@@ -6,11 +6,14 @@ const root = path.resolve(__dirname, "..");
 const directory = path.join(root, "config", "keybindings");
 
 const disabledFile = "disabled.yaml";
-const files = fs.readdirSync(directory, { withFileTypes: true })
-    .filter(entry => !entry.isDirectory())
-    .map(entry => entry.name)
-    .filter(file => file !== disabledFile && /\.ya?ml$/.test(file))
-    .sort();
+const files = ["", "views"].flatMap(folder =>
+    fs.readdirSync(path.join(directory, folder), { withFileTypes: true })
+        .filter(entry => !entry.isDirectory())
+        .map(entry => entry.name)
+        .filter(file => file !== disabledFile && /\.ya?ml$/.test(file))
+        .map(file => ({ file, relativePath: path.join(folder, file) }))
+).sort((a, b) => a.file.localeCompare(b.file))
+    .map(entry => entry.relativePath);
 
 if (fs.existsSync(path.join(directory, disabledFile))) {
     files.unshift(disabledFile);

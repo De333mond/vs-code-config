@@ -7,3 +7,10 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+
+      - id: export-vscode-layout
+        name: Export VS Code layout
+        entry: python3 scripts/vscode-layout.py export .data/User config/ui-layout.json
+        language: system
+        pass_filenames: false
+        always_run: true

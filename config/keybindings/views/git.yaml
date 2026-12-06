@@ -14,7 +14,15 @@ k:
     commands:
       - list.focusUp
       - list.selectAndPreserveFocus
+      
+ctrl+j:
+  command: workbench.action.compareEditor.nextChange
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
 
+ctrl+k:
+  command: workbench.action.compareEditor.previousChange
+  when: focusedView == 'workbench.scm' && listFocus && !inputFocus
+  
 h:
   command: list.collapse
   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
@@ -23,24 +31,14 @@ l:
   command: list.select
   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
 
-# Staging
-# s:
-#   command: git.stage
-#   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
-
-# u:
-#   command: git.unstage
-#   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
-
 s:
   command: runCommands
   when: focusedView == 'workbench.scm' && listFocus && !inputFocus
   args:
     commands:
       - list.selectAndPreserveFocus
-      - git.stage
-      - workbench.view.scm
       - list.focusDown
+      - git.stage
       - list.selectAndPreserveFocus
 
 u:

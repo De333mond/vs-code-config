@@ -1,0 +1,163 @@
+{
+  "views.customizations": {
+    "viewContainerBadgeEnablementStates": {},
+    "viewContainerLocations": {
+      "workbench.views.service.sidebar.abf9c6b5-c8bf-41cf-86de-00526ee59689": 2
+    },
+    "viewLocations": {
+      "outline": "workbench.views.service.sidebar.abf9c6b5-c8bf-41cf-86de-00526ee59689"
+    }
+  },
+  "workbench.activity.pinnedViewlets2": [
+    {
+      "id": "workbench.view.explorer",
+      "order": 0,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.search",
+      "order": 1,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.scm",
+      "order": 2,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.debug",
+      "order": 3,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.remote",
+      "order": 4,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extensions",
+      "order": 4,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.test",
+      "order": 6,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.references-view",
+      "order": 7,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.github-pull-requests",
+      "order": 8,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.github-pull-request",
+      "order": 9,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.python",
+      "order": 10,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.voiceTranscriptsContainer",
+      "order": 10,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.codexViewContainer",
+      "order": 11,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.sync",
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.editSessions",
+      "pinned": true,
+      "visible": false
+    }
+  ],
+  "workbench.auxiliarybar.pinnedPanels": [
+    {
+      "id": "workbench.panel.chat",
+      "order": 1,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.view.extension.codexSecondaryViewContainer",
+      "order": 101,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.views.service.sidebar.abf9c6b5-c8bf-41cf-86de-00526ee59689",
+      "pinned": true,
+      "visible": false
+    }
+  ],
+  "workbench.panel.pinnedPanels": [
+    {
+      "id": "workbench.panel.markers",
+      "order": 0,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.panel.output",
+      "order": 1,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.panel.repl",
+      "order": 2,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "terminal",
+      "order": 3,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "workbench.panel.testResults",
+      "order": 3,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "~remote.forwardedPortsContainer",
+      "order": 5,
+      "pinned": true,
+      "visible": false
+    },
+    {
+      "id": "refactorPreview",
+      "pinned": true,
+      "visible": false
+    }
+  ]
+}

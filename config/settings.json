@@ -7,7 +7,6 @@
     "extensions.experimental.affinity": {
         "asvetliakov.vscode-neovim": 1
     },
-    "explorer.autoReveal": true,
 
     // Python
     "python.analysis.diagnosticsSource": "Pylance + Pyrefly",
@@ -40,7 +39,12 @@
     "scm.diffDecorationsGutterWidth": 3,
     "scm.diffDecorationsGutterVisibility": "always",
     
-    "diffEditor.renderSideBySide": true,
+    "diffEditor.renderSideBySide": false,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "diffEditor.hideUnchangedRegions.contextLineCount": 3,
+    "diffEditor.hideUnchangedRegions.minimumLineCount": 5,
+    "diffEditor.hideUnchangedRegions.revealLineCount": 10,
     "diffEditor.ignoreTrimWhitespace": true,
     
     "workbench.reduceMotion": "off",
@@ -104,10 +108,9 @@
     
 
     // Minimal workbench
-    "window.menuBarVisibility": "hidden",
+    "window.menuBarVisibility": "compact",
     "window.commandCenter": false,
     "window.layoutControl.enabled": false,
-    "window.customTitleBarVisibility": "never",
 
     "workbench.activityBar.location": "hidden",
     "workbench.statusBar.visible": true,
@@ -117,7 +120,7 @@
     "workbench.editor.showTabIndex": false,
     
 
-    // Minimal editor
+    // Minimal hidden
     "editor.minimap.enabled": false,
     "editor.scrollbar.horizontal": "hidden",
     "editor.overviewRulerBorder": false,
@@ -441,6 +444,12 @@
                     "name": "Debug console",
                     "type": "command",
                     "command": "workbench.debug.action.toggleRepl"
+                },
+                {
+                    "key": "a",
+                    "name": "Codex",
+                    "type": "command",
+                    "command": "chatgpt.openSidebar"
                 }
             ]
         },
@@ -509,5 +518,41 @@
     ],
     "search.searchOnType": true,
     "search.collapseResults": "alwaysExpand",
-    "git.confirmSync": false
+    "git.confirmSync": false,
+
+    "git.closeDiffOnOperation": true,
+    "git.detectWorktrees": true,
+    "git.untrackedChanges": "separate",
+    "git.pruneOnFetch": true,
+    "git.blame.ignoreWhitespace": true,
+    "git.mergeEditor": true,
+    "diffEditor.experimental.showMoves": true,
+    "scm.inputFontFamily": "editor",
+    
+    "outline.showVariables": false,
+    "outline.showConstants": false,
+    "outline.problems.badges": false,
+    "explorer.autoReveal": "focusNoScroll",
+    "explorer.compactFolders": false,
+    "workbench.tree.indent": 16,
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.editor.empty.hint": "hidden",
+    
+    "files.watcherExclude": {
+        "**/.venv/**": true,
+        "**/__pycache__/**": true,
+        "**/.mypy_cache/**": true,
+        "**/.pytest_cache/**": true,
+        "**/.ruff_cache/**": true,
+        "**/.data/**": true,
+        "**/.extensions/**": true
+    },
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": true,
+    
+    "vscode-neovim.afterInitConfig": [
+        "let g:clipboard = g:vscode_clipboard",
+        "unlet! g:loaded_clipboard_provider",
+        "runtime autoload/provider/clipboard.vim"
+    ]
 }

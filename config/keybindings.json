@@ -1334,6 +1334,16 @@
         }
     },
     {
+        "key": "ctrl+j",
+        "command": "workbench.action.compareEditor.nextChange",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.compareEditor.previousChange",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
+    },
+    {
         "key": "h",
         "command": "list.collapse",
         "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus"
@@ -1350,9 +1360,8 @@
         "args": {
             "commands": [
                 "list.selectAndPreserveFocus",
-                "git.stage",
-                "workbench.view.scm",
                 "list.focusDown",
+                "git.stage",
                 "list.selectAndPreserveFocus"
             ]
         }
@@ -1449,6 +1458,31 @@
         "when": "activeEditorGroupEmpty && editorFocus && !inputFocus && !inQuickInput && !whichKeyVisible"
     },
     {
+        "key": "h",
+        "command": "list.collapse",
+        "when": "focusedView == outline && listFocus && !inputFocus"
+    },
+    {
+        "key": "j",
+        "command": "list.focusDown",
+        "when": "focusedView == outline && listFocus && !inputFocus"
+    },
+    {
+        "key": "k",
+        "command": "list.focusUp",
+        "when": "focusedView == outline && listFocus && !inputFocus"
+    },
+    {
+        "key": "l",
+        "command": "list.expand",
+        "when": "focusedView == outline && listFocus && !inputFocus"
+    },
+    {
+        "key": "enter",
+        "command": "list.select",
+        "when": "focusedView == outline && listFocus && !inputFocus"
+    },
+    {
         "key": "ctrl+j",
         "command": "runCommands",
         "when": "sideBarFocus && activeViewlet == 'workbench.view.search'",
@@ -1519,9 +1553,51 @@
         "when": "!inQuickInput && !whichKeyVisible"
     },
     {
+        "key": "ctrl+j",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus && !whichKeyVisible",
+        "args": {
+            "commands": [
+                "list.focusDown",
+                "list.selectAndPreserveFocus"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.editor.nextChange",
+        "when": "editorTextFocus && !inDiffEditor && !textCompareEditorActive && quickDiffDecorationCount > 0 && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "workbench.action.compareEditor.nextChange",
+        "when": "editorTextFocus && inDiffEditor && textCompareEditorActive && !whichKeyVisible"
+    },
+    {
         "key": "ctrl+k",
         "command": "workbench.action.navigateUp",
         "when": "!inQuickInput && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "runCommands",
+        "when": "focusedView == 'workbench.scm' && listFocus && !inputFocus && !whichKeyVisible",
+        "args": {
+            "commands": [
+                "list.focusUp",
+                "list.selectAndPreserveFocus"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.editor.previousChange",
+        "when": "editorTextFocus && !inDiffEditor && !textCompareEditorActive && quickDiffDecorationCount > 0 && !whichKeyVisible"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "workbench.action.compareEditor.previousChange",
+        "when": "editorTextFocus && inDiffEditor && textCompareEditorActive && !whichKeyVisible"
     },
     {
         "key": "ctrl+l",
