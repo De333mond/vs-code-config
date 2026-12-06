@@ -21,23 +21,40 @@ create_link() {
     fi
 }
 
-link_config() {
-    local profile="$root/.data/User"
-    local nvim_config="${XDG_CONFIG_HOME:-$HOME/.config}/nvim-vscode"
+install_link() {
+    local source=$1 target=$2 backup
+    if [[ -L "$target" && "$target" -ef "$source" ]]; then
+        return
+    fi
+    if [[ -e "$target" || -L "$target" ]]; then
+        backup=$(mktemp -d -- "${target}.backup.XXXXXX")
+        mv -T -- "$target" "$backup/${target##*/}"
+        printf 'Предыдущий конфиг сохранён: %s\n' "$backup/${target##*/}"
+    fi
+    create_link "$source" "$target"
+}
 
-    check_link "$root/config/settings.json" "$profile/settings.json"
-    check_link "$root/config/keybindings.json" "$profile/keybindings.json"
-    check_link "$root/nvim" "$nvim_config"
+link_config() {
+    local profile=$1 link=$2
+
+    if [[ "$link" == create_link ]]; then
+        check_link "$root/config/settings.json" "$profile/settings.json"
+        check_link "$root/config/keybindings.json" "$profile/keybindings.json"
+        check_link "$root/nvim" "$nvim_config"
+    fi
 
     mkdir -p -- "$profile" "$(dirname -- "$nvim_config")"
-    create_link "$root/config/settings.json" "$profile/settings.json"
-    create_link "$root/config/keybindings.json" "$profile/keybindings.json"
-    create_link "$root/nvim" "$nvim_config"
+    "$link" "$root/config/settings.json" "$profile/settings.json"
+    "$link" "$root/config/keybindings.json" "$profile/keybindings.json"
+    "$link" "$root/nvim" "$nvim_config"
 }
+
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+nvim_config="$config_home/nvim-vscode"
 
 if [[ "${1:-}" == "--link-local" && $# == 1 ]]; then
     root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-    link_config
+    link_config "$root/.data/User" create_link
     exit 0
 fi
 [[ $# == 0 ]] || fail "Использование: bash install.sh"
@@ -58,14 +75,13 @@ else
 fi
 root=$(cd -- "$root" && pwd -P)
 
-link_config
+link_config "$config_home/Code/User" install_link
 mapfile -t extensions < "$root/extensions.txt"
 extension_args=()
 for extension in "${extensions[@]}"; do
     [[ -n "$extension" ]] || continue
     extension_args+=(--install-extension "$extension")
 done
-code --user-data-dir "$root/.data" --extensions-dir "$root/.extensions" "${extension_args[@]}"
+code "${extension_args[@]}"
 
-printf '\nЗапуск VS Code:\ncode --user-data-dir %q --extensions-dir %q\n' \
-    "$root/.data" "$root/.extensions"
+printf '\nКонфиг установлен в основной профиль VS Code. Запуск: code\n'
