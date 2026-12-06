@@ -508,5 +508,6 @@
         "workbench.action.terminal.rename"
     ],
     "search.searchOnType": true,
-    "search.collapseResults": "alwaysExpand"
+    "search.collapseResults": "alwaysExpand",
+    "git.confirmSync": false
 }
