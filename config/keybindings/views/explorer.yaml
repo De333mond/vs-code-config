@@ -53,6 +53,14 @@ shift+r:
 shift+c:
   command: workbench.files.action.collapseExplorerFolders
   when: filesExplorerFocus && !inputFocus
+  
+ctrl+f:
+  command: runCommands
+  when: filesExplorerFocus && !inputFocus
+  args:
+    commands:
+      - list.selectAndPreserveFocus
+      - filesExplorer.findInFolder
 
 # Return to editor
 space o:

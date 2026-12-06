@@ -1307,6 +1307,17 @@
         "when": "filesExplorerFocus && !inputFocus"
     },
     {
+        "key": "ctrl+f",
+        "command": "runCommands",
+        "when": "filesExplorerFocus && !inputFocus",
+        "args": {
+            "commands": [
+                "list.selectAndPreserveFocus",
+                "filesExplorer.findInFolder"
+            ]
+        }
+    },
+    {
         "key": "space o",
         "command": "workbench.action.focusActiveEditorGroup",
         "when": "filesExplorerFocus && !inputFocus"

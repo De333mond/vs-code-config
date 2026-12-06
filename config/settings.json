@@ -8,17 +8,20 @@
         "asvetliakov.vscode-neovim": 1
     },
 
-    // Python
-    "python.analysis.diagnosticsSource": "Pylance + Pyrefly",
-    "python.analysis.pyreflyVersion": "",
-    "python.analysis.autoImportCompletions": true,
-    "python.analysis.autoFormatStrings": true,
-    "python.analysis.completeFunctionParens": true,
+    // Pyright
+    "python.languageServer": "None",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.diagnosticMode": "openFilesOnly",
     "python.analysis.autoSearchPaths": true,
+    "python.analysis.useLibraryCodeForTypes": true,
+    "pyright.disableOrganizeImports": true,
+    // Mypy 
+    "mypy-type-checker.importStrategy": "fromEnvironment",
+    "mypy-type-checker.reportingScope": "file",
 
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
-        "editor.formatOnSave": true,
+        "editor.formatOnSave": false,
         "editor.codeActionsOnSave": {
             "source.organizeImports.ruff": "never",
             "source.fixAll.ruff": "never"
@@ -554,5 +557,11 @@
         "let g:clipboard = g:vscode_clipboard",
         "unlet! g:loaded_clipboard_provider",
         "runtime autoload/provider/clipboard.vim"
-    ]
+    ],
+    
+    "problems.decorations.enabled": false,
+    "git.decorations.enabled": true,
+    "explorer.decorations.colors": true,
+    "explorer.decorations.badges": true,
+    "cSpell.language": "en,ru"
 }

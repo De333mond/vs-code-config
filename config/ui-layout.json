@@ -155,6 +155,12 @@
       "visible": false
     },
     {
+      "id": "workbench.view.extension.cspellPanel",
+      "order": 6,
+      "pinned": true,
+      "visible": false
+    },
+    {
       "id": "refactorPreview",
       "pinned": true,
       "visible": false
