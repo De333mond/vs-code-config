@@ -3,8 +3,6 @@
     "files.autoSave": "onFocusChange",
     "chat.disableAIFeatures": true,
     "explorer.excludeGitIgnore": true,
-    "vscode-neovim.neovimExecutablePaths.linux": "/home/dezzzmond/projects/vscode-config/.bin/nvim-linux-x86_64/bin/nvim",
-    "vscode-neovim.neovimInitVimPaths.linux": "/home/dezzzmond/projects/vscode-config/nvim/init.lua",
     "vscode-neovim.NVIM_APPNAME": "nvim-vscode",
     "extensions.experimental.affinity": {
         "asvetliakov.vscode-neovim": 1
