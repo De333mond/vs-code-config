@@ -12,3 +12,5 @@
 
 .serena
 node_modules
+
+.vscode
