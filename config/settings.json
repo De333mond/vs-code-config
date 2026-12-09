@@ -36,7 +36,6 @@
     "terminal.integrated.defaultProfile.linux": "fish",
     "terminal.integrated.scrollback": 10000,
     "terminal.integrated.cursorBlinking": false,
-    "terminal.integrated.enablePersistentSessions": false,    
     
     "git.blame.statusBarItem.enabled": true,
     
@@ -69,18 +68,18 @@
     "editor.guides.bracketPairs": true,
     
     
-    "window.zoomLevel": 1,
+    "window.zoomLevel": 0.2,
 
     // Editor font
     "editor.fontFamily": "'Noto Sans Mono', monospace",
-    "editor.fontSize": 16,
+    "editor.fontSize": 13,
     "editor.fontLigatures": false,
     "editor.fontWeight": "normal",
     "editor.lineHeight": 0,
 
     // Terminal font
     "terminal.integrated.fontFamily": "'Noto Sans Mono', monospace",
-    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontSize": 12,
     "terminal.integrated.lineHeight": 1,
     
 
@@ -110,10 +109,6 @@
     "editor.autoClosingDelete": "auto",
     "editor.autoClosingOvertype": "auto",
     "editor.autoSurround": "languageDefined",
-    
-
-    // Minimal workbench
-    "window.menuBarVisibility": "compact",
     "window.commandCenter": false,
     "window.layoutControl.enabled": false,
 
@@ -516,6 +511,8 @@
     "scm.inputFontFamily": "editor",
     
     "outline.showVariables": false,
+    "outline.showFields": true,
+    "outline.showProperties": true,
     "outline.showConstants": false,
     "outline.problems.badges": false,
     "explorer.autoReveal": "focusNoScroll",
@@ -546,5 +543,17 @@
     "git.decorations.enabled": true,
     "explorer.decorations.colors": true,
     "explorer.decorations.badges": true,
-    "cSpell.language": "en,ru"
+    "cSpell.language": "en,ru",
+    "workbench.colorTheme": "AstroDark Local",
+    "editor.textMateWebAssembly": true,
+    "cSpell.userWords": [
+        "Сериализатор",
+        "сериализации",
+        "сериализованных"
+    ],
+    "terminal.integrated.enablePersistentSessions": true,
+    "terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose",
+    "terminal.integrated.persistentSessionScrollback": 10000,
+    "editor.inlineSuggest.edits.showCollapsed": true,
+    "window.menuBarVisibility": "compact"
 }
